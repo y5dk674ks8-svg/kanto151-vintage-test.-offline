@@ -1,4 +1,4 @@
-name: Deploy build 57 plus isolated visual-matching preview
+name: Deploy build 57 plus isolated visual-matching and scanner-rebuild previews
 
 on:
   workflow_dispatch:
@@ -37,6 +37,16 @@ jobs:
           repository: y5dk674ks8-svg/kanto151-vintage
           ref: visual-card-matching-prototype
           path: site/preview
+
+      - name: Check out isolated scanner rebuild (catalog-first-rebuild)
+        uses: actions/checkout@v4
+        with:
+          repository: y5dk674ks8-svg/kanto151-vintage
+          ref: catalog-first-rebuild
+          path: site/scanner-rebuild
+
+      - name: Remove repository metadata from published previews
+        run: rm -rf site/.git site/preview/.git site/scanner-rebuild/.git site/scanner-rebuild/.github
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
