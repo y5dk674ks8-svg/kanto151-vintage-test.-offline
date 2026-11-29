@@ -1,0 +1,931 @@
+From 8886a65dd04c9990805f726c43921a9a0818321e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 11:48:41 +0000
+Subject: [PATCH 3/6] Fix catalog loading in browsers and rebuild OCR on
+ measured crops
+
+- KantoCatalog stored the native fetch as a method; browsers threw
+  'Illegal invocation', so the scanner could not load the local catalog.
+- Tesseract's LSTM engine reports confidence 0 whenever a character
+  whitelist is set, so the consensus rules discarded correct reads. Names
+  are now read without a whitelist and resolved against the catalog name
+  vocabulary (name-resolver.mjs), ignoring 'Evolves from' text.
+- Crop tables chosen on 40 card scans: names 7/40 -> 40/40 correct,
+  footer numbers 11/40 -> 32/40 correct, 0 wrong in both.
+- Footer digits are extracted from longer reads only with catalog totals.
+- UI shows field-level identification; fused order is no longer re-sorted
+  by visual score; legacy visual sort is text-first.
+- Browser end-to-end benchmark driving the real app in Chromium.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_012L5R7y5jZtpfH7RVHMiTXG
+---
+ index.html                        |  30 ++++--
+ src/catalog-loader.mjs            |   7 +-
+ src/evidence-fusion.mjs           |  12 ++-
+ src/name-resolver.mjs             | 116 +++++++++++++++++++++
+ src/ocr-adapter.mjs               | 129 ++++++++++++++++-------
+ src/recognition-pipeline.mjs      |  16 +++
+ src/visual-index.mjs              |   2 +-
+ sw.js                             |   2 +-
+ tests/app-shell.test.mjs          |  25 +++--
+ tests/catalog-loader.test.mjs     |  18 ++++
+ tests/name-resolver.test.mjs      |  57 +++++++++++
+ tests/scanner-regression.test.mjs |   3 +-
+ tools/benchmark/e2e-browser.mjs   | 165 ++++++++++++++++++++++++++++++
+ tools/benchmark/synth.mjs         |  69 +++++++++++++
+ 14 files changed, 592 insertions(+), 59 deletions(-)
+ create mode 100644 src/name-resolver.mjs
+ create mode 100644 tests/name-resolver.test.mjs
+ create mode 100644 tools/benchmark/e2e-browser.mjs
+
+diff --git a/index.html b/index.html
+index 8029b20..fdb7515 100644
+--- a/index.html
++++ b/index.html
+@@ -116,6 +116,14 @@ function commitCard(id,isVintage){if(!isVintage&&!confirm('Deze set is niet aant
+ function removeCard(uid){if(confirm('Deze kaart uit je verzameling verwijderen?')){state.cards=state.cards.filter(c=>c.uid!==uid);save()}}
+ let photoFile=null;
+ let scanDexGuess=null, scanNumberGuess=null;
++function renderIdentification(id){
++ if(!id)return '';
++ const label={recognized:'herkend',probable:'waarschijnlijk',ambiguous:'niet eenduidig',unknown:'onbekend',read:'gelezen','read-not-matched':'gelezen, niet in catalogus',unreadable:'niet leesbaar'};
++ const head={confirmed:'Sterke match: twee onafhankelijke signalen bevestigen dezelfde kaart. Controleer en bevestig zelf.',ambiguous:'Onzeker: meerdere kaarten blijven mogelijk.',conflict:'Let op: herkenningssignalen spreken elkaar tegen.',unknown:'Kaart niet herkend.'}[id.status]||'';
++ const dex=(id.pokemon?.dexIds||[]).map(n=>'#'+String(n).padStart(3,'0')+' '+(NAMES[n-1]||'')).join(', ');
++ const rows=['Pokémon: '+(label[id.pokemon?.status]||id.pokemon?.status)+(dex?' — '+dex:''),'Set: '+(label[id.set?.status]||id.set?.status)+(id.set?.setName?' — '+id.set.setName:''),'Kaartnummer: '+(label[id.number?.status]||id.number?.status)+(id.number?.value?' — '+id.number.value:''),'Kaartidentiteit: '+(id.status==='confirmed'?'sterk ondersteund (nog niet door jou bevestigd)':'niet bevestigd')];
++ return '<div class="'+(id.status==='confirmed'?'panel':'notice')+'" id="scanidentification"><b>'+esc(head)+'</b><p class="muted" style="white-space:pre-wrap">'+esc(rows.join('\n'))+'</p>'+(id.reasons?.length?'<p class="muted">'+esc(id.reasons.join(' '))+'</p>':'')+'</div>';
++}
+ function renderScanCandidateList(matches){
+  if(!matches.length)return '<div class="notice">Geen kandidaten gevonden. Bevestig de Pokémon hieronder en zoek opnieuw. Bij oudere Japanse kaarten kan het gedrukte kaartnummer ontbreken.</div>';
+  const english=matches.filter(x=>x.language==='en');
+@@ -126,10 +134,10 @@ function renderScanCandidateList(matches){
+   const variants=(c.printings||[]).map(p=>[p.variant?.edition,p.variant?.finish,p.variant?.promoStamp].filter(Boolean).join(' · ')).filter(Boolean);
+   const variantText=[...new Set(variants)].join(' / ')||'Drukvariant niet gespecificeerd';
+   const evidence=x.evidence?.length?x.evidence.join(' · '):'Catalogusmatch';
+-  const visualLabel=Number.isFinite(x.visualScore)?' · beeldscore '+x.visualScore.toFixed(2)+' ('+(x.visualSource==='personal'?'eigen referentie':'TCGdex')+')':'';
++  const visualLabel=Number.isFinite(x.visualScore)?' · beeldscore '+x.visualScore.toFixed(2)+' ('+(x.visualSource==='personal'?'eigen referentie':x.visualSource==='tcgdex'?'TCGdex':'offline index')+')':'';
+   const matchedPrinting=x.visualPrintingIds?.length===1?c.printings?.find(p=>p.printingId===x.visualPrintingIds[0]):null;
+   const matchedPrintingLabel=matchedPrinting?' · eigen drukreferentie: '+[matchedPrinting.variant?.edition,matchedPrinting.variant?.finish,matchedPrinting.variant?.promoStamp].filter(Boolean).join(' · '):'';
+-  return '<div class="cardentry">'+(image?'<img src="'+esc(image)+'" loading="lazy" alt="" onerror="this.style.display=\'none\'">':'<div style="width:52px;height:70px;background:#f3f5f8;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#8793a5">Geen<br>beeld</div>')+'<div style="flex:1;min-width:0"><b>'+esc(c.cardIdentity?.name||'Naam onbekend')+'</b><small>Pokémon: '+esc(speciesNames||'niet gekoppeld')+'</small><small>'+esc(c.set?.name||c.set?.setId)+' · '+esc(c.collectorNumber?.raw)+' · '+language+'</small><small>'+esc(variantText)+'</small><small>'+esc(evidence)+' · tekstscore '+x.score.toFixed(2)+visualLabel+matchedPrintingLabel+'</small></div><button class="btn" onclick="scanChooseCard(\''+esc(c.set?.setId)+'\',\''+esc(c.source?.sourceCardId)+'\',\''+x.language+'\')">Kies</button></div>';
++  return '<div class="cardentry">'+(image?'<img src="'+esc(image)+'" loading="lazy" alt="" onerror="this.style.display=\'none\'">':'<div style="width:52px;height:70px;background:#f3f5f8;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#8793a5">Geen<br>beeld</div>')+'<div style="flex:1;min-width:0"><b>'+esc(c.cardIdentity?.name||'Naam onbekend')+'</b><small>Pokémon: '+esc(speciesNames||'niet gekoppeld')+'</small><small>'+esc(c.set?.name||c.set?.setId)+' · '+esc(c.collectorNumber?.raw)+' · '+language+'</small><small>'+esc(variantText)+'</small><small>'+esc(evidence)+(Number.isFinite(x.fusedScore)?' · bewijsscore '+x.fusedScore.toFixed(1)+(x.contradict?.length?' · tegenstrijdig: '+x.contradict.join(', '):''):' · tekstscore '+x.score.toFixed(2)+visualLabel)+matchedPrintingLabel+'</small></div><button class="btn" onclick="scanChooseCard(\''+esc(c.set?.setId)+'\',\''+esc(c.source?.sourceCardId)+'\',\''+x.language+'\')">Kies</button></div>';
+  }).join('')+'</div>');
+  return '<div class="panel"><b>Controleer de mogelijke kaarten</b><p class="muted">De tekst- en beeldscores zijn rangschikkingen, geen kanspercentages. Controleer afbeelding, set en drukvariant zelf.</p></div>'+renderGroup(english,'Engelse kandidaten','Visuele vergelijking met TCGdex-referentieafbeeldingen waar beschikbaar.')+renderGroup(japanese,'Japanse kandidaten','Gerangschikt op kaartnaam, Pokédexnummer en kaartnummer. Na bevestiging kan de scanner een lokale visuele referentie opbouwen; Japanse bronafbeeldingen ontbreken grotendeels.');
+ }
+@@ -158,9 +166,12 @@ async function applyVisualRanking(matches,queryCanvas){
+    const visual=visualMatches.get(x.record.recordId);
+    return {...x,visualScore:visual?.visualScore,visualSource:visual?.visualSource,visualPrintingIds:visual?.visualPrintingIds||[]};
+   });
+-  const byVisualThenText=(a,b)=>(b.visualScore??-1)-(a.visualScore??-1)||b.score-a.score;
+-  const en=enriched.filter(x=>x.language==='en').sort(byVisualThenText);
+-  const ja=enriched.filter(x=>x.language==='ja').sort(byVisualThenText);
++  // Visual similarity cannot tell reprints with identical artwork apart, so it
++  // must not override text evidence (confirmed Pokémon, number). It only
++  // orders candidates whose text evidence is equal.
++  const byTextThenVisual=(a,b)=>b.score-a.score||(b.visualScore??-1)-(a.visualScore??-1);
++  const en=enriched.filter(x=>x.language==='en').sort(byTextThenVisual);
++  const ja=enriched.filter(x=>x.language==='ja').sort(byTextThenVisual);
+   return [...en,...ja];
+  }catch(error){
+   document.getElementById('scanstatus').textContent='Visuele vergelijking niet beschikbaar; tekstmatches blijven zichtbaar.';
+@@ -244,7 +255,12 @@ async function scanPhoto(file){
+    return;
+   }
+   window.lastScanVisualCanvas=result.visualCanvas;
+-  let scanCandidates=await applyVisualRanking(result.candidates,result.visualCanvas);
++  // Evidence fusion already combined name, number, set total and the offline
++  // visual index. Re-sorting by visual score alone would let a reprint with
++  // identical artwork outrank the card on the photo, so only the legacy
++  // text ranking still goes through applyVisualRanking.
++  window.lastScanResult=result;
++  let scanCandidates=result.rankingMethod==='evidence-fusion'?result.candidates:await applyVisualRanking(result.candidates,result.visualCanvas);
+   const ocrSummary=result.results.map(x=>{
+    const nameReads=(x.ocr.namePasses||[]).map((p,i)=>'Naam OCR '+(i+1)+': '+(p.text||'[leeg]')+' ('+Math.round(p.confidence??0)+'%)').join(' | ');
+    const reads=(x.ocr.numberPasses||[]).map((p,i)=>'Nummer OCR '+(i+1)+': '+(p.text||'[leeg]')+' ('+Math.round(p.confidence??0)+'%)').join(' | ');
+@@ -255,7 +271,7 @@ async function scanPhoto(file){
+   scanNumberGuess=result.results.find(x=>x.parsedNumber)?.parsedNumber?.number||'';
+   scanDexGuess=null;
+   const manual='<div class="panel"><b>Gecontroleerde zoekgegevens</b><p class="muted" style="white-space:pre-wrap">'+esc(ocrSummary)+'</p><label>Bevestig de Pokémon</label><select id="scandex"><option value="">Niet bevestigd — kies Pokémon</option>'+NAMES.map((n,i)=>'<option value="'+(i+1)+'">#'+String(i+1).padStart(3,'0')+' '+n+'</option>').join('')+'</select><label>Kaartnummer (optioneel)</label><input id="scannumber" type="text" inputmode="numeric" value="'+esc(scanNumberGuess)+'" placeholder="Bijvoorbeeld 67"><p class="muted">Bij veel oudere Japanse kaarten ontbreekt een gedrukt kaartnummer. De naamherkenning blijft dan bruikbaar.</p><button class="btn green" onclick="runFreeMatch()">Zoek in beide catalogi</button></div>';
+-  document.getElementById('scanresult').innerHTML=manual+renderScanCandidateList(scanCandidates);
++  document.getElementById('scanresult').innerHTML=renderIdentification(result.identification)+manual+renderScanCandidateList(scanCandidates);
+   document.getElementById('scanstatus').textContent=result.candidates.length+' kandidaten gevonden. Controleer de kaart en drukvariant voordat je registreert.';
+  }catch(e){
+   document.getElementById('scanstatus').textContent='Scannen mislukt: '+e.message;
+diff --git a/src/catalog-loader.mjs b/src/catalog-loader.mjs
+index 9b95e62..6cfecb3 100644
+--- a/src/catalog-loader.mjs
++++ b/src/catalog-loader.mjs
+@@ -117,9 +117,12 @@ export function rankCatalogCandidates(records, query = {}) {
+ }
+ 
+ export class KantoCatalog {
+-  constructor({ baseUrl = "./catalog/", fetchImpl = globalThis.fetch, onProgress = null } = {}) {
++  constructor({ baseUrl = "./catalog/", fetchImpl = null, onProgress = null } = {}) {
+     this.baseUrl = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
+-    this.fetchImpl = fetchImpl;
++    // Never store the native fetch as a method: calling it as
++    // this.fetchImpl(...) makes `this` the catalog, and browsers reject that
++    // with "TypeError: Illegal invocation" (the catalog never loaded).
++    this.fetchImpl = fetchImpl ?? ((...args) => globalThis.fetch(...args));
+     this.onProgress = onProgress;
+     this.index = null;
+     this.loadedSets = new Map();
+diff --git a/src/evidence-fusion.mjs b/src/evidence-fusion.mjs
+index a4945ba..9688ad1 100644
+--- a/src/evidence-fusion.mjs
++++ b/src/evidence-fusion.mjs
+@@ -67,6 +67,14 @@ function bestNameSimilarity(text, record) {
+  */
+ function nameEvidenceStrings(ocr) {
+   const strings = [];
++  if (ocr?.nameResolution) {
++    // Catalog-grounded resolution (name-resolver.mjs): raw OCR text is never
++    // matched directly, so "Evolves from Kadabra" cannot leak in.
++    const resolution = ocr.nameResolution;
++    if (resolution.status === "consensus") strings.push({ text: resolution.name, weight: 1 });
++    else if (resolution.status === "single") strings.push({ text: resolution.name, weight: FUSION_WEIGHTS.nameSingleRead });
++    return strings;
++  }
+   if (ocr?.nameText) strings.push({ text: ocr.nameText, weight: 1 });
+   else {
+     for (const pass of ocr?.namePasses ?? []) {
+@@ -138,10 +146,10 @@ export function fuseCandidates({ language, records, setMetadata, ocr = null, par
+       score += nameComponent;
+       if (nameWeight === 1 && nameSim >= 0.8) support.add("name");
+       evidence.push((nameWeight === 1 ? "Naam-OCR" : "Losse naam-OCR-lezing") + " komt overeen (" + Math.round(nameSim * 100) + "%)");
+-    } else if (ocr?.nameText && nameStrings[0]?.weight === 1 && bestNameSimilarity(ocr.nameText, record) < 0.5) {
++    } else if (nameStrings[0]?.weight === 1 && bestNameSimilarity(nameStrings[0].text, record) < 0.5) {
+       score += FUSION_WEIGHTS.nameContradiction;
+       contradict.add("name");
+-      evidence.push("Naam-OCR \u201c" + ocr.nameText + "\u201d past niet bij deze kaart");
++      evidence.push("Naam-OCR \u201c" + nameStrings[0].text + "\u201d past niet bij deze kaart");
+     }
+ 
+     // ---- collector number + printed total
+diff --git a/src/name-resolver.mjs b/src/name-resolver.mjs
+new file mode 100644
+index 0000000..369d745
+--- /dev/null
++++ b/src/name-resolver.mjs
+@@ -0,0 +1,116 @@
++import { normalizeCardText, textSimilarity } from "./catalog-loader.mjs";
++
++/**
++ * Catalog-grounded name resolution for OCR reads.
++ *
++ * Tesseract's own confidence is unusable as a gate here (measured on 40 card
++ * scans: median confidence 51 for correct names vs 54 for wrong ones, and 0
++ * whenever a character whitelist is active). Instead, every OCR pass is
++ * matched against the closed vocabulary of catalog card names and species
++ * names; independent passes must agree on the same catalog name.
++ *
++ * Safety: Stage 1/2 cards print "Evolves from <pre-evolution>" right above
++ * the name. That text is removed before matching, otherwise an Alakazam card
++ * could be read as "Kadabra".
++ */
++
++export function buildNameVocabulary(records) {
++  const entries = new Map();
++  const add = (name, dexIds, kind) => {
++    const key = normalizeCardText(name);
++    if (key.length < 3) return;
++    const entry = entries.get(key) ?? { name, key, dexIds: new Set(), kind };
++    for (const dex of dexIds ?? []) entry.dexIds.add(dex);
++    if (kind === "card") entry.kind = "card";
++    entries.set(key, entry);
++  };
++  for (const record of records) {
++    add(record.cardIdentity?.name, record.pokemonDexIds, "card");
++    for (const names of record.pokemonNames ?? []) {
++      add(names.en, [names.dexId], "species");
++      add(names.ja, [names.dexId], "species");
++    }
++  }
++  return [...entries.values()].map(entry => ({ ...entry, dexIds: [...entry.dexIds] }));
++}
++
++/** Removes evolution-rule text and other non-name furniture from an OCR read. */
++export function stripNonNameText(text) {
++  return String(text ?? "")
++    .split(/\n+/)
++    .filter(line => !/volves|from\b|\bput\b|stage|basic\s*pok|進化|たね/i.test(line))
++    .join("\n")
++    .replace(/\b\d+\s*hp\b/gi, " ")
++    .replace(/\bhp\s*\d+\b/gi, " ");
++}
++
++function phrases(text) {
++  const out = new Set();
++  for (const line of text.split(/\n+/)) {
++    const words = line.split(/[^\p{L}'’.\-]+/u).filter(Boolean);
++    for (let start = 0; start < words.length; start++) {
++      for (let length = 1; length <= 3 && start + length <= words.length; length++) {
++        out.add(words.slice(start, start + length).join(" "));
++      }
++    }
++    const compact = line.replace(/[^\p{L}]/gu, "");
++    if (compact) out.add(compact);
++  }
++  return [...out].filter(value => normalizeCardText(value).length >= 3);
++}
++
++/** Best vocabulary match for one OCR read, or null. */
++export function matchReadToVocabulary(text, vocabulary, { minSimilarity = 0.8 } = {}) {
++  const cleaned = stripNonNameText(text);
++  let best = null;
++  for (const phrase of phrases(cleaned)) {
++    const key = normalizeCardText(phrase);
++    for (const entry of vocabulary) {
++      // Cheap length gate before the Levenshtein comparison.
++      if (Math.abs(entry.key.length - key.length) > Math.max(2, entry.key.length * 0.35)) continue;
++      const similarity = textSimilarity(key, entry.key);
++      if (similarity >= minSimilarity && (!best || similarity > best.similarity ||
++          (similarity === best.similarity && entry.key.length > best.entry.key.length))) {
++        best = { entry, similarity, phrase };
++      }
++    }
++  }
++  return best;
++}
++
++/**
++ * Combines several OCR passes. Returns:
++ *   { status: "consensus" | "single" | "conflict" | "none", name, dexIds, support, reads }
++ * "consensus": ≥2 passes resolve to the same catalog name (or the same
++ *              species) and no other name has equal support.
++ * "single":    exactly one pass matched with high similarity; weak evidence.
++ */
++export function resolveNameFromReads(reads, vocabulary) {
++  const matches = reads.map(read => matchReadToVocabulary(read.text, vocabulary));
++  const tally = new Map();
++  matches.forEach(match => {
++    if (!match) return;
++    const item = tally.get(match.entry.key) ?? { entry: match.entry, count: 0, best: 0 };
++    item.count++;
++    item.best = Math.max(item.best, match.similarity);
++    tally.set(match.entry.key, item);
++  });
++  const ranked = [...tally.values()].sort((a, b) => b.count - a.count || b.best - a.best);
++  const summary = { reads: matches.map(match => match ? { name: match.entry.name, similarity: Math.round(match.similarity * 100) / 100 } : null) };
++  if (!ranked.length) return { status: "none", name: "", dexIds: [], support: 0, ...summary };
++  const [top, second] = ranked;
++  // Same species reached through different strings ("Diglett" vs "Dlglett"
++  // resolving to card name and species name) still counts as agreement.
++  const speciesKey = entry => entry.dexIds.slice().sort().join("+");
++  const speciesSupport = ranked.filter(item => speciesKey(item.entry) === speciesKey(top.entry) && speciesKey(top.entry))
++    .reduce((sum, item) => sum + item.count, 0);
++  const competing = ranked.filter(item => speciesKey(item.entry) !== speciesKey(top.entry))
++    .reduce((max, item) => Math.max(max, item.count), 0);
++  if ((top.count >= 2 || speciesSupport >= 2) && (second ? top.count > second.count || speciesSupport > competing : true) && competing < speciesSupport) {
++    return { status: "consensus", name: top.entry.name, dexIds: top.entry.dexIds, support: Math.max(top.count, speciesSupport), ...summary };
++  }
++  if (ranked.length === 1 && top.count === 1 && top.best >= 0.9) {
++    return { status: "single", name: top.entry.name, dexIds: top.entry.dexIds, support: 1, ...summary };
++  }
++  return { status: ranked.length > 1 ? "conflict" : "none", name: "", dexIds: [], support: 0, ...summary };
++}
+diff --git a/src/ocr-adapter.mjs b/src/ocr-adapter.mjs
+index 143ab11..3dcd924 100644
+--- a/src/ocr-adapter.mjs
++++ b/src/ocr-adapter.mjs
+@@ -41,22 +41,81 @@ async function getWorker(language) {
+   return worker;
+ }
+ 
+-function cropRegion(source, [left, top, right, bottom], scale = 3) {
++// Crop scales below were measured on a 744 px wide rectified card. The
++// high-resolution number canvas can be 2400 px wide; normalising keeps the
++// OCR input the same size (sharper pixels, not a 3x larger image).
++const REFERENCE_CARD_WIDTH = 744;
++
++function cropRegion(source, [left, top, right, bottom], scale = 3, { contrast = false } = {}) {
+   const x = Math.max(0, Math.floor(source.width * left));
+   const y = Math.max(0, Math.floor(source.height * top));
+   const width = Math.max(1, Math.min(source.width - x, Math.ceil(source.width * (right - left))));
+   const height = Math.max(1, Math.min(source.height - y, Math.ceil(source.height * (bottom - top))));
++  const effectiveScale = scale * REFERENCE_CARD_WIDTH / Math.max(REFERENCE_CARD_WIDTH, source.width);
+   const crop = document.createElement("canvas");
+-  crop.width = Math.max(1, width * scale);
+-  crop.height = Math.max(1, height * scale);
++  crop.width = Math.max(1, Math.round(width * effectiveScale));
++  crop.height = Math.max(1, Math.round(height * effectiveScale));
+   const context = crop.getContext("2d", { willReadFrequently: true });
+   if (!context) throw new Error("OCR-uitsnede kon niet worden aangemaakt.");
+   context.imageSmoothingEnabled = true;
+   context.imageSmoothingQuality = "high";
+   context.drawImage(source, x, y, width, height, 0, 0, crop.width, crop.height);
++  if (contrast) stretchContrast(context, crop.width, crop.height);
+   return crop;
+ }
+ 
++/** Greyscale + 2nd–98th percentile contrast stretch (glare / dim light). */
++function stretchContrast(context, width, height) {
++  const image = context.getImageData(0, 0, width, height);
++  const data = image.data, count = width * height;
++  const histogram = new Uint32Array(256), grey = new Uint8ClampedArray(count);
++  for (let i = 0; i < count; i++) {
++    grey[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
++    histogram[grey[i]]++;
++  }
++  const percentile = fraction => {
++    let seen = 0;
++    for (let v = 0; v < 256; v++) { seen += histogram[v]; if (seen >= count * fraction) return v; }
++    return 255;
++  };
++  const low = percentile(0.02), high = Math.max(low + 1, percentile(0.98));
++  for (let i = 0; i < count; i++) {
++    const value = (grey[i] - low) * 255 / (high - low);
++    data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = value;
++  }
++  context.putImageData(image, 0, 0);
++}
++
++/**
++ * Measured on 40 English vintage card scans (Base–Neo, Gym, LC, Expedition):
++ *   old name crop [0.035,0.06,0.34,0.16] + whitelist: 7/40 names correct
++ *   these three passes + catalog vocabulary (name-resolver.mjs): 40/40
++ * No character whitelist: with the LSTM engine it forces confidence to 0
++ * and bends unrelated glyphs into letters.
++ */
++export const ENGLISH_NAME_PASSES = Object.freeze([
++  { bounds: [0.05, 0.055, 0.68, 0.115], mode: "7", scale: 4, contrast: true },
++  { bounds: [0.03, 0.025, 0.68, 0.13], mode: "6", scale: 4 },
++  { bounds: [0.03, 0.02, 0.68, 0.13], mode: "6", scale: 4, contrast: true }
++]);
++
++/**
++ * Footer collector-number passes, measured on the same 40 scans:
++ *   previous 8 crops + previous consensus rule: 11/40 correct, 0 wrong
++ *   these 6 crops + catalog-total validation:   32/40 correct, 0 wrong
++ * Whitelisted passes read digits well but always report confidence 0;
++ * agreement between crops and the catalog's printed totals is the evidence.
++ */
++export const NUMBER_PASSES = Object.freeze([
++  { bounds: [0.78, 0.94, 0.98, 0.98], mode: "6", scale: 6, whitelist: true },
++  { bounds: [0.78, 0.945, 0.96, 0.975], mode: "11", scale: 6, whitelist: true },
++  { bounds: [0.62, 0.90, 0.998, 0.998], mode: "6", scale: 4, whitelist: false },
++  { bounds: [0.55, 0.945, 0.99, 0.985], mode: "7", scale: 5, whitelist: true },
++  // Expedition (e-Card) prints the number higher, above the e-Reader strip.
++  { bounds: [0.62, 0.905, 0.96, 0.945], mode: "7", scale: 5, whitelist: true },
++  { bounds: [0.6, 0.9, 0.97, 0.95], mode: "7", scale: 4, whitelist: false }
++]);
++
+ async function recognize(worker, canvas, parameters, label) {
+   if (worker.setParameters) await worker.setParameters(parameters);
+   const result = await withTimeout(worker.recognize(canvas), 45000, label);
+@@ -135,7 +194,22 @@ export function interpretCollectorNumberRead(text, { knownTotals = null } = {})
+       ? { fraction: explicit[0], kind: "explicit" }
+       : null;
+   }
+-  if (!/^\d{3,7}$/.test(raw)) return null;
++  if (!/^\d{3,7}$/.test(raw)) {
++    // Longer footer crops also contain copyright text ("© 1999 Wizards.
++    // 71130 @"). Interpret every isolated digit run; the read only counts
++    // when exactly one run yields exactly one valid fraction. Requires the
++    // catalog totals so years like 1999 cannot pass as fractions.
++    if (!knownTotals) return null;
++    const runs = [...new Set(raw.match(/(?<![\d©])\d{3,7}(?!\d)/g) ?? [])].filter(run => !/^(19|20)\d\d$/.test(run));
++    const fractions = new Map();
++    for (const run of runs) {
++      const result = interpretCollectorNumberRead(run, { knownTotals });
++      if (result) fractions.set(result.fraction, result.kind);
++    }
++    if (fractions.size !== 1) return null;
++    const [[fraction, kind]] = [...fractions.entries()];
++    return { fraction, kind: kind + "-in-text" };
++  }
+   const hypotheses = new Map();
+   for (let i = 1; i < raw.length; i++) {
+     const fraction = Number(raw.slice(0, i)) + "/" + Number(raw.slice(i));
+@@ -186,12 +260,17 @@ export function selectCollectorNumberRead(reads, options = {}) {
+     // repeated exact reads. Permit that only with three independent crop
+     // votes; two zero-confidence reads remain insufficient.
+     const zeroConfidenceConsensus = allMeasuredZero && winner[1].count >= 3;
+-    const accepted = confidenceValues.length > 0 || zeroConfidenceConsensus;
++    // With a character whitelist Tesseract's LSTM engine reports confidence
++    // 0 for every read (measured: 26/40 correct whitelisted footer reads, all
++    // at confidence 0). When the caller validates against catalog totals,
++    // agreement between independent crops is the evidence, not confidence.
++    const accepted = confidenceValues.length > 0 || zeroConfidenceConsensus || Boolean(options.knownTotals);
+     return {
+       text: accepted ? winner[0] : reads.map(read => read.text).filter(Boolean).join("\n"),
+       confidence: confidenceValues.length
+         ? Math.max(...confidenceValues)
+-        : (zeroConfidenceConsensus ? 0 : null),
++        : (accepted ? 0 : null),
++      agreement: winner[1].count,
+       votes: voteSummary,
+       dissent: ranked.slice(1).reduce((sum, [, entry]) => sum + entry.count, 0)
+     };
+@@ -219,23 +298,14 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
+   // the bottom half of the name on Base Set cards, causing "Diglett" to fail.
+   // Keep Japanese on its existing wider crop until Japanese fixtures validate
+   // a tighter language-specific region.
+-  const nameBounds = language === "ja"
+-    ? [0.07, 0.055, 0.46, 0.115]
+-    : [0.035, 0.06, 0.34, 0.16];
+   const nameAttempts = language === "ja"
+-    ? [{ mode: "7", scale: 4 }]
+-    : [{ mode: "6", scale: 4 }, { mode: "11", scale: 4 }];
++    ? [{ bounds: [0.07, 0.055, 0.46, 0.115], mode: "7", scale: 4 }]
++    : ENGLISH_NAME_PASSES;
+   const namePasses = [];
+   for (const [index, attempt] of nameAttempts.entries()) {
+-    const nameCrop = cropRegion(cardCanvas, nameBounds, attempt.scale);
++    const nameCrop = cropRegion(cardCanvas, attempt.bounds, attempt.scale, { contrast: attempt.contrast });
+     try {
+-      const params = language === "ja"
+-        ? { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0" }
+-        : {
+-            tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'- ",
+-            tessedit_pageseg_mode: attempt.mode,
+-            preserve_interword_spaces: "0"
+-          };
++      const params = { tessedit_pageseg_mode: attempt.mode, preserve_interword_spaces: "0", tessedit_char_whitelist: "" };
+       namePasses.push(await recognize(nameWorker, nameCrop, params, "Pokémonnaam herkennen (" + (index + 1) + ")"));
+     } catch (error) {
+       namePasses.push({ text: "", confidence: null, error: error.message });
+@@ -261,27 +331,12 @@ export async function recognizeCardText(cardCanvas, language = "en", numberCanva
+     number = { ...numberResult, passes: numberResult.passes ?? [], reused: true };
+   } else try {
+     const numberWorker = await getWorker("en");
+-    const attempts = [
+-      { bounds: [0.73, 0.925, 0.985, 0.998], mode: "7" },
+-      { bounds: [0.62, 0.90, 0.998, 0.998], mode: "6" },
+-      { bounds: [0.78, 0.90, 0.998, 0.985], mode: "7" },
+-      // Tight Base/Jungle/Fossil footer crop: avoids copyright text and
+-      // often preserves a five-digit number even when OCR drops the slash.
+-      { bounds: [0.84, 0.965, 0.998, 0.995], mode: "7" },
+-      // The footer number is tiny. This isolated crop excludes the copyright
+-      // line; two independent segmentation modes must agree before acceptance.
+-      { bounds: [0.82, 0.942, 0.94, 0.968], mode: "7", scale: 3 },
+-      { bounds: [0.82, 0.942, 0.94, 0.968], mode: "8", scale: 3 },
+-      // Slightly different overlapping footer crops: this photo's slash is
+-      // read as an extra "1" by some segmentation modes.
+-      { bounds: [0.78, 0.94, 0.98, 0.98], mode: "6", scale: 6 },
+-      { bounds: [0.78, 0.945, 0.96, 0.975], mode: "11", scale: 6 }
+-    ];
++    const attempts = NUMBER_PASSES;
+     for (const [index, attempt] of attempts.entries()) {
+-      const numberCrop = cropRegion(numberCanvas, attempt.bounds, attempt.scale ?? 5);
++      const numberCrop = cropRegion(numberCanvas, attempt.bounds, attempt.scale ?? 5, { contrast: attempt.contrast });
+       try {
+         const read = await recognize(numberWorker, numberCrop, {
+-          tessedit_char_whitelist: "0123456789/|",
++          tessedit_char_whitelist: attempt.whitelist ? "0123456789/|" : "",
+           tessedit_pageseg_mode: attempt.mode,
+           preserve_interword_spaces: "0"
+         }, "Kaartnummer herkennen (" + (index + 1) + ")");
+diff --git a/src/recognition-pipeline.mjs b/src/recognition-pipeline.mjs
+index 70edfab..f48ef4e 100644
+--- a/src/recognition-pipeline.mjs
++++ b/src/recognition-pipeline.mjs
+@@ -1,5 +1,12 @@
+ import { recognizeCardText } from "./ocr-adapter.mjs";
+ import { fuseCandidates, decideIdentity, knownPrintedTotals } from "./evidence-fusion.mjs";
++import { buildNameVocabulary, resolveNameFromReads } from "./name-resolver.mjs";
++
++const vocabularyCache = new WeakMap();
++function vocabularyFor(records) {
++  if (!vocabularyCache.has(records)) vocabularyCache.set(records, buildNameVocabulary(records));
++  return vocabularyCache.get(records);
++}
+ 
+ const MAX_VINTAGE_SET_TOTAL = 250;
+ 
+@@ -128,6 +135,15 @@ export async function recognizeCardPhoto({
+       detection.numberCanvas ?? detection.canvas,
+       { knownTotals: knownTotals.size ? knownTotals : null, numberResult: sharedNumber }
+     );
++    // Resolve the name passes against the catalog vocabulary. Only a
++    // multi-pass agreement on one catalog name becomes the name query.
++    const languageRecords = recordsByLanguage.get(currentLanguage);
++    if (languageRecords?.length && Array.isArray(ocr.namePasses)) {
++      const resolution = resolveNameFromReads(ocr.namePasses, vocabularyFor(languageRecords));
++      ocr.rawNameText = ocr.nameText;
++      ocr.nameResolution = resolution;
++      ocr.nameText = resolution.status === "consensus" ? resolution.name : "";
++    }
+     sharedNumber ??= {
+       text: ocr.numberText, confidence: ocr.numberConfidence, passes: ocr.numberPasses,
+       votes: ocr.numberVotes, dissent: ocr.numberDissent, error: ocr.numberError
+diff --git a/src/visual-index.mjs b/src/visual-index.mjs
+index 89a8a77..66b93fb 100644
+--- a/src/visual-index.mjs
++++ b/src/visual-index.mjs
+@@ -27,7 +27,7 @@ export class VisualIndex {
+     this.byRecordId = new Map(this.entries.map(entry => [entry.recordId, entry]));
+   }
+ 
+-  static async load(language, { baseUrl = "./catalog/", fetchImpl = globalThis.fetch } = {}) {
++  static async load(language, { baseUrl = "./catalog/", fetchImpl = (...args) => globalThis.fetch(...args) } = {}) {
+     const response = await fetchImpl(baseUrl.replace(/\/?$/, "/") + "visual/" + language + ".json");
+     if (!response.ok) throw new Error("Visuele index niet beschikbaar (HTTP " + response.status + ").");
+     return new VisualIndex(await response.json());
+diff --git a/sw.js b/sw.js
+index 5b9d03d..6e75e61 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE = "kanto151-v3-2";
++const CACHE = "kanto151-v3-3";
+ 
+ self.addEventListener("install", event => {
+   event.waitUntil(
+diff --git a/tests/app-shell.test.mjs b/tests/app-shell.test.mjs
+index 21a8243..e2554df 100644
+--- a/tests/app-shell.test.mjs
++++ b/tests/app-shell.test.mjs
+@@ -43,16 +43,16 @@ test("scanner uses local OpenCV and the bilingual recognition pipeline", () => {
+ test("OCR assets are loaded locally and no OCR CDN is used", () => {
+   assert.match(ocr, /\.\.\/assets\/tesseract\.min\.js/);
+   assert.match(ocr, /\.\.\/assets\/tessdata\//);
+-  assert.match(ocr, /bounds: \[0\.82, 0\.942, 0\.94, 0\.968\], mode: "7", scale: 3/);
+-  assert.match(ocr, /bounds: \[0\.82, 0\.942, 0\.94, 0\.968\], mode: "8", scale: 3/);
+-  assert.match(ocr, /bounds: \[0\.78, 0\.94, 0\.98, 0\.98\], mode: "6", scale: 6/);
+-  assert.match(ocr, /bounds: \[0\.78, 0\.945, 0\.96, 0\.975\], mode: "11", scale: 6/);
++  // Measured crop tables replace the single-photo-tuned footer crops.
++  assert.match(ocr, /export const ENGLISH_NAME_PASSES/);
++  assert.match(ocr, /export const NUMBER_PASSES/);
++  assert.match(ocr, /tessedit_char_whitelist: attempt\.whitelist \? "0123456789\/\|" : ""/);
++  // English names are read without a whitelist (it forces confidence 0).
++  assert.doesNotMatch(ocr, /ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz/);
+   assert.match(ocr, /slash-read-as-one/);
+   assert.match(ocr, /zeroConfidenceConsensus = allMeasuredZero && winner\[1\]\.count >= 3/);
+-  assert.match(ocr, /mode: "6", scale: 4/);
+-  assert.match(ocr, /mode: "11", scale: 4/);
+-  assert.match(ocr, /selectNameRead\(namePasses\)/);
+   assert.match(ocr, /hasIndependentConsensus = winner\?\.\[1\]\.count >= 2/);
++  assert.match(pipeline, /resolveNameFromReads\(ocr\.namePasses/);
+   assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/tesseract/);
+ });
+ 
+@@ -132,5 +132,14 @@ test("locally learned visual references can rank Japanese cards on later scans",
+ test("personal visual matches retain the matched printing identity", () => {
+   assert.match(script, /visualPrintingIds:visual\?\.visualPrintingIds/);
+   assert.match(script, /const matchedPrinting=x\.visualPrintingIds/);
+-  assert.match(script, /const ja=enriched\.filter\(x=>x\.language==='ja'\)\.sort\(byVisualThenText\)/);
++  assert.match(script, /const ja=enriched\.filter\(x=>x\.language==='ja'\)\.sort\(byTextThenVisual\)/);
++});
++
++test("fused scans keep the evidence-fusion order and show field-level status", () => {
++  assert.match(script, /result\.rankingMethod==='evidence-fusion'\?result\.candidates:await applyVisualRanking/);
++  assert.match(script, /renderIdentification\(result\.identification\)/);
++  assert.match(script, /Kaartidentiteit: /);
++  // Legacy visual re-ranking may no longer let visual similarity beat text evidence.
++  assert.match(script, /const byTextThenVisual=\(a,b\)=>b\.score-a\.score\|\|/);
++  assert.doesNotMatch(script, /byVisualThenText/);
+ });
+diff --git a/tests/catalog-loader.test.mjs b/tests/catalog-loader.test.mjs
+index eb262be..c386950 100644
+--- a/tests/catalog-loader.test.mjs
++++ b/tests/catalog-loader.test.mjs
+@@ -87,3 +87,21 @@ test("ranks the photographed Diglett Base Set 47/102 ahead of same-species cards
+   assert.equal(ranked[0].record.recordId, "en:base1-47");
+   assert.ok(ranked.findIndex(x => x.record.recordId === "en:base1-47") < 30);
+ });
++
++test("default fetch is called unbound so browsers do not throw Illegal invocation", async () => {
++  const original = globalThis.fetch;
++  let receiver = "unset";
++  globalThis.fetch = function (url) {
++    receiver = this;
++    // Browsers throw when the native fetch is invoked with a foreign receiver.
++    if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
++    return Promise.resolve({ ok: true, json: async () => ({ languages: { en: [] } }) });
++  };
++  try {
++    const catalog = new KantoCatalog({ baseUrl: "./catalog/" });
++    await catalog.loadIndex();
++    assert.ok(receiver === undefined || receiver === globalThis);
++  } finally {
++    globalThis.fetch = original;
++  }
++});
+diff --git a/tests/name-resolver.test.mjs b/tests/name-resolver.test.mjs
+new file mode 100644
+index 0000000..2a1b583
+--- /dev/null
++++ b/tests/name-resolver.test.mjs
+@@ -0,0 +1,57 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import { buildNameVocabulary, matchReadToVocabulary, resolveNameFromReads, stripNonNameText } from "../src/name-resolver.mjs";
++
++const index = JSON.parse(fs.readFileSync("catalog/index.json", "utf8"));
++const english = index.languages.en.flatMap(set => JSON.parse(fs.readFileSync("catalog/" + set.path, "utf8")));
++const japanese = index.languages.ja.flatMap(set => JSON.parse(fs.readFileSync("catalog/" + set.path, "utf8")));
++const vocabulary = buildNameVocabulary(english);
++const reads = texts => texts.map(text => ({ text, confidence: 0 }));
++
++test("three agreeing passes resolve to the catalog name, even with OCR noise", () => {
++  const result = resolveNameFromReads(reads(["Diglett", "&s. pon\npiglet", "Dlglett"]), vocabulary);
++  assert.equal(result.status, "consensus");
++  assert.equal(result.name, "Diglett");
++  assert.deepEqual(result.dexIds, [50]);
++});
++
++test("'Evolves from <pre-evolution>' text never becomes the card name", () => {
++  assert.equal(stripNonNameText("STAGE 1 Evolves from Kadabra Put Alakazam\nAlakazam").trim(), "Alakazam");
++  // Real read of Sabrina's Alakazam: only the evolution line is legible.
++  const evolutionOnly = resolveNameFromReads(reads([
++    "alk Evolves from Sabrina’s Kadabra Put Sab\np {oat | Sabrina’",
++    "Evolves from Sabrina's Kadabra",
++    "STAGE 2 Evolves from Kadabra"
++  ]), vocabulary);
++  assert.notEqual(evolutionOnly.name, "Sabrina's Kadabra");
++  assert.notEqual(evolutionOnly.name, "Kadabra");
++});
++
++test("owner-prefixed names keep their owner and are not swapped for another owner's card", () => {
++  const result = resolveNameFromReads(reads(["Blaine’s Charmande", "Basic than —_—\nBlaine s Charmandei", "Blaine's Charmander"]), vocabulary);
++  assert.equal(result.status, "consensus");
++  assert.equal(result.name, "Blaine's Charmander");
++  // Below 0.8 similarity nothing is matched (the old 0.75 matched Koga's Muk for Koga's Koffing).
++  assert.equal(matchReadToVocabulary("Koga's Mfn", vocabulary), null);
++});
++
++test("disagreeing or illegible passes give no name instead of a guess", () => {
++  assert.equal(resolveNameFromReads(reads(["", "~~ ;", "x"]), vocabulary).status, "none");
++  const conflict = resolveNameFromReads(reads(["Diglett", "Dugtrio", ""]), vocabulary);
++  assert.notEqual(conflict.status, "consensus");
++  assert.equal(conflict.name, "");
++});
++
++test("a single clean pass is reported as weak 'single' evidence only", () => {
++  const result = resolveNameFromReads(reads(["Diglett", "", "~~"]), vocabulary);
++  assert.equal(result.status, "single");
++  assert.equal(result.support, 1);
++});
++
++test("Japanese names resolve through canonical species names", () => {
++  const ja = buildNameVocabulary(japanese);
++  const result = resolveNameFromReads(reads(["ディグダ"]), ja);
++  assert.equal(result.status, "single");
++  assert.ok(result.dexIds.includes(50));
++});
+diff --git a/tests/scanner-regression.test.mjs b/tests/scanner-regression.test.mjs
+index 0da36a6..a5bb85a 100644
+--- a/tests/scanner-regression.test.mjs
++++ b/tests/scanner-regression.test.mjs
+@@ -36,7 +36,8 @@ function fakeOcr({ en = {}, ja = {} } = {}) {
+       language,
+       nameText: spec.name ?? "",
+       nameConfidence: spec.name ? 85 : null,
+-      namePasses: spec.passes ?? [],
++      // English reads three crops, Japanese one (see ocr-adapter.mjs).
++      namePasses: spec.passes ?? (spec.name ? Array.from({ length: language === "ja" ? 1 : 3 }, () => ({ text: spec.name, confidence: 60 })) : []),
+       numberText, numberConfidence, numberPasses: [], numberVotes: [], numberDissent: 0
+     };
+   };
+diff --git a/tools/benchmark/e2e-browser.mjs b/tools/benchmark/e2e-browser.mjs
+new file mode 100644
+index 0000000..2d0e43a
+--- /dev/null
++++ b/tools/benchmark/e2e-browser.mjs
+@@ -0,0 +1,165 @@
++#!/usr/bin/env node
++// Browser end-to-end benchmark: drives the REAL app (index.html) in headless
++// Chromium through its file-upload input, so OpenCV card detection,
++// perspective correction, Tesseract OCR (local assets), the visual worker and
++// evidence fusion all run exactly as in Safari — except that photos are
++// generated from card scans (placeOnBackground), not taken with a phone.
++//
++// Usage:
++//   node tools/benchmark/e2e-browser.mjs --queries DIR --sharp PATH --playwright PATH \
++//        [--limit 20] [--conditions straight,angled,sleeve] [--language auto] [--out FILE]
++import fs from "node:fs";
++import path from "node:path";
++import http from "node:http";
++import os from "node:os";
++import { createRequire } from "node:module";
++import { mulberry32, placeOnBackground } from "./synth.mjs";
++
++const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => {
++  if (value.startsWith("--")) pairs.push([value.slice(2), all[index + 1]]);
++  return pairs;
++}, []));
++const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
++const sharp = createRequire(path.resolve(args.sharp) + "/")("sharp");
++const { chromium } = createRequire(import.meta.url)(args.playwright ?? "playwright");
++const queryDir = path.resolve(args.queries);
++const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "kanto-e2e-"));
++const seed = Number(args.seed ?? 3);
++const language = args.language ?? "auto";
++
++const CONDITIONS = {
++  straight: { tilt: 0.02, background: "grey" },
++  angled: { tilt: 0.09, background: "white" },
++  sleeve: { tilt: 0.04, background: "grey", withSleeve: true, glare: 0.45 },
++  dark_bg: { tilt: 0.05, background: "dark" },
++  wood: { tilt: 0.05, background: "wood" }
++};
++const conditions = (args.conditions ?? "straight,angled,sleeve").split(",");
++
++const read = file => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
++const index = read("catalog/index.json");
++const records = index.languages.en.flatMap(set => read("catalog/" + set.path));
++const forced = ["en:base1-47", "en:base4-71", "en:base5-52", "en:gym2-67", "en:ecard1-106"];
++const shuffle = mulberry32(seed);
++let ids = records.map(record => record.recordId)
++  .filter(id => fs.existsSync(path.join(queryDir, id.replace(":", "_") + ".png")))
++  .map(id => [shuffle(), id]).sort((a, b) => a[0] - b[0]).map(([, id]) => id);
++ids = [...new Set([...forced, ...ids])].slice(0, Number(args.limit ?? 20));
++
++// Static server for the repository (module workers need http, not file://).
++const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".gz": "application/gzip", ".webmanifest": "application/manifest+json" };
++const server = http.createServer((request, response) => {
++  const file = path.join(root, decodeURIComponent(new URL(request.url, "http://x").pathname));
++  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
++    const fallback = path.join(file, "index.html");
++    if (fs.existsSync(fallback)) { response.writeHead(200, { "content-type": "text/html" }); return fs.createReadStream(fallback).pipe(response); }
++    response.writeHead(404); return response.end();
++  }
++  response.writeHead(200, { "content-type": types[path.extname(file)] ?? "application/octet-stream" });
++  fs.createReadStream(file).pipe(response);
++});
++await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
++const baseUrl = "http://127.0.0.1:" + server.address().port + "/";
++
++const browser = await chromium.launch({ args: ["--enable-precise-memory-info"] });
++const page = await browser.newPage();
++// Remote TCGdex thumbnails in the candidate list are irrelevant offline.
++await page.route(url => !url.href.startsWith(baseUrl), route => route.abort());
++await page.goto(baseUrl + "index.html");
++await page.evaluate(() => show("scanner"));
++await page.selectOption("#scanlang", language);
++
++async function makePhoto(id, condition, position) {
++  const { data, info } = await sharp(path.join(queryDir, id.replace(":", "_") + ".png"))
++    .resize(734, 1024, { fit: "fill" }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
++  const card = { width: info.width, height: info.height, data: new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength) };
++  const random = mulberry32(seed * 1009 + position * 17 + conditions.indexOf(condition));
++  const { image } = placeOnBackground(card, random, CONDITIONS[condition]);
++  const file = path.join(workDir, id.replace(":", "_") + "-" + condition + ".jpg");
++  await sharp(Buffer.from(image.data.buffer), { raw: { width: image.width, height: image.height, channels: 4 } })
++    .jpeg({ quality: 86 }).toFile(file);
++  return file;
++}
++
++const rows = [];
++for (const [position, id] of ids.entries()) {
++  for (const condition of conditions) {
++    const photo = await makePhoto(id, condition, position);
++    await page.evaluate(() => { window.lastScanResult = null; document.getElementById("scanstatus").textContent = ""; });
++    const started = Date.now();
++    await page.setInputFiles("#upload", photo);
++    await page.waitForFunction(() => {
++      const status = document.getElementById("scanstatus").textContent;
++      return window.lastScanResult || /niet betrouwbaar|mislukt/.test(status);
++    }, null, { timeout: 240000 }).catch(() => null);
++    const elapsedMs = Date.now() - started;
++    const outcome = await page.evaluate(trueId => {
++      const r = window.lastScanResult;
++      const status = document.getElementById("scanstatus").textContent;
++      const memory = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null;
++      if (!r) return { detected: false, status, detail: document.getElementById("scanresult").innerText.slice(0, 300), memory };
++      const en = r.results.find(x => x.language === "en");
++      return {
++        detected: true, memory,
++        rank: r.candidates.findIndex(c => c.record.recordId === trueId),
++        top: r.candidates.slice(0, 3).map(c => c.record.recordId),
++        legacyRank: (r.legacyCandidates ?? []).findIndex(c => c.record.recordId === trueId),
++        identification: r.identification && {
++          status: r.identification.status, candidate: r.identification.candidateRecordId,
++          pokemon: r.identification.pokemon.status, set: r.identification.set.status, number: r.identification.number.status
++        },
++        ocrName: en?.ocr?.nameText ?? null,
++        ocrNamePasses: (en?.ocr?.namePasses ?? []).map(p => p.text + " @" + p.confidence),
++        ocrNumber: en?.parsedNumber ? en.parsedNumber.number + "/" + en.parsedNumber.total : null,
++        ocrNumberPasses: (en?.ocr?.numberPasses ?? []).map(p => p.text + " @" + p.confidence),
++        visualTop: r.visual?.top?.recordId ?? null, visualMs: r.visual?.timingMs ?? null, visualRanIn: r.visual?.ranIn ?? null,
++        visualError: r.visualError ?? null
++      };
++    }, id);
++    const record = records.find(item => item.recordId === id);
++    const truthNumber = record.collectorNumber.raw ? String(Number(record.collectorNumber.raw)) : null;
++    rows.push({ id, condition, elapsedMs, ...outcome,
++      nameCorrect: outcome.ocrName ? outcome.ocrName.toLowerCase().includes(record.cardIdentity.name.toLowerCase().split(" ").pop()) : false,
++      numberCorrect: outcome.ocrNumber ? outcome.ocrNumber.split("/")[0] === truthNumber : null });
++    process.stderr.write(id + " " + condition + " rank=" + outcome.rank + " id=" + outcome.identification?.status + " status=" + (outcome.status ?? "") + " ocr=" + outcome.ocrName + " " + outcome.ocrNumber + " " + (outcome.detail ?? "") + " " + elapsedMs + "ms\n");
++  }
++}
++await browser.close();
++server.close();
++
++const n = rows.length;
++const pct = count => Math.round(1000 * count / n) / 10;
++const sorted = rows.map(row => row.elapsedMs).sort((a, b) => a - b);
++const summary = {
++  generatedAt: new Date().toISOString(),
++  note: "Real app in headless Chromium (desktop CPU). Photos are generated from card scans, not real phone photos.",
++  cards: ids.length, conditions, language, runs: n,
++  detected: pct(rows.filter(r => r.detected).length),
++  top1: pct(rows.filter(r => r.rank === 0).length),
++  top5: pct(rows.filter(r => r.rank >= 0 && r.rank < 5).length),
++  recall30: pct(rows.filter(r => r.rank >= 0 && r.rank < 30).length),
++  legacyRecall30: pct(rows.filter(r => r.legacyRank >= 0 && r.legacyRank < 30).length),
++  legacyTop1: pct(rows.filter(r => r.legacyRank === 0).length),
++  confirmed: pct(rows.filter(r => r.identification?.status === "confirmed").length),
++  falseConfirm: pct(rows.filter(r => r.identification?.status === "confirmed" && r.identification.candidate !== r.id).length),
++  uncertain: pct(rows.filter(r => r.detected && r.identification?.status !== "confirmed").length),
++  ocrNameCorrect: pct(rows.filter(r => r.nameCorrect).length),
++  ocrNumberCorrect: pct(rows.filter(r => r.numberCorrect === true).length),
++  ocrNumberWrong: pct(rows.filter(r => r.numberCorrect === false).length),
++  elapsedMs: { median: sorted[Math.floor(n / 2)], p95: sorted[Math.floor(n * 0.95)] },
++  peakJsHeapMB: Math.max(...rows.map(r => r.memory ?? 0)),
++  byCondition: Object.fromEntries(conditions.map(condition => {
++    const subset = rows.filter(r => r.condition === condition), m = subset.length;
++    return [condition, {
++      runs: m,
++      detected: Math.round(1000 * subset.filter(r => r.detected).length / m) / 10,
++      top1: Math.round(1000 * subset.filter(r => r.rank === 0).length / m) / 10,
++      recall30: Math.round(1000 * subset.filter(r => r.rank >= 0 && r.rank < 30).length / m) / 10,
++      falseConfirm: Math.round(1000 * subset.filter(r => r.identification?.status === "confirmed" && r.identification.candidate !== r.id).length / m) / 10
++    }];
++  })),
++  rows
++};
++if (args.out) fs.writeFileSync(args.out, JSON.stringify(summary, null, 1));
++const { rows: _rows, ...printable } = summary;
++console.log(JSON.stringify(printable, null, 1));
+diff --git a/tools/benchmark/synth.mjs b/tools/benchmark/synth.mjs
+index ddc21d9..c316e1d 100644
+--- a/tools/benchmark/synth.mjs
++++ b/tools/benchmark/synth.mjs
+@@ -171,3 +171,72 @@ export const CONDITIONS = {
+   blur_noise: (image, random) => noise(boxBlur(image, Math.max(2, Math.round(image.width / 160))), 9, random),
+   hard: (image, random) => noise(boxBlur(sleeve(residualPerspective(lighting(image, { gain: 0.75, gamma: 1.1, tint: [1.08, 1, 0.85] }), 0.02, random), random, { glare: 0.4 }), Math.max(1, Math.round(image.width / 250))), 7, random)
+ };
++
++/**
++ * Places a card scan into a larger "photo": textured background, perspective
++ * (tilted phone), optional sleeve margin and glare. Returns the photo and the
++ * card corners. Used by the browser end-to-end benchmark so that OpenCV card
++ * detection and perspective correction are exercised for real.
++ */
++export function placeOnBackground(card, random, {
++  width = 1500, height = 2000, tilt = 0.08, coverage = 0.62,
++  background = "grey", withSleeve = false, glare = 0
++} = {}) {
++  const out = { width, height, data: new Uint8ClampedArray(width * height * 4) };
++  const bg = {
++    grey: [176, 178, 182], white: [232, 232, 228], dark: [48, 50, 56], wood: [150, 104, 62]
++  }[background] ?? [176, 178, 182];
++  for (let y = 0; y < height; y++) {
++    for (let x = 0; x < width; x++) {
++      const o = (y * width + x) * 4;
++      const grain = background === "wood" ? 18 * Math.sin(y / 9 + Math.sin(x / 60) * 3) : 0;
++      const shade = 1 - 0.18 * ((x / width - 0.3) ** 2 + (y / height - 0.4) ** 2);
++      const n = (random() - 0.5) * 10;
++      out.data[o] = (bg[0] + grain) * shade + n; out.data[o + 1] = (bg[1] + grain * 0.7) * shade + n;
++      out.data[o + 2] = (bg[2] + grain * 0.4) * shade + n; out.data[o + 3] = 255;
++    }
++  }
++  const cardH = height * coverage, cardW = cardH * 0.716;
++  const cx = width / 2 + (random() - 0.5) * width * 0.1, cy = height / 2 + (random() - 0.5) * height * 0.08;
++  const j = () => (random() * 2 - 1) * tilt;
++  const quad = [
++    [cx - cardW / 2 + j() * cardW, cy - cardH / 2 + j() * cardH],
++    [cx + cardW / 2 + j() * cardW, cy - cardH / 2 + j() * cardH],
++    [cx + cardW / 2 + j() * cardW, cy + cardH / 2 + j() * cardH],
++    [cx - cardW / 2 + j() * cardW, cy + cardH / 2 + j() * cardH]
++  ];
++  const sleeveMargin = withSleeve ? 0.045 : 0;
++  // Map photo pixels -> card pixels (inverse homography over the outer quad).
++  const outer = quad;
++  const H = homography(outer, [[0, 0], [1, 0], [1, 1], [0, 1]]);
++  const minX = Math.max(0, Math.floor(Math.min(...outer.map(p => p[0])))), maxX = Math.min(width - 1, Math.ceil(Math.max(...outer.map(p => p[0]))));
++  const minY = Math.max(0, Math.floor(Math.min(...outer.map(p => p[1])))), maxY = Math.min(height - 1, Math.ceil(Math.max(...outer.map(p => p[1]))));
++  const pixel = new Float32Array(4);
++  const angle = 0.6 + random() * 0.6, offset = (random() - 0.5) * 0.5;
++  for (let y = minY; y <= maxY; y++) {
++    for (let x = minX; x <= maxX; x++) {
++      const d = H[6] * x + H[7] * y + 1;
++      const u = (H[0] * x + H[1] * y + H[2]) / d, v = (H[3] * x + H[4] * y + H[5]) / d;
++      if (u < 0 || v < 0 || u > 1 || v > 1) continue;
++      const o = (y * width + x) * 4;
++      const cu = (u - sleeveMargin) / (1 - 2 * sleeveMargin), cv = (v - sleeveMargin * 0.75) / (1 - 1.5 * sleeveMargin);
++      if (cu < 0 || cv < 0 || cu > 1 || cv > 1) {
++        // empty sleeve border: background seen through slightly hazy plastic
++        for (let c = 0; c < 3; c++) out.data[o + c] = out.data[o + c] * 0.85 + 34;
++        continue;
++      }
++      sampleBilinear(card, cu * (card.width - 1), cv * (card.height - 1), pixel, 0);
++      for (let c = 0; c < 3; c++) {
++        let value = pixel[c];
++        if (withSleeve) value = value * 0.9 + 20;
++        if (glare) {
++          const t = (u - 0.5) * Math.cos(angle) + (v - 0.5) * Math.sin(angle) - offset;
++          const g = glare * Math.exp(-(t * t) / (2 * 0.07 * 0.07));
++          value = value * (1 - g) + 255 * g;
++        }
++        out.data[o + c] = value;
++      }
++    }
++  }
++  return { image: out, quad };
++}
+-- 
+2.43.0
+

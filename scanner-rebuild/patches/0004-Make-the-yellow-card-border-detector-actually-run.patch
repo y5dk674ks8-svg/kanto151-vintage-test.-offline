@@ -1,0 +1,292 @@
+From 330e919c7634f1b04cc51923883f5d6dce54055a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 11:52:34 +0000
+Subject: [PATCH 4/6] Make the yellow card-border detector actually run
+
+OpenCV.js has no COLOR_RGBA2HSV constant and inRange needs bounds of the
+image size; the yellow mask was therefore always empty and every photo
+fell through to the Canny path that can lock onto a sleeve edge. Convert
+RGBA->RGB->HSV, use full-size bounds and approximate the convex hull so a
+glare notch in the border does not break the 4-corner fit. Also run the
+new test files in CI and update the iPhone test protocol.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_012L5R7y5jZtpfH7RVHMiTXG
+---
+ .github/workflows/catalog-audit.yml | 15 +++++
+ docs/IPHONE-TEST-PROTOCOL.md        | 11 ++--
+ docs/SCANNER-REBUILD.md             | 90 +++++++++++++++++++++++++++++
+ src/card-vision.js                  | 24 +++++---
+ tests/app-shell.test.mjs            |  9 +++
+ tests/scanner-regression.test.mjs   |  9 +++
+ tools/benchmark/e2e-browser.mjs     |  2 +-
+ 7 files changed, 148 insertions(+), 12 deletions(-)
+ create mode 100644 docs/SCANNER-REBUILD.md
+
+diff --git a/.github/workflows/catalog-audit.yml b/.github/workflows/catalog-audit.yml
+index c4cb7af..00a956c 100644
+--- a/.github/workflows/catalog-audit.yml
++++ b/.github/workflows/catalog-audit.yml
+@@ -16,6 +16,13 @@ on:
+       - "src/ocr-adapter.mjs"
+       - "src/card-vision.js"
+       - "src/visual-match.mjs"
++      - "src/visual-features.mjs"
++      - "src/visual-index.mjs"
++      - "src/evidence-fusion.mjs"
++      - "src/name-resolver.mjs"
++      - "catalog/set-metadata.json"
++      - "catalog/visual/**"
++      - "tests/**"
+       - "tests/catalog-loader.test.mjs"
+       - "tests/recognition-pipeline.test.mjs"
+       - "tests/catalog-data.test.mjs"
+@@ -50,6 +57,14 @@ jobs:
+         run: node --test tests/app-shell.test.mjs
+       - name: Test visual feature ranking
+         run: node --test tests/visual-match.test.mjs
++      - name: Test collector-number interpretation
++        run: node --test tests/collector-number.test.mjs
++      - name: Test catalog-grounded name resolution
++        run: node --test tests/name-resolver.test.mjs
++      - name: Test offline visual descriptors
++        run: node --test tests/visual-features.test.mjs
++      - name: Scanner regression suite (Diglett Base Set 47/102 and others)
++        run: node --test tests/scanner-regression.test.mjs
+       - name: Run multilingual catalog audit
+         run: node tools/catalog-audit.mjs
+       - name: Validate generated catalog data
+diff --git a/docs/IPHONE-TEST-PROTOCOL.md b/docs/IPHONE-TEST-PROTOCOL.md
+index 9321354..686d96a 100644
+--- a/docs/IPHONE-TEST-PROTOCOL.md
++++ b/docs/IPHONE-TEST-PROTOCOL.md
+@@ -16,9 +16,10 @@ This checklist applies only to the `catalog-first-rebuild` branch. The preview U
+ 1. Use the original full-card photo, with the entire yellow border visible.
+ 2. Open **Scan kaart** and choose the photo from the library.
+ 3. Confirm that card detection succeeds.
+-4. Inspect the English OCR name passes. They should agree on **Diglett** (minor one-character OCR variation is allowed by the consensus check).
+-5. Inspect the collector-number passes. A number is trusted only when at least two independent crops agree on **47/102**.
+-6. Confirm that the first candidate is **Diglett — Base Set — 47/102**.
++4. Inspect the English OCR name passes (three crops). At least two must resolve to the catalog name **Diglett**; raw OCR noise is allowed because each pass is matched against the catalog vocabulary. OCR confidence values are informational only (Tesseract reports 0 for whitelisted passes).
++5. Inspect the collector-number passes (six crops). A number is trusted only when at least two crops agree on **47/102** and 102 is a printed set total in the catalog.
++6. Confirm that the first candidate is **Diglett — Base Set — 47/102** and that the status panel shows *Pokémon: herkend*, *Set: herkend — Base Set*, *Kaartnummer: gelezen — 47/102* and *Kaartidentiteit: sterk ondersteund*.
++6b. Cover the footer number with a finger and scan again: the panel must show *Set: niet eenduidig* with the reason that the same illustration exists in several sets (Base Set / Base Set 2). Diglett Base Set must stay in the top 5; nothing may be shown as *sterk ondersteund*.
+ 7. Confirm that the scan is not automatically registered; the user must choose the correct printing and confirm it.
+ 
+ **Pass condition:** all identity fields match. A high score or a Diglett name alone is not a pass.
+@@ -41,7 +42,9 @@ For each photo, record:
+ - OCR name text and confidence per pass;
+ - raw number text and confidence per pass;
+ - whether card detection succeeded;
+-- exact top-5 candidate identities and scores;
++- exact top-5 candidate identities and evidence scores;
++- the status panel (Pokémon / set / number / identity) and its reasons;
++- the visual timing shown in the diagnostics (worker or main thread);
+ - whether the correct card was within the top 30;
+ - whether the correct printing could be confirmed.
+ 
+diff --git a/docs/SCANNER-REBUILD.md b/docs/SCANNER-REBUILD.md
+new file mode 100644
+index 0000000..d39543f
+--- /dev/null
++++ b/docs/SCANNER-REBUILD.md
+@@ -0,0 +1,90 @@
++# Scanner rebuild — audit, changes and measurements (2026-11-29)
++
++Branch: `catalog-first-rebuild`. The legacy scanner (`index.html` legacy
++paths, `src/visual-match.mjs`, `src/card-vision.js`) is kept; nothing was
++deleted. Production (`main`) was not touched.
++
++## 1. Audit of the starting point (`d5ccb43`)
++
++| Area | Finding | Severity |
++|---|---|---|
++| Catalog loading | `KantoCatalog` stored the native `fetch` as a method and called `this.fetchImpl(...)`. Browsers throw `TypeError: Illegal invocation`, so the scanner could not load the local catalog at all in Chromium (reproduced with Playwright). | Blocking |
++| OCR confidence | With a character whitelist, Tesseract's LSTM engine reports confidence **0** for every read (same image: 96 without whitelist, 0 with). The consensus rules reject zero-confidence reads, so correct names were thrown away and numbers survived only via the "three zero-confidence crops" exception. | High |
++| Name crop | `[0.035, 0.06, 0.34, 0.16]` cuts the top of the name and the right of long names. 7/40 names correct on 40 card scans. | High |
++| Footer crops | 4 of the 8 footer crops read almost nothing on correctly rectified cards (one: 0/40). They were tuned on a single photo. | Medium |
++| Slash repair | A 5-digit read was always split as "slash dropped": `11102` → 11/102 even though 1/102 (slash read as "1") is equally possible; `41102` → 41/102 instead of possibly 4/102. | High (silent wrong number) |
++| Set total unused | Only the numerator was compared; the printed total ("102") — the only signal separating Base Set from Base Set 2 Diglett, which share artwork — was ignored. | High |
++| Candidate retrieval | Candidates came only from OCR text. When OCR failed, the correct card was not in the list at all; visual comparison only re-ranked ≤12 OCR candidates per language using remote TCGdex images (needs network + CORS). | High (recall) |
++| Visual-first sort | `applyVisualRanking` sorted purely by visual score before text score, so a reprint with identical art could outrank the card on the photo. | High |
++| Duplicate work | In automatic language mode all 8 footer passes ran twice (once per language). | Performance |
++| Name OCR "Evolves from" | Stage 1/2 cards print "Evolves from <pre-evolution>" above the name; a name crop that includes it can yield the pre-evolution. | Safety |
++
++## 2. New recognition architecture
++
++```
++photo ─► OpenCV card detection + perspective (card-vision.js, unchanged)
++          ├─► visual worker: descriptors ─► offline index (all EN records)   [parallel]
++          ├─► name OCR: 3 crops ─► catalog vocabulary (name-resolver.mjs)
++          └─► number OCR: 6 crops, once ─► fraction votes, catalog totals
++                         ▼
++          evidence fusion (evidence-fusion.mjs)
++            name / number / printed total / visual — each can SUPPORT or CONTRADICT
++                         ▼
++          decideIdentity: Pokémon · set · number · identity
++            status: confirmed | ambiguous | conflict | unknown
++                         ▼
++          user confirms card + printing (never automatic)
++```
++
++* **Visual** (`visual-features.mjs`, `visual-index.mjs`, `visual-worker.mjs`):
++  DOM-free, deterministic descriptors — artwork grey thumbnail (NCC), HOG
++  gradient histogram, illumination-invariant chroma, full-card layout,
++  64-bit pHash — computed with exact box averaging so a reference scan and
++  a rectified photo are reduced identically. Query side tries 8 framing
++  hypotheses (detector jitter, sleeve inset). Scores are converted to a
++  per-photo z-score against the whole catalog. Reprints that share artwork
++  are grouped (`artGroup`, calibrated: art ≥ 0.92 and hash ≥ 0.78) — the
++  fusion never lets visual similarity choose between them.
++* **Name OCR**: three crops without whitelist; each pass is matched to the
++  closed catalog vocabulary after removing "Evolves from …", "STAGE",
++  "Basic Pokémon" and HP text. ≥ 2 passes must agree → *consensus*; one
++  clean pass → weak *single* evidence.
++* **Number OCR**: six measured crops; digit-only reads enumerate both
++  slash hypotheses and must be unique; fractions must use a printed set
++  total from `catalog/set-metadata.json` (derived offline from the committed
++  TCGdex snapshots). Agreement of ≥ 2 crops is required.
++* **Fusion**: points per signal; contradictions cost points (a read number
++  or name that does not fit, a decisive visual match to a different
++  artwork). *confirmed* requires two independent signal families, no
++  contradiction and a margin ≥ 2 over the runner-up.
++
++## 3. Measurements
++
++All numbers below were produced in this session by the scripts in
++`tools/benchmark/`. Photos are **generated** from real card scans; they are
++not iPhone photographs. See §4.
++
++MEASUREMENTS_PLACEHOLDER
++
++## 4. Limitations and open work
++
++* **No real phone photos were available.** All accuracy numbers come from
++  real card scans with synthetic photo conditions. Real iPhone photos
++  (motion blur, JPEG/HEIC compression, curved cards, holo foil glare,
++  fingers) must be collected and measured with the same harness.
++* **Visual index source.** TCGdex image hosting answered HTTP 503 during
++  this session, so `catalog/visual/en.json` was built from pokemontcg.io
++  scans (descriptors only; no images committed). Benchmark queries come
++  from the same scans, so the visual numbers are optimistic. Rebuild with
++  `node tools/build-visual-index.mjs --sharp <path-to-sharp>` once TCGdex
++  images are reachable, then re-run the benchmarks.
++* **Japanese**: no reference images → no visual index; the Japanese name
++  crop (one pass) was not re-measured; most vintage Japanese cards print no
++  collector number, so Japanese identity relies on the name and user
++  confirmation. Personal visual references (legacy feature) still work.
++* **Printing / edition** (1st Edition, Shadowless, Unlimited) is not
++  recognised automatically; it is still chosen by the user.
++* OCR crop tables were chosen on 40 English scans; 5 of those cards
++  (the Diglett family) are also in the end-to-end set.
++* iPhone memory/time were not measured on a device: OpenCV (13 MB) and the
++  Japanese model (16 MB) remain the dominant costs.
+diff --git a/src/card-vision.js b/src/card-vision.js
+index fe29b6c..11150f9 100644
+--- a/src/card-vision.js
++++ b/src/card-vision.js
+@@ -39,14 +39,20 @@
+   // Prefer the actual yellow card border over a transparent sleeve edge.
+   // On a neutral/white background the yellow border is a much stronger,
+   // more specific signal than Canny edges, which otherwise select the sleeve.
+-  const hsv=new cv.Mat(),yellowMask=new cv.Mat(),yellowClosed=new cv.Mat();
+-  const yellowLow=new cv.Mat(1,1,cv.CV_8UC3,new cv.Scalar(8,35,55,0));
+-  const yellowHigh=new cv.Mat(1,1,cv.CV_8UC3,new cv.Scalar(48,255,255,0));
++  // OpenCV.js has no COLOR_RGBA2HSV constant (undefined -> no HSV at all)
++  // and inRange needs bounds of the same size as the image; with the former
++  // 1x1 bounds the yellow mask was always empty, so this sleeve-safe path
++  // never ran. Convert RGBA -> RGB -> HSV and use full-size bounds.
++  const rgb=new cv.Mat(),hsv=new cv.Mat(),yellowMask=new cv.Mat(),yellowClosed=new cv.Mat();
++  let yellowLow=null,yellowHigh=null;
+   const yellowKernelSize=Math.max(5,(Math.round(Math.min(src.cols,src.rows)*.012)|1));
+   const yellowKernel=cv.getStructuringElement(cv.MORPH_RECT,new cv.Size(yellowKernelSize,yellowKernelSize));
+   const yellowContours=new cv.MatVector(),yellowHierarchy=new cv.Mat();
+   try{
+-   cv.cvtColor(src,hsv,cv.COLOR_RGBA2HSV);
++   cv.cvtColor(src,rgb,cv.COLOR_RGBA2RGB);
++   cv.cvtColor(rgb,hsv,cv.COLOR_RGB2HSV);
++   yellowLow=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),[8,35,55,0]);
++   yellowHigh=new cv.Mat(hsv.rows,hsv.cols,hsv.type(),[48,255,255,0]);
+    cv.inRange(hsv,yellowLow,yellowHigh,yellowMask);
+    cv.morphologyEx(yellowMask,yellowClosed,cv.MORPH_CLOSE,yellowKernel,new cv.Point(-1,-1),2);
+    cv.findContours(yellowClosed,yellowContours,yellowHierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
+@@ -59,14 +65,18 @@
+     // A large, card-shaped yellow component means the card itself is visible.
+     // Never let the transparent sleeve's stronger Canny edge replace it.
+     largeYellowComponent=true;
+-    const perimeter=cv.arcLength(contour,true);
++    // Approximate the convex hull: glare or a finger can notch the yellow
++    // border, which otherwise prevents a clean 4-corner approximation.
++    const hull=new cv.Mat();cv.convexHull(contour,hull,false,true);
++    const perimeter=cv.arcLength(hull,true);
+     let accepted=null;
+     for(const eps of [.008,.012,.018,.025,.035,.05,.07,.09]){
+      const approx=new cv.Mat();
+-     cv.approxPolyDP(contour,approx,perimeter*eps,true);
++     cv.approxPolyDP(hull,approx,perimeter*eps,true);
+      if(approx.rows===4&&cv.isContourConvex(approx)){accepted=approx;break}
+      approx.delete();
+     }
++    hull.delete();
+     if(!accepted){contour.delete();continue}
+     const data=accepted.data32S,points=[];
+     for(let p=0;p<4;p++)points.push({x:data[p*2],y:data[p*2+1]});
+@@ -87,7 +97,7 @@
+     accepted.delete();contour.delete();
+    }
+   }finally{
+-   [hsv,yellowMask,yellowClosed,yellowLow,yellowHigh,yellowKernel,yellowContours,yellowHierarchy].forEach(m=>{if(m&&m.delete)try{m.delete()}catch(e){}});
++   [rgb,hsv,yellowMask,yellowClosed,yellowLow,yellowHigh,yellowKernel,yellowContours,yellowHierarchy].forEach(m=>{if(m&&m.delete)try{m.delete()}catch(e){}});
+   }
+   // If a substantial yellow card-shaped component was found but could not be
+   // validated, fail closed. Canny would otherwise happily select a larger sleeve edge.
+diff --git a/tests/app-shell.test.mjs b/tests/app-shell.test.mjs
+index e2554df..8716f82 100644
+--- a/tests/app-shell.test.mjs
++++ b/tests/app-shell.test.mjs
+@@ -143,3 +143,12 @@ test("fused scans keep the evidence-fusion order and show field-level status", (
+   assert.match(script, /const byTextThenVisual=\(a,b\)=>b\.score-a\.score\|\|/);
+   assert.doesNotMatch(script, /byVisualThenText/);
+ });
++
++test("yellow-border detection uses a real HSV conversion and full-size bounds", () => {
++  // OpenCV.js has no COLOR_RGBA2HSV; with it (and 1x1 inRange bounds) the
++  // yellow mask was always empty and the sleeve-safe path never ran.
++  assert.doesNotMatch(vision, /COLOR_RGBA2HSV/);
++  assert.match(vision, /cv\.cvtColor\(rgb,hsv,cv\.COLOR_RGB2HSV\)/);
++  assert.match(vision, /new cv\.Mat\(hsv\.rows,hsv\.cols,hsv\.type\(\),\[8,35,55,0\]\)/);
++  assert.match(vision, /cv\.convexHull\(contour,hull,false,true\)/);
++});
+diff --git a/tests/scanner-regression.test.mjs b/tests/scanner-regression.test.mjs
+index a5bb85a..41f003e 100644
+--- a/tests/scanner-regression.test.mjs
++++ b/tests/scanner-regression.test.mjs
+@@ -143,3 +143,12 @@ test("a confident visual match of the WRONG card cannot override name + number",
+   assert.equal(result.identification.status, "conflict");
+   assert.ok(result.candidates[0].contradict.includes("visual"));
+ });
++
++test("offline visual index matches the current catalog", async () => {
++  const records = await catalog.loadLanguage("en");
++  const ids = new Set(records.map(record => record.recordId));
++  const missingFromCatalog = visualIndex.entries.filter(entry => !ids.has(entry.recordId)).map(entry => entry.recordId);
++  assert.deepEqual(missingFromCatalog, [], "index has records the catalog no longer has: rebuild catalog/visual/en.json");
++  const coverage = visualIndex.entries.length / records.length;
++  assert.ok(coverage > 0.95, "visual index covers only " + Math.round(coverage * 100) + "% of English records");
++});
+diff --git a/tools/benchmark/e2e-browser.mjs b/tools/benchmark/e2e-browser.mjs
+index 2d0e43a..e2db222 100644
+--- a/tools/benchmark/e2e-browser.mjs
++++ b/tools/benchmark/e2e-browser.mjs
+@@ -19,7 +19,7 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, inde
+   if (value.startsWith("--")) pairs.push([value.slice(2), all[index + 1]]);
+   return pairs;
+ }, []));
+-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
++const root = args.root ? path.resolve(args.root) : path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+ const sharp = createRequire(path.resolve(args.sharp) + "/")("sharp");
+ const { chromium } = createRequire(import.meta.url)(args.playwright ?? "playwright");
+ const queryDir = path.resolve(args.queries);
+-- 
+2.43.0
+

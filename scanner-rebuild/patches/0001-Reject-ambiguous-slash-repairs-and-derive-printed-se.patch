@@ -1,0 +1,571 @@
+From 5372aad8297344059bd46a8fd53e37d7b0a43ae2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 11:20:47 +0000
+Subject: [PATCH 1/6] Reject ambiguous slash repairs and derive printed set
+ totals
+
+A digit-only footer read such as 11102 can mean 11/102 (slash dropped) or
+1/102 (slash read as 1); the previous repair always picked 11/102. Both
+hypotheses are now enumerated and the read only votes when exactly one
+valid fraction survives. Printed set totals are derived offline from the
+committed TCGdex snapshots into catalog/set-metadata.json.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_012L5R7y5jZtpfH7RVHMiTXG
+---
+ catalog/set-metadata.json       | 255 ++++++++++++++++++++++++++++++++
+ src/ocr-adapter.mjs             | 101 +++++++------
+ tests/app-shell.test.mjs        |   2 +-
+ tests/collector-number.test.mjs |  62 ++++++++
+ tools/build-set-metadata.mjs    |  56 +++++++
+ 5 files changed, 432 insertions(+), 44 deletions(-)
+ create mode 100644 catalog/set-metadata.json
+ create mode 100644 tests/collector-number.test.mjs
+ create mode 100644 tools/build-set-metadata.mjs
+
+diff --git a/catalog/set-metadata.json b/catalog/set-metadata.json
+new file mode 100644
+index 0000000..84a1360
+--- /dev/null
++++ b/catalog/set-metadata.json
+@@ -0,0 +1,255 @@
++{
++  "generatedFrom": "catalog/audit/raw/*-set-details.json (TCGdex cardCount.official)",
++  "languages": {
++    "en": {
++      "miscp": {
++        "setName": "Miscellaneous Promos",
++        "printedNumbering": "unknown",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 1
++      },
++      "base1": {
++        "setName": "Base Set",
++        "printedNumbering": "fraction",
++        "printedTotal": 102,
++        "sourceTotalWithSecrets": 102
++      },
++      "base2": {
++        "setName": "Jungle",
++        "printedNumbering": "fraction",
++        "printedTotal": 64,
++        "sourceTotalWithSecrets": 64
++      },
++      "basep": {
++        "setName": "Wizards Black Star Promos",
++        "printedNumbering": "number-only",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 53
++      },
++      "base3": {
++        "setName": "Fossil",
++        "printedNumbering": "fraction",
++        "printedTotal": 62,
++        "sourceTotalWithSecrets": 62
++      },
++      "base4": {
++        "setName": "Base Set 2",
++        "printedNumbering": "fraction",
++        "printedTotal": 130,
++        "sourceTotalWithSecrets": 130
++      },
++      "base5": {
++        "setName": "Team Rocket",
++        "printedNumbering": "fraction",
++        "printedTotal": 82,
++        "sourceTotalWithSecrets": 83
++      },
++      "gym1": {
++        "setName": "Gym Heroes",
++        "printedNumbering": "fraction",
++        "printedTotal": 132,
++        "sourceTotalWithSecrets": 132
++      },
++      "gym2": {
++        "setName": "Gym Challenge",
++        "printedNumbering": "fraction",
++        "printedTotal": 132,
++        "sourceTotalWithSecrets": 132
++      },
++      "neo1": {
++        "setName": "Neo Genesis",
++        "printedNumbering": "fraction",
++        "printedTotal": 111,
++        "sourceTotalWithSecrets": 111
++      },
++      "neo2": {
++        "setName": "Neo Discovery",
++        "printedNumbering": "fraction",
++        "printedTotal": 75,
++        "sourceTotalWithSecrets": 75
++      },
++      "si1": {
++        "setName": "Southern Islands",
++        "printedNumbering": "fraction",
++        "printedTotal": 18,
++        "sourceTotalWithSecrets": 18
++      },
++      "neo3": {
++        "setName": "Neo Revelation",
++        "printedNumbering": "fraction",
++        "printedTotal": 64,
++        "sourceTotalWithSecrets": 66
++      },
++      "neo4": {
++        "setName": "Neo Destiny",
++        "printedNumbering": "fraction",
++        "printedTotal": 105,
++        "sourceTotalWithSecrets": 113
++      },
++      "lc": {
++        "setName": "Legendary Collection",
++        "printedNumbering": "fraction",
++        "printedTotal": 110,
++        "sourceTotalWithSecrets": 110
++      },
++      "ecard1": {
++        "setName": "Expedition Base Set",
++        "printedNumbering": "fraction",
++        "printedTotal": 165,
++        "sourceTotalWithSecrets": 165
++      },
++      "bog": {
++        "setName": "Best of game",
++        "printedNumbering": "unknown",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 9
++      }
++    },
++    "ja": {
++      "PMCG1": {
++        "setName": "拡張パック",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 102
++      },
++      "PMCG2": {
++        "setName": "ポケモンジャングル",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 48
++      },
++      "PMCG3": {
++        "setName": "化石の秘密",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 48
++      },
++      "PMCG4": {
++        "setName": "ロケット団",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 65
++      },
++      "unnumbered-promos-1998": {
++        "setName": "Unnumbered Promos (1998)",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": null
++      },
++      "vending1": {
++        "setName": "Vending Series 1",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": null
++      },
++      "vending2": {
++        "setName": "Vending Series 2",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": null
++      },
++      "PMCG5": {
++        "setName": "リーダーズスタジアム",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 96
++      },
++      "vending3": {
++        "setName": "Vending Series 3",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": null
++      },
++      "cd-promo-1999": {
++        "setName": "CD Promo (1999)",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": null
++      },
++      "PMCG6": {
++        "setName": "闇からの挑戦",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 98
++      },
++      "southern-islands": {
++        "setName": "Southern Islands",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": null
++      },
++      "neo-premium-file-2": {
++        "setName": "Neo Premium File 2",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": null
++      },
++      "neo1": {
++        "setName": "金、銀、新世界へ...",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 96
++      },
++      "neo2": {
++        "setName": "遺跡をこえて...",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 57
++      },
++      "neo3": {
++        "setName": "めざめる伝説",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 57
++      },
++      "neo4": {
++        "setName": "闇、そして光へ...",
++        "printedNumbering": "none",
++        "printedTotal": null,
++        "sourceTotalWithSecrets": 113
++      },
++      "VS1": {
++        "setName": "ポケモンカード★VS",
++        "printedNumbering": "fraction",
++        "printedTotal": 141,
++        "sourceTotalWithSecrets": 143
++      },
++      "web1": {
++        "setName": "ポケモンカード★web",
++        "printedNumbering": "fraction",
++        "printedTotal": 48,
++        "sourceTotalWithSecrets": 48
++      },
++      "E1": {
++        "setName": "基本拡張パック",
++        "printedNumbering": "fraction",
++        "printedTotal": 128,
++        "sourceTotalWithSecrets": 128
++      },
++      "E2": {
++        "setName": "地図にない町",
++        "printedNumbering": "fraction",
++        "printedTotal": 92,
++        "sourceTotalWithSecrets": 92
++      },
++      "E3": {
++        "setName": "海からの風",
++        "printedNumbering": "fraction",
++        "printedTotal": 87,
++        "sourceTotalWithSecrets": 90
++      },
++      "E4": {
++        "setName": "裂けた大地",
++        "printedNumbering": "fraction",
++        "printedTotal": 88,
++        "sourceTotalWithSecrets": 91
++      },
++      "E5": {
++        "setName": "神秘なる山",
++        "printedNumbering": "fraction",
++        "printedTotal": 88,
++        "sourceTotalWithSecrets": 91
++      }
++    }
++  }
++}
+diff --git a/src/ocr-adapter.mjs b/src/ocr-adapter.mjs
+index d82e9fe..6d44661 100644
+--- a/src/ocr-adapter.mjs
++++ b/src/ocr-adapter.mjs
+@@ -104,52 +104,61 @@ export function selectNameRead(reads) {
+   };
+ }
+ 
+-export function selectCollectorNumberRead(reads) {
++/**
++ * Interprets one OCR pass as at most one collector-number fraction.
++ *
++ * Digit-only reads are ambiguous: Tesseract may DROP the printed slash
++ * ("47102") or read it as an extra "1" ("471102"). Both hypotheses are
++ * enumerated together and the read only counts when exactly one valid
++ * fraction survives. Example: "11102" can be 11/102 (slash dropped) or
++ * 1/102 (slash read as "1"), so it is rejected instead of guessed.
++ *
++ * `knownTotals` (Map printedTotal -> highest printed number, incl. secret
++ * rares) grounds validity in the catalog: a fraction whose total is not a
++ * printed set total cannot be real.
++ */
++export function interpretCollectorNumberRead(text, { knownTotals = null } = {}) {
+   const isValidFraction = fraction => {
+     const [number, total] = fraction.split("/").map(Number);
+-    return number > 0 && number <= 250 && total > number && total <= 250;
++    if (!(number > 0) || !(total > 0)) return false;
++    if (knownTotals) {
++      const maxNumber = knownTotals.get(total);
++      return maxNumber != null && number <= maxNumber;
++    }
++    return number <= 250 && total > number && total <= 250;
+   };
++  const raw = String(text ?? "").trim();
++  const explicit = [...new Set([...raw.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
++    .map(match => Number(match[1]) + "/" + Number(match[2])))];
++  if (explicit.length) {
++    return explicit.length === 1 && isValidFraction(explicit[0])
++      ? { fraction: explicit[0], kind: "explicit" }
++      : null;
++  }
++  if (!/^\d{3,7}$/.test(raw)) return null;
++  const hypotheses = new Map();
++  for (let i = 1; i < raw.length; i++) {
++    const fraction = Number(raw.slice(0, i)) + "/" + Number(raw.slice(i));
++    if (raw.slice(0, i).length <= 3 && raw.slice(i).length <= 3 && isValidFraction(fraction)) {
++      hypotheses.set(fraction, "slash-dropped");
++    }
++  }
++  for (let i = 1; i < raw.length - 1; i++) {
++    if (raw[i] !== "1") continue;
++    const left = raw.slice(0, i), right = raw.slice(i + 1);
++    if (left.length > 3 || right.length > 3) continue;
++    const fraction = Number(left) + "/" + Number(right);
++    if (isValidFraction(fraction) && !hypotheses.has(fraction)) hypotheses.set(fraction, "slash-read-as-one");
++  }
++  if (hypotheses.size !== 1) return null;
++  const [[fraction, kind]] = [...hypotheses.entries()];
++  return { fraction, kind };
++}
+ 
++export function selectCollectorNumberRead(reads, options = {}) {
+   // Each crop gets one vote. Multiple distinct patterns inside one crop are
+   // ambiguous and must not inflate that crop's influence.
+-  const votes = reads.map(read => {
+-    const raw = String(read.text ?? "").trim();
+-    const explicit = [...new Set([...raw.matchAll(/(\d{1,3})\s*[\/|]\s*(\d{1,3})/g)]
+-      .map(match => match[1] + "/" + match[2]))];
+-    if (explicit.length) {
+-      return explicit.length === 1 && isValidFraction(explicit[0]) ? explicit[0] : null;
+-    }
+-    if (!/^\d{4,6}$/.test(raw)) return null;
+-
+-    // Slash-less reads are repaired only when there is exactly one valid
+-    // vintage fraction split, e.g. 47102 -> 47/102.
+-    const splits = [];
+-    for (let i = 1; i < raw.length; i++) {
+-      const fraction = Number(raw.slice(0, i)) + "/" + Number(raw.slice(i));
+-      if (isValidFraction(fraction)) splits.push(fraction);
+-    }
+-    const unique = [...new Set(splits)];
+-    if (unique.length === 1) return unique[0];
+-
+-    // On the tiny Base Set footer, Tesseract can read the printed slash as
+-    // "1", turning 47/102 into 471102. Only repair a six-digit read when
+-    // removing one character from an adjacent "11" pair produces exactly
+-    // one valid vintage fraction. Other digit-only strings remain ambiguous.
+-    if (raw.length === 6) {
+-      const slashConfusions = [];
+-      for (let i = 1; i < raw.length; i++) {
+-        if (raw[i] !== "1" || raw[i - 1] !== "1") continue;
+-        const shortened = raw.slice(0, i) + raw.slice(i + 1);
+-        for (let split = 1; split < shortened.length; split++) {
+-          const fraction = Number(shortened.slice(0, split)) + "/" + Number(shortened.slice(split));
+-          if (isValidFraction(fraction)) slashConfusions.push(fraction);
+-        }
+-      }
+-      const repaired = [...new Set(slashConfusions)];
+-      return repaired.length === 1 ? repaired[0] : null;
+-    }
+-    return null;
+-  });
++  const votes = reads.map(read => interpretCollectorNumberRead(read.text, options)?.fraction ?? null);
+ 
+   const counts = new Map();
+   votes.forEach((vote, index) => {
+@@ -164,6 +173,7 @@ export function selectCollectorNumberRead(reads) {
+   const hasIndependentConsensus = winner?.[1].count >= 2;
+   const clearWinner = ranked.length === 1 ||
+     (ranked.length > 1 && winner[1].count > ranked[1][1].count);
++  const voteSummary = ranked.map(([fraction, entry]) => ({ fraction, count: entry.count }));
+ 
+   if (hasIndependentConsensus && clearWinner) {
+     const confidenceValues = winner[1].supporters
+@@ -176,16 +186,21 @@ export function selectCollectorNumberRead(reads) {
+     // repeated exact reads. Permit that only with three independent crop
+     // votes; two zero-confidence reads remain insufficient.
+     const zeroConfidenceConsensus = allMeasuredZero && winner[1].count >= 3;
++    const accepted = confidenceValues.length > 0 || zeroConfidenceConsensus;
+     return {
+-      text: winner[0],
++      text: accepted ? winner[0] : reads.map(read => read.text).filter(Boolean).join("\n"),
+       confidence: confidenceValues.length
+         ? Math.max(...confidenceValues)
+-        : (zeroConfidenceConsensus ? 0 : null)
++        : (zeroConfidenceConsensus ? 0 : null),
++      votes: voteSummary,
++      dissent: ranked.slice(1).reduce((sum, [, entry]) => sum + entry.count, 0)
+     };
+   }
+   return {
+     text: reads.map(read => read.text).filter(Boolean).join("\n"),
+-    confidence: null
++    confidence: null,
++    votes: voteSummary,
++    dissent: 0
+   };
+ }
+ 
+diff --git a/tests/app-shell.test.mjs b/tests/app-shell.test.mjs
+index 0858c87..21a8243 100644
+--- a/tests/app-shell.test.mjs
++++ b/tests/app-shell.test.mjs
+@@ -47,7 +47,7 @@ test("OCR assets are loaded locally and no OCR CDN is used", () => {
+   assert.match(ocr, /bounds: \[0\.82, 0\.942, 0\.94, 0\.968\], mode: "8", scale: 3/);
+   assert.match(ocr, /bounds: \[0\.78, 0\.94, 0\.98, 0\.98\], mode: "6", scale: 6/);
+   assert.match(ocr, /bounds: \[0\.78, 0\.945, 0\.96, 0\.975\], mode: "11", scale: 6/);
+-  assert.match(ocr, /slashConfusions/);
++  assert.match(ocr, /slash-read-as-one/);
+   assert.match(ocr, /zeroConfidenceConsensus = allMeasuredZero && winner\[1\]\.count >= 3/);
+   assert.match(ocr, /mode: "6", scale: 4/);
+   assert.match(ocr, /mode: "11", scale: 4/);
+diff --git a/tests/collector-number.test.mjs b/tests/collector-number.test.mjs
+new file mode 100644
+index 0000000..9ad4e22
+--- /dev/null
++++ b/tests/collector-number.test.mjs
+@@ -0,0 +1,62 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import fs from "node:fs";
++import { interpretCollectorNumberRead, selectCollectorNumberRead } from "../src/ocr-adapter.mjs";
++
++const setMetadata = JSON.parse(fs.readFileSync("catalog/set-metadata.json", "utf8"));
++
++test("set metadata exposes printed totals only for sets that print fractions", () => {
++  assert.equal(setMetadata.languages.en.base1.printedTotal, 102);
++  assert.equal(setMetadata.languages.en.base4.printedTotal, 130);
++  assert.equal(setMetadata.languages.en.base2.printedTotal, 64);
++  assert.equal(setMetadata.languages.en.basep.printedTotal, null);
++  // Japanese PMCG / Neo cards print no collector number at all.
++  assert.equal(setMetadata.languages.ja.PMCG1.printedTotal, null);
++  assert.equal(setMetadata.languages.ja.PMCG1.printedNumbering, "none");
++  assert.equal(setMetadata.languages.ja.E1.printedTotal, 128);
++});
++
++test("a digit-only read with two slash hypotheses is rejected, not guessed", () => {
++  // "11102" = 11/102 (slash dropped) OR 1/102 (slash read as "1").
++  assert.equal(interpretCollectorNumberRead("11102"), null);
++  // "41102" = 41/102 OR 4/102 (Charizard!). Must not silently become 41/102.
++  assert.equal(interpretCollectorNumberRead("41102"), null);
++  const twoVotes = selectCollectorNumberRead([
++    { text: "41102", confidence: 85 },
++    { text: "41102", confidence: 83 }
++  ]);
++  assert.equal(twoVotes.confidence, null);
++});
++
++test("the Diglett footer misreads still resolve uniquely to 47/102", () => {
++  assert.deepEqual(interpretCollectorNumberRead("471102"), { fraction: "47/102", kind: "slash-read-as-one" });
++  assert.deepEqual(interpretCollectorNumberRead("47102"), { fraction: "47/102", kind: "slash-dropped" });
++  assert.deepEqual(interpretCollectorNumberRead("47/102"), { fraction: "47/102", kind: "explicit" });
++});
++
++test("catalog-known printed totals prune impossible split hypotheses", () => {
++  const knownTotals = new Map([[48, 48], [102, 102]]);
++  // Without the catalog "1248" is 1/248 or 12/48; 248 is no printed total.
++  assert.equal(interpretCollectorNumberRead("1248"), null);
++  assert.deepEqual(interpretCollectorNumberRead("1248", { knownTotals }), { fraction: "12/48", kind: "slash-dropped" });
++  // A fraction whose total is not a printed set total cannot be real.
++  assert.equal(interpretCollectorNumberRead("47/103", { knownTotals }), null);
++});
++
++test("secret-rare numbers above the printed total are allowed only when the catalog has them", () => {
++  const knownTotals = new Map([[82, 83]]); // Team Rocket: Dark Raichu 83/82
++  assert.deepEqual(interpretCollectorNumberRead("83/82", { knownTotals }), { fraction: "83/82", kind: "explicit" });
++  assert.equal(interpretCollectorNumberRead("84/82", { knownTotals }), null);
++  assert.equal(interpretCollectorNumberRead("83/82"), null);
++});
++
++test("vote summary is exposed so the ranker can see OCR dissent", () => {
++  const result = selectCollectorNumberRead([
++    { text: "47/102", confidence: 80 },
++    { text: "47/102", confidence: 76 },
++    { text: "41/102", confidence: 72 }
++  ]);
++  assert.equal(result.text, "47/102");
++  assert.equal(result.dissent, 1);
++  assert.deepEqual(result.votes, [{ fraction: "47/102", count: 2 }, { fraction: "41/102", count: 1 }]);
++});
+diff --git a/tools/build-set-metadata.mjs b/tools/build-set-metadata.mjs
+new file mode 100644
+index 0000000..457d0db
+--- /dev/null
++++ b/tools/build-set-metadata.mjs
+@@ -0,0 +1,56 @@
++#!/usr/bin/env node
++// Derives printed set totals from the committed raw TCGdex snapshots.
++// Offline and deterministic: it never fetches anything and never edits card
++// records. Output: catalog/set-metadata.json
++//
++// The printed total ("102" in "47/102") is a strong, independent set signal:
++// Diglett Base Set (47/102) and Diglett Base Set 2 (71/130) share identical
++// artwork, so only the footer fraction separates them.
++import fs from "node:fs";
++import path from "node:path";
++
++const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
++const read = file => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
++const index = read("catalog/index.json");
++
++// How the physical card prints its collector number. Only sets listed here
++// as "fraction" may use the printed total as set evidence. Everything else is
++// conservative: a missing number is expected, never a contradiction.
++//  - English WotC main sets print "NN/TTT".
++//  - English Black Star promos print a bare number; other promo groups are
++//    left "unknown" until verified against physical cards.
++//  - Japanese PMCG / Neo / Vending print no collector number.
++//  - Japanese e-Card (E1–E5), VS and web print "NNN/TTT".
++const NUMBERING = {
++  en: {
++    base1: "fraction", base2: "fraction", base3: "fraction", base4: "fraction",
++    base5: "fraction", gym1: "fraction", gym2: "fraction", neo1: "fraction",
++    neo2: "fraction", neo3: "fraction", neo4: "fraction", lc: "fraction",
++    ecard1: "fraction", si1: "fraction",
++    basep: "number-only", miscp: "unknown", bog: "unknown"
++  },
++  ja: {
++    E1: "fraction", E2: "fraction", E3: "fraction", E4: "fraction", E5: "fraction",
++    VS1: "fraction", web1: "fraction"
++  }
++};
++
++const out = { generatedFrom: "catalog/audit/raw/*-set-details.json (TCGdex cardCount.official)", languages: {} };
++for (const language of Object.keys(index.languages)) {
++  const raw = read(`catalog/audit/raw/${language}-set-details.json`);
++  const byId = new Map(raw.map(set => [set.id, set]));
++  out.languages[language] = {};
++  for (const entry of index.languages[language]) {
++    const source = byId.get(entry.setId);
++    const numbering = NUMBERING[language]?.[entry.setId] ?? (language === "ja" ? "none" : "unknown");
++    const official = Number(source?.cardCount?.official);
++    out.languages[language][entry.setId] = {
++      setName: entry.setName,
++      printedNumbering: numbering,
++      printedTotal: numbering === "fraction" && Number.isFinite(official) && official > 0 ? official : null,
++      sourceTotalWithSecrets: Number.isFinite(Number(source?.cardCount?.total)) ? Number(source.cardCount.total) : null
++    };
++  }
++}
++fs.writeFileSync(path.join(root, "catalog/set-metadata.json"), JSON.stringify(out, null, 2) + "\n");
++console.log("Wrote catalog/set-metadata.json");
+-- 
+2.43.0
+

@@ -1,0 +1,6370 @@
+{
+ "generatedAt": "2026-11-29T12:01:11.659Z",
+ "note": "Real app in headless Chromium (desktop CPU). Photos are generated from card scans, not real phone photos.",
+ "cards": 30,
+ "conditions": [
+  "straight",
+  "angled",
+  "sleeve",
+  "dark_bg",
+  "wood"
+ ],
+ "language": "auto",
+ "runs": 150,
+ "detected": 100,
+ "top1": 96,
+ "top5": 100,
+ "recall30": 100,
+ "legacyRecall30": 98,
+ "legacyTop1": 76.7,
+ "confirmed": 83.3,
+ "falseConfirm": 0,
+ "uncertain": 16.7,
+ "ocrNameCorrect": 98,
+ "ocrNumberCorrect": 74,
+ "ocrNumberWrong": 1.3,
+ "elapsedMs": {
+  "median": 3025,
+  "p95": 3882
+ },
+ "peakJsHeapMB": 123,
+ "byCondition": {
+  "straight": {
+   "runs": 30,
+   "detected": 100,
+   "top1": 96.7,
+   "recall30": 100,
+   "falseConfirm": 0
+  },
+  "angled": {
+   "runs": 30,
+   "detected": 100,
+   "top1": 96.7,
+   "recall30": 100,
+   "falseConfirm": 0
+  },
+  "sleeve": {
+   "runs": 30,
+   "detected": 100,
+   "top1": 93.3,
+   "recall30": 100,
+   "falseConfirm": 0
+  },
+  "dark_bg": {
+   "runs": 30,
+   "detected": 100,
+   "top1": 96.7,
+   "recall30": 100,
+   "falseConfirm": 0
+  },
+  "wood": {
+   "runs": 30,
+   "detected": 100,
+   "top1": 96.7,
+   "recall30": 100,
+   "falseConfirm": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "en:base1-47",
+   "condition": "straight",
+   "elapsedMs": 6575,
+   "detected": true,
+   "memory": 79,
+   "rank": 0,
+   "top": [
+    "en:base1-47",
+    "en:base4-71",
+    "ja:neo4-047"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett 3 @92",
+    "Basic Pokémon\nDiglett 3 @94",
+    "Basic Pokémon\nDiglett 3 @94"
+   ],
+   "ocrNumber": "47/102",
+   "ocrNumberPasses": [
+    "47/102 @0",
+    "471102 @0",
+    "1ere it feeds on plant\nund. LV.8 #50\n1EFREAK. © 1999 Wizards. 47/102 @ @82",
+    "199947/102 @0",
+    "| @0",
+    "de rh oo @25"
+   ],
+   "visualTop": "en:base1-47",
+   "visualMs": 233.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-47",
+   "condition": "angled",
+   "elapsedMs": 2766,
+   "detected": true,
+   "memory": 88,
+   "rank": 0,
+   "top": [
+    "en:base1-47",
+    "en:base4-71",
+    "ja:neo4-047"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett 3 @93",
+    "Basic Pokémon\nDiglett 3 @93",
+    "Basic Pokémon\nDiglett 3 @94"
+   ],
+   "ocrNumber": "47/102",
+   "ocrNumberPasses": [
+    "47/102 @0",
+    "471102 @0",
+    "here it feeds on plant\nund. LV.8 #50\nEFREAK. © 1999 Wizards. 47/102 © @77",
+    "19947/102 @0",
+    "4 @19",
+    "dmb rw EE @35"
+   ],
+   "visualTop": "en:base1-47",
+   "visualMs": 131.1999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-47",
+   "condition": "sleeve",
+   "elapsedMs": 2673,
+   "detected": true,
+   "memory": 86,
+   "rank": 0,
+   "top": [
+    "en:base1-47",
+    "en:base4-71",
+    "ja:neo4-047"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett 3 @93",
+    "Basic Pokémon\nDiglett 3 @93",
+    "Basic Pokémon\nDiglett 3 @94"
+   ],
+   "ocrNumber": "47/102",
+   "ocrNumberPasses": [
+    "5\n0 0\n471 @42",
+    "47/102 @0",
+    "rere it feeds on plant\nind. LV.8 #50\nIEFREAK. © 1999 Wizards. 47/102 @ @78",
+    "19947/1102 @0",
+    " @0",
+    "hors fe feet | @24"
+   ],
+   "visualTop": "en:base1-47",
+   "visualMs": 181.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-47",
+   "condition": "dark_bg",
+   "elapsedMs": 2911,
+   "detected": true,
+   "memory": 91,
+   "rank": 0,
+   "top": [
+    "en:base1-47",
+    "en:base4-71",
+    "ja:neo4-047"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett 3 @93",
+    "Basic Pokémon\nDiglett 3 @93",
+    "Basic Pokémon\nDiglett 3 @94"
+   ],
+   "ocrNumber": "47/102",
+   "ocrNumberPasses": [
+    "471102 @0",
+    "47102 @0",
+    "rere it feeds on plant\nind. LV.8 #50\n1EFREAK. © 1999 Wizards. 47/102 @ @78",
+    "51999747/102 @0",
+    "1 8 @0",
+    "br 4 @26"
+   ],
+   "visualTop": "en:base1-47",
+   "visualMs": 160.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-47",
+   "condition": "wood",
+   "elapsedMs": 3194,
+   "detected": true,
+   "memory": 88,
+   "rank": 0,
+   "top": [
+    "en:base1-47",
+    "en:base4-71",
+    "ja:neo4-047"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett 3 @94",
+    "Diglett 3 @76",
+    "Digiett : @47"
+   ],
+   "ocrNumber": "47/102",
+   "ocrNumberPasses": [
+    "88\n471102 3 @8",
+    "47/102 @0",
+    "rere it feeds on plant\nund. LV.8 #50\nFREAK. © 1999 Wards “47/102 @ @75",
+    "19947/102 @0",
+    " @0",
+    "he ea @16"
+   ],
+   "visualTop": "en:base1-47",
+   "visualMs": 110.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base4-71",
+   "condition": "straight",
+   "elapsedMs": 2546,
+   "detected": true,
+   "memory": 87,
+   "rank": 0,
+   "top": [
+    "en:base4-71",
+    "en:base1-47",
+    "en:base4-7"
+   ],
+   "legacyRank": 25,
+   "identification": {
+    "status": "conflict",
+    "candidate": "en:base4-71",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @92",
+    "| Basic Pokémon\n9 Riglett @55",
+    "Basic Pokémon\n; Diglett — @64"
+   ],
+   "ocrNumber": "7/130",
+   "ocrNumberPasses": [
+    "7130 @0",
+    "7130 @0",
+    "rere it feeds on plant\nind. LV.8 #50\nEAK. ©1999-2000 Wards. T1130 @ @73",
+    "19993000 71/130 7 @28",
+    "8500 @0",
+    "nd, LYE @26"
+   ],
+   "visualTop": "en:base4-71",
+   "visualMs": 132.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": false
+  },
+  {
+   "id": "en:base4-71",
+   "condition": "angled",
+   "elapsedMs": 2909,
+   "detected": true,
+   "memory": 87,
+   "rank": 0,
+   "top": [
+    "en:base4-71",
+    "en:base1-47",
+    "ja:PMCG6-071"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base4-71",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @92",
+    "| Basic Pokémon\n© Diglett @78",
+    "Basic Pokémon\n~ Diglett\n\\ il J —— @36"
+   ],
+   "ocrNumber": "71/130",
+   "ocrNumberPasses": [
+    "/\n130 @0",
+    "130 @0",
+    "rere it feeds on plant\nind. LV.8 #50\nEAK. ©1999-2000 Wards. 71/130 @ @78",
+    "19993000 71/130 @33",
+    "8 @0",
+    "od LE @25"
+   ],
+   "visualTop": "en:base4-71",
+   "visualMs": 121.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base4-71",
+   "condition": "sleeve",
+   "elapsedMs": 2868,
+   "detected": true,
+   "memory": 86,
+   "rank": 0,
+   "top": [
+    "en:base4-71",
+    "en:base1-47",
+    "en:ecard1-106"
+   ],
+   "legacyRank": 1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:base4-71",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @91",
+    "| Basic Pokémon\n~ Diglett @53",
+    "Basic Pokémon\n~ Diglett\nb | . PEE | TW @48"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "730 @0",
+    "71300 @0",
+    "rere it feeds on plant\nind. LV.8 #50\nEAX. ©1999-2000 Wards. T1130 @ @62",
+    "19993000 711130 @38",
+    "8 @0",
+    "oot i idl @28"
+   ],
+   "visualTop": "en:base4-71",
+   "visualMs": 125.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base4-71",
+   "condition": "dark_bg",
+   "elapsedMs": 3219,
+   "detected": true,
+   "memory": 87,
+   "rank": 0,
+   "top": [
+    "en:base4-71",
+    "en:base1-47",
+    "en:ecard1-106"
+   ],
+   "legacyRank": 1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:base4-71",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @91",
+    "| Basic Pokémon\nTTT\n: - @62",
+    "Basic Pokémon\ni Diglett\n| . J ———— @50"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "730 @0",
+    "1300 @0",
+    "ere it feeds on plant |\nind. LV.8 #50\nEAX. ©1999-2000 Wazards. T1130 @ @76",
+    "19993000 71/130 @40",
+    " @0",
+    "ord eB @35"
+   ],
+   "visualTop": "en:base4-71",
+   "visualMs": 110.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base4-71",
+   "condition": "wood",
+   "elapsedMs": 3226,
+   "detected": true,
+   "memory": 63,
+   "rank": 0,
+   "top": [
+    "en:base4-71",
+    "en:base1-47",
+    "en:ecard1-106"
+   ],
+   "legacyRank": 1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:base4-71",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @92",
+    "| Basic Pokémon\nies. @75",
+    "Basic Pokémon\n; Diglett en @55"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "4\n130 @0",
+    "130 @0",
+    "rere it feeds on plant\nind. LV.8 #50\nEAK. ©1999-2000 Wards. T1130 @ @74",
+    "19992000 711130 @37",
+    "8 @0",
+    "ord pe od @32"
+   ],
+   "visualTop": "en:base4-71",
+   "visualMs": 123,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base5-52",
+   "condition": "straight",
+   "elapsedMs": 2279,
+   "detected": true,
+   "memory": 87,
+   "rank": 0,
+   "top": [
+    "en:base5-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @92",
+    "Basic Pokémon\nDiglett\n| = @73",
+    "Basic Pokémon\nDiglett\n3 @84"
+   ],
+   "ocrNumber": "52/82",
+   "ocrNumberPasses": [
+    "52/82 @0",
+    "58 @0",
+    "ng for scraps of food\ni\nEAK. ©1999-2000 Wards. 52/82 @ @62",
+    "19992000 52/82 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:base5-52",
+   "visualMs": 111.29999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-52",
+   "condition": "angled",
+   "elapsedMs": 2622,
+   "detected": true,
+   "memory": 88,
+   "rank": 0,
+   "top": [
+    "en:base5-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @92",
+    "Diglett\nEEE @63",
+    "Basic Pokémon\nDiglett\ni @74"
+   ],
+   "ocrNumber": "52/82",
+   "ocrNumberPasses": [
+    "52/82 @0",
+    "52/82 @0",
+    "ng for scraft agfod |\nEAK. ©1999-2000 Wizards. 52/82 ® @58",
+    "19992000 52/82 @0",
+    "| @85",
+    "king for scra op : Ss in | @63"
+   ],
+   "visualTop": "en:base5-52",
+   "visualMs": 164.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-52",
+   "condition": "sleeve",
+   "elapsedMs": 2601,
+   "detected": true,
+   "memory": 91,
+   "rank": 0,
+   "top": [
+    "en:base5-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @69",
+    "Basic Pokémon\nDiglett\n| EEE @72",
+    "Basic Pokémon\nDiglett\nTa @79"
+   ],
+   "ocrNumber": "52/82",
+   "ocrNumberPasses": [
+    "52/82 @0",
+    "2/82 @0",
+    "ng for rope]\nEAK. ©1999-2000 Wards. 52/82 @ @53",
+    "19992000 52/82 @0",
+    "7 | @42",
+    "ing for scope Seed | @47"
+   ],
+   "visualTop": "en:base5-52",
+   "visualMs": 203.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-52",
+   "condition": "dark_bg",
+   "elapsedMs": 2391,
+   "detected": true,
+   "memory": 88,
+   "rank": 0,
+   "top": [
+    "en:base5-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "Diglett @93",
+    "Diglett\nrer ars eee @23",
+    "Basic Pokémon\nDiglett\ni @89"
+   ],
+   "ocrNumber": "52/82",
+   "ocrNumberPasses": [
+    "52/82 @0",
+    "52/82 @0",
+    "ng for scraps of food |\nEAK. ©1999-2000 Wizards. 52/82 ® @88",
+    "19992000 52/82 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:base5-52",
+   "visualMs": 191.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-52",
+   "condition": "wood",
+   "elapsedMs": 2852,
+   "detected": true,
+   "memory": 87,
+   "rank": 0,
+   "top": [
+    "en:base5-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "lett @18",
+    "Basic Pokémon\nDiglett\n| RE —— @58",
+    "Basic Pokémon\nDiglett\n} @70"
+   ],
+   "ocrNumber": "52/82",
+   "ocrNumberPasses": [
+    "52/82 @0",
+    "52/82 @0",
+    "ng for scraps ed |\nEAK ©1999-2000 Wards. 52/82 @ @72",
+    "19992000 52/82 @0",
+    "| @0",
+    "king for scoot SES SR | @50"
+   ],
+   "visualTop": "en:base5-52",
+   "visualMs": 126.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-67",
+   "condition": "straight",
+   "elapsedMs": 2984,
+   "detected": true,
+   "memory": 85,
+   "rank": 0,
+   "top": [
+    "en:gym2-67",
+    "en:gym1-67",
+    "ja:PMCG1-067"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-67",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Brock's Diglett",
+   "ocrNamePasses": [
+    "Brock’s Diglett @91",
+    "Basic rer ?\n~ Brock’s Diglett\nLR RA—— @46",
+    "Basic Pokémon 4\nBrock’s Diglett @91"
+   ],
+   "ocrNumber": "67/132",
+   "ocrNumberPasses": [
+    "671132 @0",
+    "6711320 @0",
+    "-.\nEAK. ©1999-2000 Wizards 67/1320 @50",
+    "019992000671132 @0",
+    "2 2 @24",
+    "Ve @42"
+   ],
+   "visualTop": "en:gym2-67",
+   "visualMs": 115.40000000037253,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-67",
+   "condition": "angled",
+   "elapsedMs": 3005,
+   "detected": true,
+   "memory": 88,
+   "rank": 0,
+   "top": [
+    "en:gym2-67",
+    "en:gym1-67",
+    "ja:PMCG1-067"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-67",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Brock's Diglett",
+   "ocrNamePasses": [
+    "Brock’s Diglett @91",
+    "Basic Pokémon 4\n~ Brock’s Diglett\nLN — @54",
+    "Basic Pokémon\nBrock’s Diglett @92"
+   ],
+   "ocrNumber": "67/132",
+   "ocrNumberPasses": [
+    "671132 @0",
+    "6711320 @0",
+    "-.\nEAK. ©1999-2000 Wards 67/132 @ @46",
+    "019992000 67/1320 @45",
+    " @0",
+    "Vey @47"
+   ],
+   "visualTop": "en:gym2-67",
+   "visualMs": 120.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-67",
+   "condition": "sleeve",
+   "elapsedMs": 2866,
+   "detected": true,
+   "memory": 87,
+   "rank": 0,
+   "top": [
+    "en:gym2-67",
+    "en:gym1-67",
+    "ja:PMCG1-067"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-67",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Brock's Diglett",
+   "ocrNamePasses": [
+    "Brock’s Diglett @90",
+    "Basic Pokémon :\n~ Brock’s Diglett\nLRA ——— @55",
+    "Basic Pokémon 4\nBrock’s Diglett @91"
+   ],
+   "ocrNumber": "67/132",
+   "ocrNumberPasses": [
+    "6711320 @0",
+    "6711320 @0",
+    "va.\nFAK ©1999-2000 Wards 67/1320 @55",
+    "019992000 67/1320 @31",
+    " @0",
+    "A 2\" gk @10"
+   ],
+   "visualTop": "en:gym2-67",
+   "visualMs": 138.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-67",
+   "condition": "dark_bg",
+   "elapsedMs": 3209,
+   "detected": true,
+   "memory": 88,
+   "rank": 0,
+   "top": [
+    "en:gym2-67",
+    "en:gym1-39",
+    "en:gym2-22"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-67",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Brock's Diglett",
+   "ocrNamePasses": [
+    "Brock’s Diglett @90",
+    "Basic Pokémon 4\n~ Brock’s Diglett\nLR — @55",
+    "Basic Pokémon 2\nBrock’s Diglett @88"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "6711320 @0",
+    "67/1329 @1",
+    "-.\nFAK ©1999-2000 Warde 677132 @ @48",
+    "019992000671132 @0",
+    " @0",
+    "a. @41"
+   ],
+   "visualTop": "en:gym2-67",
+   "visualMs": 148.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:gym2-67",
+   "condition": "wood",
+   "elapsedMs": 2819,
+   "detected": true,
+   "memory": 89,
+   "rank": 0,
+   "top": [
+    "en:gym2-67",
+    "en:gym1-67",
+    "ja:PMCG1-067"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-67",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Brock's Diglett",
+   "ocrNamePasses": [
+    "Brock’s Diglett @91",
+    "Basic rr 4\n~ Brock s Diglett @69",
+    "Basic Pokémon 4\nBrock’s Diglett\nEEE @82"
+   ],
+   "ocrNumber": "67/132",
+   "ocrNumberPasses": [
+    "67/132 @0",
+    "6711320 @0",
+    "-,\nFAK. ©1999-2000 Wards 67/1320 @40",
+    "19992000671132 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:gym2-67",
+   "visualMs": 115.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:ecard1-106",
+   "condition": "straight",
+   "elapsedMs": 3154,
+   "detected": true,
+   "memory": 53,
+   "rank": 0,
+   "top": [
+    "en:ecard1-106",
+    "en:base5-52",
+    "en:base4-71"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:ecard1-106",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "; Diglett @16",
+    "££ T_T\npo glett @24",
+    "Diglett\nk @45"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "3 @0",
+    "4\n\n148\n\n13\n\n5 @3",
+    "-. > i 3\n- ht. AN\nPong » Corie we -\nada fa . »\nPP v P\n~ )\n» - » oo. » » . » »\n'\n’ :\non :\n» . » » » » » » »\nTE a a @41",
+    " @0",
+    "106/165 @0",
+    "4 a -» » » » . . @34"
+   ],
+   "visualTop": "en:ecard1-106",
+   "visualMs": 220.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:ecard1-106",
+   "condition": "angled",
+   "elapsedMs": 2725,
+   "detected": true,
+   "memory": 53,
+   "rank": 0,
+   "top": [
+    "en:ecard1-106",
+    "en:base5-52",
+    "en:base4-71"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:ecard1-106",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    ": Diglett @71",
+    ". TT\nDiglett @25",
+    "Diglett\n(- @67"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "1 @0",
+    "4\n\n||\n\n4\n\n28 @0",
+    "' af a + - v >\n. - - or 1 “J _— .\n; = 25 oa . \\ ; >»\n~ p »\n» - » » - » » » -\nB\n» - » » » » » » » @47",
+    " @0",
+    "10611658 @0",
+    "Yamt ita ~ 10 bi65 ® 5d : : @43"
+   ],
+   "visualTop": "en:ecard1-106",
+   "visualMs": 125.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:ecard1-106",
+   "condition": "sleeve",
+   "elapsedMs": 2928,
+   "detected": true,
+   "memory": 87,
+   "rank": 0,
+   "top": [
+    "en:ecard1-106",
+    "en:base5-52",
+    "en:base4-71"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:ecard1-106",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    ": Diglett @63",
+    "Pad Tr\ngtett @20",
+    "Diglett\n6 @48"
+   ],
+   "ocrNumber": "106/165",
+   "ocrNumberPasses": [
+    " @0",
+    "4\n\n|\n\n9 @4",
+    "Pn p —_— ih\namashita 106/165 @\n\nx » » » » » » » »\n: » < » - g » » fo » @47",
+    " @0",
+    "106/165 @0",
+    "ams 106165: rs @42"
+   ],
+   "visualTop": "en:ecard1-106",
+   "visualMs": 117.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:ecard1-106",
+   "condition": "dark_bg",
+   "elapsedMs": 3045,
+   "detected": true,
+   "memory": 86,
+   "rank": 0,
+   "top": [
+    "en:ecard1-106",
+    "en:base5-52",
+    "en:base4-71"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:ecard1-106",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    ": Diglett @68",
+    "& ——T\nRslett @8",
+    "Diglett @90"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "20 9\n1 @0",
+    "5 1\n\n2\n\n8\n\n20 @9",
+    "®. . » . » » » » »\n4 ’ ; <\nFe ) .\n\n. » » » » » » » » @50",
+    " @0",
+    "106/165 @0",
+    "WA . 106li65®” — @16"
+   ],
+   "visualTop": "en:ecard1-106",
+   "visualMs": 216.3000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:ecard1-106",
+   "condition": "wood",
+   "elapsedMs": 3488,
+   "detected": true,
+   "memory": 62,
+   "rank": 0,
+   "top": [
+    "en:ecard1-106",
+    "en:base5-52",
+    "en:base4-71"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:ecard1-106",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Diglett",
+   "ocrNamePasses": [
+    "i viglett @31",
+    "Ce —eT—le\n(Diglett @6",
+    "Diglett\nk @45"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "4\n4 14\n0 4\n3 @14",
+    "24\n\n/\n\n2 @0",
+    "o_o tt\namashita 106/165 ® @52",
+    "| 5 @24",
+    " @0",
+    "Yamashite 1061 165.8 ) | v: @35"
+   ],
+   "visualTop": "en:ecard1-106",
+   "visualMs": 112.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base1-34",
+   "condition": "straight",
+   "elapsedMs": 3151,
+   "detected": true,
+   "memory": 49,
+   "rank": 0,
+   "top": [
+    "en:base1-34",
+    "en:base4-49",
+    "en:lc-51"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-34",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Machoke",
+   "ocrNamePasses": [
+    "5 Machoke 8 @78",
+    "STAGE | Evolves from Machop Put Machoke\nfF 25,4 Machoke 8 @82",
+    "sTheE | Evolves from Machop Put Machoke\nLEN Machoke 8\nLY ; aa @62"
+   ],
+   "ocrNumber": "34/102",
+   "ocrNumberPasses": [
+    "34/102 @0",
+    "34/102 @0",
+    "must wear a power-\nLV. 40 #67\nIEFREAK. © 1999 Waards. 34/102 © @50",
+    "199934/102 @0",
+    "40 @0",
+    "Sy hpi Fae @10"
+   ],
+   "visualTop": "en:base1-34",
+   "visualMs": 206.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-34",
+   "condition": "angled",
+   "elapsedMs": 2765,
+   "detected": true,
+   "memory": 84,
+   "rank": 0,
+   "top": [
+    "en:base1-34",
+    "en:base4-49",
+    "en:lc-51"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-34",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Machoke",
+   "ocrNamePasses": [
+    "5 Machoke 8 @83",
+    "STAGE | Evolves from Machop Put Machoke\nfF 29, Machoke 8 @81",
+    "stheE. Evolves from Machop Put Machoke\nUN Machoke 8 @72"
+   ],
+   "ocrNumber": "34/102",
+   "ocrNumberPasses": [
+    "341102 @0",
+    "34/102 @0",
+    "‘must wear a power-\nLV.40 #67 ©\nIEFREAK. © 1999 Wizards. 34/102 ¢ @59",
+    "199934/102 @0",
+    " @0",
+    "4 hpisaris is @29"
+   ],
+   "visualTop": "en:base1-34",
+   "visualMs": 140.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-34",
+   "condition": "sleeve",
+   "elapsedMs": 3526,
+   "detected": true,
+   "memory": 87,
+   "rank": 0,
+   "top": [
+    "en:base1-34",
+    "en:lc-51",
+    "en:base4-49"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-34",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Machoke",
+   "ocrNamePasses": [
+    "“5 + Machoke 8 @47",
+    "STAGE | Evolves from Machop Put Machoke\nMachoke 8\n4 a - “ud JPR @70",
+    "STAGE | Evolves from Machop Put Machoke\nLEN Machoke 8\nS$ a po i @67"
+   ],
+   "ocrNumber": "34/102",
+   "ocrNumberPasses": [
+    "341102 @0",
+    "341102 @0",
+    "must wear a power-\nLv.40 #67 =\nEFREAK. © 1999 Waards. 34/102 ¢ @63",
+    "199934/102 @0",
+    "0 @0",
+    "reves | @18"
+   ],
+   "visualTop": "en:base1-34",
+   "visualMs": 130.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-34",
+   "condition": "dark_bg",
+   "elapsedMs": 3518,
+   "detected": true,
+   "memory": 60,
+   "rank": 0,
+   "top": [
+    "en:base1-34",
+    "en:base4-49",
+    "en:lc-51"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-34",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Machoke",
+   "ocrNamePasses": [
+    "5 Machoke 8 @82",
+    "STAGE | Evolves from Machop Put Machoke\nry Machoke 8 @90",
+    "sees Evolves from Machop Put Machoke\ni 2 » Machoke 8\n$ .  . » J — @56"
+   ],
+   "ocrNumber": "34/102",
+   "ocrNumberPasses": [
+    "34/102 @0",
+    "34/102 @0",
+    "must wear a power-\nLV.40 #67\nIEFREAK. © 1999 Wizards. 34/102 @65",
+    "199934/102 @0",
+    "406 @0",
+    "i hpi id @15"
+   ],
+   "visualTop": "en:base1-34",
+   "visualMs": 134.6999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-34",
+   "condition": "wood",
+   "elapsedMs": 3273,
+   "detected": true,
+   "memory": 59,
+   "rank": 0,
+   "top": [
+    "en:base1-34",
+    "en:base4-49",
+    "en:lc-51"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-34",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Machoke",
+   "ocrNamePasses": [
+    "5 Machoke 8 @82",
+    "STAGE | Evolves from Machop Put Machoke\non Machoke 8 @85",
+    "sTReE | Evolves from Machop Put Machoke\nJ 2 » Machoke 8\n4 ; py amine @67"
+   ],
+   "ocrNumber": "34/102",
+   "ocrNumberPasses": [
+    "34/102 @83",
+    "341102 @0",
+    "must wear a power-\nLV.40 #67\nIEFREAK. © 1999Waards. 34/102 & @67",
+    "199934/102 @0",
+    " @0",
+    "pigs st: 1s @29"
+   ],
+   "visualTop": "en:base1-34",
+   "visualMs": 119.6999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo3-29",
+   "condition": "straight",
+   "elapsedMs": 3232,
+   "detected": true,
+   "memory": 60,
+   "rank": 0,
+   "top": [
+    "en:neo3-29",
+    "en:base3-34",
+    "en:base5-24"
+   ],
+   "legacyRank": 5,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo3-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Golbat",
+   "ocrNamePasses": [
+    "Rd Golbat @67",
+    "STAGE | Evolves from Zubat Put Golbat\ndi N\nfor A Golbat\nAREER @68",
+    "STAGE | Evolves from Zubat Put Golbat\nRd Golbat\nAREER @81"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "29/64 @0",
+    "19/64 @0",
+    "d at once. If it has\nLY. 27 #42\ns. GAMEFREAK. 19/64 ¢ @83",
+    "29/64 3 @46",
+    "| @24",
+    "Ea @24"
+   ],
+   "visualTop": "en:neo3-29",
+   "visualMs": 119.29999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:neo3-29",
+   "condition": "angled",
+   "elapsedMs": 3233,
+   "detected": true,
+   "memory": 81,
+   "rank": 0,
+   "top": [
+    "en:neo3-29",
+    "en:base2-29",
+    "ja:neo1-029"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo3-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Golbat",
+   "ocrNamePasses": [
+    "Rd Golbat @55",
+    "STAGE | Evolves from Zubat Put Golbat\ndi NB\n| ar A Golbat\nAREER @75",
+    "STAGE | Evolves from Zubat Put Golbat\nA Golbat\nNEE @79"
+   ],
+   "ocrNumber": "29/64",
+   "ocrNumberPasses": [
+    "29/64 @0",
+    "29/64 @0",
+    "d at once. If it has\nr. LY. 27 #42\n5. GAMEFREAK. 219/64 ¢ @76",
+    "29/64 @95",
+    "| @33",
+    "a @21"
+   ],
+   "visualTop": "en:neo3-29",
+   "visualMs": 163.39999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo3-29",
+   "condition": "sleeve",
+   "elapsedMs": 3052,
+   "detected": true,
+   "memory": 82,
+   "rank": 0,
+   "top": [
+    "en:neo3-29",
+    "en:base2-29",
+    "ja:neo1-029"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo3-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Golbat",
+   "ocrNamePasses": [
+    "«= Golbat @51",
+    "STAGE | Evolves from Zubot Put Golbat\nor A 4 Golbat\ni BE RT @59",
+    "STAGE | Evolves from Zubot Put Golbat\n| 8 Golbat\nET INNER @72"
+   ],
+   "ocrNumber": "29/64",
+   "ocrNumberPasses": [
+    "29/64 @94",
+    "29/64 @0",
+    "d at once. If it has\nLY. 27 #42\n«. GAMEFREAK. 29/64 & @78",
+    "29/64 @89",
+    "| @8",
+    " @0"
+   ],
+   "visualTop": "en:neo3-29",
+   "visualMs": 113.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo3-29",
+   "condition": "dark_bg",
+   "elapsedMs": 3094,
+   "detected": true,
+   "memory": 55,
+   "rank": 0,
+   "top": [
+    "en:neo3-29",
+    "en:base2-29",
+    "ja:neo1-029"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo3-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Golbat",
+   "ocrNamePasses": [
+    "Rd Golbat @69",
+    "STAGE | Evolves from Zubat Put Golbat\ndi Nu\n| ar A Golbat\nJ ISS @68",
+    "STAGE | Evolves from Zubat Put Golbat\n- Golbat\nZEEE @74"
+   ],
+   "ocrNumber": "29/64",
+   "ocrNumberPasses": [
+    "29/64 | @38",
+    "29/64 @0",
+    "d at once. If it has\nLY. 27 #42\ns. GAMEFREAK. 29/64 ¢ @81",
+    "29/64 @95",
+    "| @0",
+    " @0"
+   ],
+   "visualTop": "en:neo3-29",
+   "visualMs": 113.29999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo3-29",
+   "condition": "wood",
+   "elapsedMs": 3434,
+   "detected": true,
+   "memory": 97,
+   "rank": 0,
+   "top": [
+    "en:neo3-29",
+    "en:base2-29",
+    "ja:neo1-029"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo3-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Golbat",
+   "ocrNamePasses": [
+    "* Golbat @72",
+    "STAGE | Evolves from Zubat Put Golbat\ndN\n[1% Golbat\nAEE @77",
+    "STAGE | Evolves from Zubat Put Golbat\n- Golbat\nTI. @76"
+   ],
+   "ocrNumber": "29/64",
+   "ocrNumberPasses": [
+    "29/64 @54",
+    "29/64 @0",
+    "d at once. If it has\nLY. 27 #42\n5. GAMEFREAK. 29/64 ¢ @79",
+    " @0",
+    " @0",
+    "a @14"
+   ],
+   "visualTop": "en:neo3-29",
+   "visualMs": 209.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-51",
+   "condition": "straight",
+   "elapsedMs": 2967,
+   "detected": true,
+   "memory": 57,
+   "rank": 0,
+   "top": [
+    "en:gym2-51",
+    "en:gym1-51",
+    "ja:PMCG1-051"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-51",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Lt. Surge's Eevee",
+   "ocrNamePasses": [
+    "Lt. Surge’s Eevee @93",
+    "Basic Pokémon\nLt. Surge’s Eevee\nJ EEE @76",
+    "Basic Pokémon\nLt. Surge’s Eevee\nJ EEE @75"
+   ],
+   "ocrNumber": "51/132",
+   "ocrNumberPasses": [
+    "2\n132 @0",
+    "51/132 @0",
+    "AK. ©1999-2000 Wizards. 51/132 @ @52",
+    "019992000 51/132 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:gym2-51",
+   "visualMs": 123.3000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-51",
+   "condition": "angled",
+   "elapsedMs": 2947,
+   "detected": true,
+   "memory": 56,
+   "rank": 0,
+   "top": [
+    "en:gym2-51",
+    "en:gym2-52",
+    "en:gym1-7"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-51",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Lt. Surge's Eevee",
+   "ocrNamePasses": [
+    "Lt. Surge’s Eevee @88",
+    "Basic Pokémon\nLt. Surge’s Eevee\nEE @83",
+    "Basic Pokémon\nLt. Surge’s Eevee\nCEE @83"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "132 @0",
+    "/32\n\n8 @0",
+    "FAK. ©1999-2000 Wizards. 51/132 @ @62",
+    "019992000| 51/132 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:gym2-51",
+   "visualMs": 121,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:gym2-51",
+   "condition": "sleeve",
+   "elapsedMs": 2638,
+   "detected": true,
+   "memory": 99,
+   "rank": 0,
+   "top": [
+    "en:gym2-51",
+    "en:gym1-51",
+    "ja:PMCG1-051"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-51",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Lt. Surge's Eevee",
+   "ocrNamePasses": [
+    "Lt. Surge’s Eevee @93",
+    "Basic Pokémon\nLt. Surge’s Eevee\nEEE @83",
+    "Basic Pokémon\nLt. Surge’s Eevee\nEEE @84"
+   ],
+   "ocrNumber": "51/132",
+   "ocrNumberPasses": [
+    "51/132 @0",
+    "51132 @0",
+    "AK. ©1999-2000 Weards. 51/132 @ @40",
+    "019992000 51/132 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:gym2-51",
+   "visualMs": 163.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-51",
+   "condition": "dark_bg",
+   "elapsedMs": 2675,
+   "detected": true,
+   "memory": 89,
+   "rank": 0,
+   "top": [
+    "en:gym2-51",
+    "en:gym1-51",
+    "ja:PMCG1-051"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-51",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Lt. Surge's Eevee",
+   "ocrNamePasses": [
+    "Lt. Surge’s Eevee @93",
+    "Basic Pokémon\nLt. Surge’s Eevee\nEEE @85",
+    "Basic Pokémon\nLt. Surge’s Eevee\nEEE @84"
+   ],
+   "ocrNumber": "51/132",
+   "ocrNumberPasses": [
+    "51/132 @0",
+    "51/132 @0",
+    "AK 01999-2000 Wards. 51/1329 @39",
+    "019992000 5/32 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:gym2-51",
+   "visualMs": 115,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-51",
+   "condition": "wood",
+   "elapsedMs": 3003,
+   "detected": true,
+   "memory": 90,
+   "rank": 0,
+   "top": [
+    "en:gym2-51",
+    "en:gym2-52",
+    "en:gym1-7"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-51",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Lt. Surge's Eevee",
+   "ocrNamePasses": [
+    "Lt. Surge’s Eevee @93",
+    "Basic Pokémon\nLt. Surge’s Eevee\nIFN 7 i re RIEL Ce Ne ey uP @45",
+    "Basic Pokémon\nLt. Surge’s Eevee\nEEE @85"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "1\n1132 @21",
+    "|\n\n1/132 @0",
+    "AK. ©1999-2000 Wards. 51/132 @41",
+    "019992000 51/1324 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:gym2-51",
+   "visualMs": 124.59999999962747,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base2-47",
+   "condition": "straight",
+   "elapsedMs": 2330,
+   "detected": true,
+   "memory": 69,
+   "rank": 0,
+   "top": [
+    "en:base2-47",
+    "en:base4-62",
+    "en:lc-65"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Tauros",
+   "ocrNamePasses": [
+    "Tauros @89",
+    "Basic Pokémon\nTauros @94",
+    "Basic Pokémon\nTauros @94"
+   ],
+   "ocrNumber": "47/64",
+   "ocrNumberPasses": [
+    "47/64 @0",
+    "47/64 @95",
+    "rges furiously while\nV.32 #128\nMEFREAK. ©1999 Wizards. 47/64 ¢ @77",
+    "1999 47/64 @46",
+    "2| @0",
+    "neat] @28"
+   ],
+   "visualTop": "en:base2-47",
+   "visualMs": 130,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-47",
+   "condition": "angled",
+   "elapsedMs": 2470,
+   "detected": true,
+   "memory": 110,
+   "rank": 0,
+   "top": [
+    "en:base2-47",
+    "en:base4-62",
+    "en:lc-65"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Tauros",
+   "ocrNamePasses": [
+    "Tauros @92",
+    "Basic Pokémon\nlauros @65",
+    "Basic Pokémon\nTauros @94"
+   ],
+   "ocrNumber": "47/64",
+   "ocrNumberPasses": [
+    "47/64 @0",
+    "47/64 4 @55",
+    "rges furiously while\nV.32 #128\nMEFREAK. ©1999 Wizards. 47/64 ¢ @83",
+    "199947/64 @0",
+    "| @0",
+    "Tin Tonia | @36"
+   ],
+   "visualTop": "en:base2-47",
+   "visualMs": 145.6999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-47",
+   "condition": "sleeve",
+   "elapsedMs": 2307,
+   "detected": true,
+   "memory": 79,
+   "rank": 0,
+   "top": [
+    "en:base2-47",
+    "en:lc-65",
+    "en:base4-62"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Tauros",
+   "ocrNamePasses": [
+    "Tauros @92",
+    "Basic Pokémon\nSires @74",
+    "Basic Pokémon\nTauros\n| op @75"
+   ],
+   "ocrNumber": "47/64",
+   "ocrNumberPasses": [
+    "47/64 @0",
+    "47/64 3 @43",
+    "ges furiously while\nv.32 #128\nMEFREAK. ©1999 Wizards. 47/64 ¢ @68",
+    "51999 47/64 3 @30",
+    "5| @0",
+    "anges. fteiiy while | @52"
+   ],
+   "visualTop": "en:base2-47",
+   "visualMs": 137.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-47",
+   "condition": "dark_bg",
+   "elapsedMs": 2510,
+   "detected": true,
+   "memory": 120,
+   "rank": 0,
+   "top": [
+    "en:base2-47",
+    "en:base4-62",
+    "en:lc-65"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Tauros",
+   "ocrNamePasses": [
+    "Tauros @91",
+    "Basic Pokémon\nTauros @94",
+    "Basic Pokémon\nTauros @94"
+   ],
+   "ocrNumber": "47/64",
+   "ocrNumberPasses": [
+    "47/64 @0",
+    "47/64 3 @47",
+    "rges furiously while\nv.32 #128\nMEFREAK. ©1999 Wards. 47/64 @69",
+    "199 47/64 @44",
+    "| @0",
+    "anges, Prioisirgie | @33"
+   ],
+   "visualTop": "en:base2-47",
+   "visualMs": 203.3000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-47",
+   "condition": "wood",
+   "elapsedMs": 2751,
+   "detected": true,
+   "memory": 80,
+   "rank": 0,
+   "top": [
+    "en:base2-47",
+    "en:base4-62",
+    "en:lc-65"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Tauros",
+   "ocrNamePasses": [
+    "Tauros @92",
+    "Basic Pokémon\nTauros @93",
+    "Basic Pokémon\nTauros @93"
+   ],
+   "ocrNumber": "47/64",
+   "ocrNumberPasses": [
+    "47/64 @0",
+    "47/64 3 @56",
+    "rges furiously while\nV.32 #128\nMEFREAK. ©1999 Wizards. 47/64 ¢ @69",
+    "1999 47/64 @45",
+    " @0",
+    "TE, Peistr ve @7"
+   ],
+   "visualTop": "en:base2-47",
+   "visualMs": 163.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-35",
+   "condition": "straight",
+   "elapsedMs": 3108,
+   "detected": true,
+   "memory": 123,
+   "rank": 0,
+   "top": [
+    "en:base1-35",
+    "en:base4-50",
+    "en:lc-52"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-35",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Magikarp",
+   "ocrNamePasses": [
+    "Magikarp 3 @93",
+    "E Magik | a ke\n: agikarp 3 @45",
+    "k Basic Pokémon\nMagikar 3\n— \"dL i. RR @52"
+   ],
+   "ocrNumber": "35/102",
+   "ocrNumberPasses": [
+    "35/102 @0",
+    "35/102 @0",
+    "1 its horribly weak\n129 nh Re\n\ny a - o — - :\nIEFREAK. © 1999 Waards. 35/102 # @57",
+    "0 @24",
+    " @0",
+    "0 iE horribigE | @25"
+   ],
+   "visualTop": "en:base1-35",
+   "visualMs": 179.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-35",
+   "condition": "angled",
+   "elapsedMs": 3025,
+   "detected": true,
+   "memory": 66,
+   "rank": 0,
+   "top": [
+    "en:base1-35",
+    "en:base4-50",
+    "en:lc-52"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-35",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Magikarp",
+   "ocrNamePasses": [
+    "Magikarp 3 @92",
+    "sic Pokémon _ Re\nagikarp 3 @67",
+    "¥ Basic Pokémon\nMagikarp 3 @85"
+   ],
+   "ocrNumber": "35/102",
+   "ocrNumberPasses": [
+    "35/102 @0",
+    "35/102 @0",
+    ". FP ee wa 2\n129\n. E » ES BN  e-A “1\nFREAK. © 1999 Wizards. 35/102 & @27",
+    "8 @26",
+    " @0",
+    "an pe hori Men | @35"
+   ],
+   "visualTop": "en:base1-35",
+   "visualMs": 114,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-35",
+   "condition": "sleeve",
+   "elapsedMs": 2957,
+   "detected": true,
+   "memory": 108,
+   "rank": 0,
+   "top": [
+    "en:base1-35",
+    "en:base4-50",
+    "en:lc-52"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-35",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Magikarp",
+   "ocrNamePasses": [
+    "Magikarp 5 @80",
+    "ic Pokémon i.\n2 agik arp 3 @61",
+    "T Basic Pokémon\n23 Magikarp 3\nc Tp —— —— @43"
+   ],
+   "ocrNumber": "35/102",
+   "ocrNumberPasses": [
+    "35/102 @0",
+    "35/102 @0",
+    "its horribly w ea ¢ rN\n129 rh a - :\nIEFREAK. © 999 Waards. 35/102 # @47",
+    "02 @0",
+    " @0",
+    "on ips hort weak | @54"
+   ],
+   "visualTop": "en:base1-35",
+   "visualMs": 147.39999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-35",
+   "condition": "dark_bg",
+   "elapsedMs": 2705,
+   "detected": true,
+   "memory": 88,
+   "rank": 0,
+   "top": [
+    "en:base1-35",
+    "en:base4-50",
+    "en:lc-52"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-35",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Magikarp",
+   "ocrNamePasses": [
+    "Magikarp 3 @93",
+    ": Eokimon _— B2\n2 agikarp 3 @39",
+    "Magik ; @56"
+   ],
+   "ocrNumber": "35/102",
+   "ocrNumberPasses": [
+    "35/102 @0",
+    "10 @0",
+    ") its horribi WW eak ~ whit\nIEFREAK. © 1999 Waards. 35/102 # @51",
+    " @0",
+    " @0",
+    "an ips hort ak | @44"
+   ],
+   "visualTop": "en:base1-35",
+   "visualMs": 126.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-35",
+   "condition": "wood",
+   "elapsedMs": 3388,
+   "detected": true,
+   "memory": 89,
+   "rank": 0,
+   "top": [
+    "en:base1-35",
+    "en:base4-50",
+    "en:lc-52"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-35",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Magikarp",
+   "ocrNamePasses": [
+    "Magikarp 3 @94",
+    "¢ Pokémon ee ox 2\ni agikarp 3 @56",
+    "k Basic Pokémon\n~ Magikarp 3 @65"
+   ],
+   "ocrNumber": "35/102",
+   "ocrNumberPasses": [
+    "35/102 @0",
+    "35/102 @0",
+    "tre bari RETR a,\n1 its horribly weak <i\n129. SEES\n\nod\nFREAK © 1999Wasrs 35/102 & @41",
+    "7 5 @35",
+    " @0",
+    "an ts hort feel | @46"
+   ],
+   "visualTop": "en:base1-35",
+   "visualMs": 120.1999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo4-52",
+   "condition": "straight",
+   "elapsedMs": 2999,
+   "detected": true,
+   "memory": 72,
+   "rank": 0,
+   "top": [
+    "en:neo4-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo4-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Light Vaporeon",
+   "ocrNamePasses": [
+    "~).. Light Vaporeon @57",
+    "STAGE | Evolves from Eevee Put Light Vaporeon\n~}.« Light Vaporeon\n\\ 4 @67",
+    "t Vaporeon\nLight Vaporeon\na0 Lig\n“dp @59"
+   ],
+   "ocrNumber": "52/105",
+   "ocrNumberPasses": [
+    "52/105 3 @65",
+    "3/105 @0",
+    "at it will ben ramming\n52/105 ¢ @52",
+    "52 105 @77",
+    " @0",
+    "hat it ir tC. | @74"
+   ],
+   "visualTop": "en:neo4-52",
+   "visualMs": 176.29999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo4-52",
+   "condition": "angled",
+   "elapsedMs": 2967,
+   "detected": true,
+   "memory": 114,
+   "rank": 0,
+   "top": [
+    "en:neo4-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo4-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Light Vaporeon",
+   "ocrNamePasses": [
+    "~) . Light Vaporeon @38",
+    "STAGE | Evolves from Eevee Put Light Vaporeon\n~4.« Light Vaporeon @74",
+    "BCE | Evolves from Eevee PUR Light Vaporeon\n=). Light Vaporeon @65"
+   ],
+   "ocrNumber": "52/105",
+   "ocrNumberPasses": [
+    "52/105 @65",
+    "52 105 @76",
+    "at it will bem ramming\n52/105 ¢ @63",
+    "52/105 @50",
+    "2 @0",
+    "hat it it boi | | @69"
+   ],
+   "visualTop": "en:neo4-52",
+   "visualMs": 144.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo4-52",
+   "condition": "sleeve",
+   "elapsedMs": 2625,
+   "detected": true,
+   "memory": 89,
+   "rank": 0,
+   "top": [
+    "en:neo4-52",
+    "ja:neo2-002",
+    "ja:neo3-002"
+   ],
+   "legacyRank": 25,
+   "identification": {
+    "status": "conflict",
+    "candidate": "en:neo4-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Light Vaporeon",
+   "ocrNamePasses": [
+    "~) . Light Vaporeon @52",
+    "BYAGE | Evolves from Eevee Put Light Vaporeon\n-) a. Light Yaporeon @66",
+    "BCE | Evolves from Eevee \"PUF Light Vaporeon\n=a Light Vaporeon @53"
+   ],
+   "ocrNumber": "2/105",
+   "ocrNumberPasses": [
+    "52/105 @80",
+    "3/105 @0",
+    "al iL will begin raining\n2/105 # @37",
+    "2/105 @24",
+    " @0",
+    "hat it will begin raining | | @82"
+   ],
+   "visualTop": "en:neo4-52",
+   "visualMs": 188.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": false
+  },
+  {
+   "id": "en:neo4-52",
+   "condition": "dark_bg",
+   "elapsedMs": 2859,
+   "detected": true,
+   "memory": 89,
+   "rank": 0,
+   "top": [
+    "en:neo4-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo4-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Light Vaporeon",
+   "ocrNamePasses": [
+    "~) . Light Vaporeon @57",
+    "BWEGE | Evolves from Eevee Put Light Vaporeon\n~).. Light Vaporeon\n4 @64",
+    "PGE 1 Evolves from Eevee Put Light Vaporeon\n~3 Light Vaporeon @65"
+   ],
+   "ocrNumber": "52/105",
+   "ocrNumberPasses": [
+    "52/105 @75",
+    "3/105 @0",
+    "at it will Begin Bning\n52/105 ¢ @60",
+    "22/105 @55",
+    " @0",
+    "hat it will’ begin raining | | @67"
+   ],
+   "visualTop": "en:neo4-52",
+   "visualMs": 134.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo4-52",
+   "condition": "wood",
+   "elapsedMs": 2850,
+   "detected": true,
+   "memory": 56,
+   "rank": 0,
+   "top": [
+    "en:neo4-52",
+    "ja:PMCG1-052",
+    "ja:PMCG4-052"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo4-52",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Light Vaporeon",
+   "ocrNamePasses": [
+    "~).. Light Vaporeon @70",
+    "BYAGE | Evolves from Eevee Put Light Vaporeon\n~).. Light Vaporeon\n\\ 4 @75",
+    "PWRGE | na— from Eevee Put Light Vaporeon\n~ ~ Light Yaporeon @64"
+   ],
+   "ocrNumber": "52/105",
+   "ocrNumberPasses": [
+    "52/105 @83",
+    "53 @30",
+    "it it will Begin Bing\n52/105 ¢ @61",
+    "05 @0",
+    "| @87",
+    "hat it will begin ining | | @72"
+   ],
+   "visualTop": "en:neo4-52",
+   "visualMs": 119.39999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-54",
+   "condition": "straight",
+   "elapsedMs": 3057,
+   "detected": true,
+   "memory": 98,
+   "rank": 0,
+   "top": [
+    "en:base5-54",
+    "en:lc-73",
+    "ja:neo4-054"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-54",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Drowzee",
+   "ocrNamePasses": [
+    ". Drowzee @65",
+    "Basic Pokémon\nDrowzee\nJ ——— a @53",
+    "& Basic Pokémon | |\n« Drowzee @56"
+   ],
+   "ocrNumber": "54/82",
+   "ocrNumberPasses": [
+    "54/82 @0",
+    "54/82 @0",
+    "ttitude\nHTP\nLd\nCL ————— A ———— @21",
+    "19992000 54/82 2 @45",
+    "0 @0",
+    "avr oo @25"
+   ],
+   "visualTop": "en:base5-54",
+   "visualMs": 188.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-54",
+   "condition": "angled",
+   "elapsedMs": 2827,
+   "detected": true,
+   "memory": 64,
+   "rank": 0,
+   "top": [
+    "en:base5-54",
+    "en:lc-73",
+    "ja:neo4-054"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-54",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Drowzee",
+   "ocrNamePasses": [
+    ". Drowzee @43",
+    "Basic Pokémon\nDrowzee\nBl S——— aaa a @50",
+    "- Basic Pokémon |\ngRrowzee @50"
+   ],
+   "ocrNumber": "54/82",
+   "ocrNumberPasses": [
+    "54182 @0",
+    "54/82 @0",
+    "Lite oo\ni \\’ -\nE alt™ 9\n\"4 i A\nCe — ——————————— @13",
+    "1999300054/82 3 @0",
+    "0 @0",
+    "ey oo @24"
+   ],
+   "visualTop": "en:base5-54",
+   "visualMs": 135,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-54",
+   "condition": "sleeve",
+   "elapsedMs": 2663,
+   "detected": true,
+   "memory": 105,
+   "rank": 0,
+   "top": [
+    "en:base5-54",
+    "en:lc-73",
+    "ja:neo4-054"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-54",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Drowzee",
+   "ocrNamePasses": [
+    ". Drowzee @62",
+    "Basic Pokémon\nDrowzee\nJ ———— @56",
+    "Pd Basic Pokémon '\n Drowzee\nNE @46"
+   ],
+   "ocrNumber": "54/82",
+   "ocrNumberPasses": [
+    "54182 @0",
+    "54/82 @0",
+    "aalta.\ntu e\nSg\nLV NOT @37",
+    "19992000 54/82 3 @53",
+    "| @0",
+    "ar @4"
+   ],
+   "visualTop": "en:base5-54",
+   "visualMs": 144.6999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-54",
+   "condition": "dark_bg",
+   "elapsedMs": 2890,
+   "detected": true,
+   "memory": 70,
+   "rank": 0,
+   "top": [
+    "en:base5-54",
+    "en:lc-73",
+    "ja:neo4-054"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-54",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Drowzee",
+   "ocrNamePasses": [
+    ". Drowzee @54",
+    "Basic Pokémon wn\nDrowzee\nPi ————— maa @50",
+    "be Basic Pokémon |\n« Drowzee @61"
+   ],
+   "ocrNumber": "54/82",
+   "ocrNumberPasses": [
+    "54/82 @0",
+    "54/82 @0",
+    "ew Stes,\ntu -\nSP\nLV OTP @29",
+    "19992000 54/82 @47",
+    "0 @0",
+    "aver oa @23"
+   ],
+   "visualTop": "en:base5-54",
+   "visualMs": 133.3000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-54",
+   "condition": "wood",
+   "elapsedMs": 3272,
+   "detected": true,
+   "memory": 112,
+   "rank": 0,
+   "top": [
+    "en:base5-54",
+    "en:lc-73",
+    "ja:neo4-054"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-54",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Drowzee",
+   "ocrNamePasses": [
+    "Drowzee @38",
+    "Basic Pokémon\nDrowzee\nJ ————— oma @49",
+    "Basic Pokémon -\nDr owzee @60"
+   ],
+   "ocrNumber": "54/82",
+   "ocrNumberPasses": [
+    "54/82 @0",
+    "54/82 @0",
+    "dies 8s\nitu de\n— @45",
+    "519992000 54/82 3 @58",
+    " @0",
+    "or vo @32"
+   ],
+   "visualTop": "en:base5-54",
+   "visualMs": 117.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym1-29",
+   "condition": "straight",
+   "elapsedMs": 3272,
+   "detected": true,
+   "memory": 72,
+   "rank": 0,
+   "top": [
+    "en:gym1-29",
+    "en:gym1-56",
+    "en:gym1-86"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym1-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Misty's Cloyster",
+   "ocrNamePasses": [
+    "\"I 30 Misty’s Cloyster @56",
+    "J mee SR Put Misty's Ck\nFad Misty’s Cloyster @58",
+    "ata Evolves from Misty’s Shellder Put Misty's Ck\nf 39 Misty’s Cloyster\nAe y ra @65"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "219/132 @0",
+    "19/132 @0",
+    ". Pg\n- - re y\nBo ; mC\n\"3 25 132 x @35",
+    " @0",
+    "4 @15",
+    "ol & + Za @27"
+   ],
+   "visualTop": "en:gym1-29",
+   "visualMs": 124.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:gym1-29",
+   "condition": "angled",
+   "elapsedMs": 2976,
+   "detected": true,
+   "memory": 116,
+   "rank": 0,
+   "top": [
+    "en:gym1-29",
+    "ja:neo1-029",
+    "ja:PMCG1-029"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym1-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Misty's Cloyster",
+   "ocrNamePasses": [
+    "\"I-30 Misty’s Cloyster @57",
+    "oma mn Put Misty's Ck\ngd: Misty’s Cloyster @63",
+    "= Evolves from Misty’s Shellder Put Misty's Ck\n. a) Misty’s Cloyster @67"
+   ],
+   "ocrNumber": "29/132",
+   "ocrNumberPasses": [
+    "29/132 @0",
+    "29/132 @0",
+    "& ET\n- ~~\n\"3 y 1132 x @34",
+    " @0",
+    " @0",
+    "& @21"
+   ],
+   "visualTop": "en:gym1-29",
+   "visualMs": 112.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym1-29",
+   "condition": "sleeve",
+   "elapsedMs": 2910,
+   "detected": true,
+   "memory": 89,
+   "rank": 0,
+   "top": [
+    "en:gym1-29",
+    "ja:neo1-029",
+    "ja:PMCG1-029"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym1-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Misty's Cloyster",
+   "ocrNamePasses": [
+    "\"Bad Misty’s Cloyster: @20",
+    "© Evolves from Misty’s Shellde Misty's Ck\n(FY Misty’s Cloyster @53",
+    "er ha\n' Misty’s Cloyster: @37"
+   ],
+   "ocrNumber": "29/132",
+   "ocrNumberPasses": [
+    "29/132 @0",
+    "19/132 @0",
+    "1 ,\n- ACN = A po.\nAN : 25 ~ - |\n291132 * @42",
+    "| @64",
+    "4 @0",
+    " @0"
+   ],
+   "visualTop": "en:gym1-29",
+   "visualMs": 112.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym1-29",
+   "condition": "dark_bg",
+   "elapsedMs": 2964,
+   "detected": true,
+   "memory": 72,
+   "rank": 0,
+   "top": [
+    "en:gym1-29",
+    "ja:neo1-029",
+    "ja:PMCG1-029"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym1-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Misty's Cloyster",
+   "ocrNamePasses": [
+    "y be ~ Misty’s Cloyster @45",
+    "A SR Put Misty's Ck\nd= Misty’s Cloyster @63",
+    "Sm Evolves from Misty’s Shellder Put Misty's Ck\nf “29 Misty’s Cloyster @65"
+   ],
+   "ocrNumber": "29/132",
+   "ocrNumberPasses": [
+    "29/132 @0",
+    "29/132 @0",
+    "/ a WW Ls »\n\n. “-_. ‘ : .\nbh . > ay a am\nAK. ©1 29/132 x @41",
+    " @0",
+    "4 @12",
+    "E&P @0"
+   ],
+   "visualTop": "en:gym1-29",
+   "visualMs": 131.1999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym1-29",
+   "condition": "wood",
+   "elapsedMs": 3149,
+   "detected": true,
+   "memory": 116,
+   "rank": 0,
+   "top": [
+    "en:gym1-29",
+    "ja:neo1-029",
+    "ja:PMCG1-029"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym1-29",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Misty's Cloyster",
+   "ocrNamePasses": [
+    "\"I-30 Misty’s Cloyster @58",
+    "me Put Misty's Cle\ngd: Misty’s Cloyster @64",
+    "| Evolves from Misty’s Shellder Put Misty's Ck\n. ao) Misty’s Cloyster @68"
+   ],
+   "ocrNumber": "29/132",
+   "ocrNumberPasses": [
+    "29/132 @0",
+    "29/132 @0",
+    "KY vr.\nBa\n29/132 * @39",
+    " @0",
+    " @0",
+    "TP @11"
+   ],
+   "visualTop": "en:gym1-29",
+   "visualMs": 109.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-47",
+   "condition": "straight",
+   "elapsedMs": 2714,
+   "detected": true,
+   "memory": 77,
+   "rank": 0,
+   "top": [
+    "en:lc-47",
+    "en:base4-44",
+    "en:base1-30"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:lc-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Ivysaur",
+   "ocrNamePasses": [
+    "”~ + lvysaur @30",
+    "n pa TE - oe . Put Ivysaur | @31",
+    "Evolves from Bulbasaur Put Ivysaur\n lvysaur\ni / . \\\n- Ga Vv DE Ee. 00 ae CY @49"
+   ],
+   "ocrNumber": "47/110",
+   "ocrNumberPasses": [
+    "47/110 @0",
+    "110 @0",
+    "the Pokémon seems\negs. LV.20 #2 |\nendo 47/110 ¢ @85",
+    "471110 @0",
+    "1202 @0",
+    "Cogs, LK20 #2 @18"
+   ],
+   "visualTop": "en:lc-47",
+   "visualMs": 120.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-47",
+   "condition": "angled",
+   "elapsedMs": 2581,
+   "detected": true,
+   "memory": 71,
+   "rank": 0,
+   "top": [
+    "en:lc-47",
+    "en:base4-44",
+    "en:base1-30"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:lc-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Ivysaur",
+   "ocrNamePasses": [
+    "”~ » lvysaur @14",
+    "| sls 1- Evolves from Bulbasaur Put Ivysaur |\n4 4% ) lvysaur @50",
+    "Evolves from Bulbasaur Put lvysaur\n lvysaur\nu : \\ @64"
+   ],
+   "ocrNumber": "47/110",
+   "ocrNumberPasses": [
+    "471110 @0",
+    "0 @0",
+    ", the Pokémon seems\nlegs. LV.20 #2 |\ntendo 47/110 ¢ @83",
+    "/ 471110 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:lc-47",
+   "visualMs": 117.1999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-47",
+   "condition": "sleeve",
+   "elapsedMs": 2913,
+   "detected": true,
+   "memory": 111,
+   "rank": 0,
+   "top": [
+    "en:lc-47",
+    "en:base4-44",
+    "en:base1-30"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:lc-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Ivysaur",
+   "ocrNamePasses": [
+    "”~ + lvysaur @54",
+    "smieE | Evolves from Bulbasaur Put Ivysaur |\npy 4 ) lvysaur @50",
+    "pa aL from Bulbasaur Put lvysaur\n«a 0 IVYSAUY @45"
+   ],
+   "ocrNumber": "47/110",
+   "ocrNumberPasses": [
+    "47/110 @0",
+    "47110 @0",
+    ", the Pokémon seems\negs. LV.20 #2 |\nendo 47/110 ¢ @86",
+    "0 3 @2",
+    "1202 @0",
+    "ph. 2 0 #2 | > | | @67"
+   ],
+   "visualTop": "en:lc-47",
+   "visualMs": 156.39999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-47",
+   "condition": "dark_bg",
+   "elapsedMs": 2769,
+   "detected": true,
+   "memory": 76,
+   "rank": 0,
+   "top": [
+    "en:lc-47",
+    "en:base4-44",
+    "en:base1-30"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:lc-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Ivysaur",
+   "ocrNamePasses": [
+    "”~ > lvysaur @39",
+    "| Tuya Put Ivysaur\ndy Gav A — @37",
+    "Evolves from Bulbasaur Put lvysaur\n(7 lvysaur @67"
+   ],
+   "ocrNumber": "47/110",
+   "ocrNumberPasses": [
+    "471110 @0",
+    " @0",
+    "the Pokémon seems\negs. LV.20 #2 |\nendo 47/110 ¢ @88",
+    "47/110 @0",
+    "1202 @0",
+    "gs ¥.20 82 @31"
+   ],
+   "visualTop": "en:lc-47",
+   "visualMs": 123.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-47",
+   "condition": "wood",
+   "elapsedMs": 3158,
+   "detected": true,
+   "memory": 119,
+   "rank": 0,
+   "top": [
+    "en:lc-47",
+    "en:base4-44",
+    "en:base1-30"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:lc-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Ivysaur",
+   "ocrNamePasses": [
+    "= lvysaur @47",
+    "- Evolves from Bulbasaur Put lvysaur\n4 4 ) Ivysaur @54",
+    "Evolves from Bulbasaur Put Ivysaur\n lvysaur\n/ . \\\n\\ Ga Vv BE 0 ee YY @52"
+   ],
+   "ocrNumber": "47/110",
+   "ocrNumberPasses": [
+    "47/110 @0",
+    "0 @0",
+    ", the Pokémon seems\negs. LV.20 #2 |\nendo 47/110 ¢ @87",
+    "471110 @0",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:lc-47",
+   "visualMs": 194.1999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-40",
+   "condition": "straight",
+   "elapsedMs": 3140,
+   "detected": true,
+   "memory": 72,
+   "rank": 0,
+   "top": [
+    "en:base5-40",
+    "ja:PMCG1-040",
+    "ja:PMCG2-040"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machoke",
+   "ocrNamePasses": [
+    "(7h Dark Machoke @59",
+    "Evolves from Machop Put Dark Machoke\n4 in Dark Machoke @82",
+    "Evolves from Machop Put Dark Machoke\n1 5) Dark Machoke @76"
+   ],
+   "ocrNumber": "40/82",
+   "ocrNumberPasses": [
+    "|\n40/82 @4",
+    "40/82 @95",
+    "dly, the number of\nsing. LV.28 #67\nFAK ©1999-2000 Wards. 40/82 # @77",
+    " @0",
+    "28 @0",
+    "por sc @52"
+   ],
+   "visualTop": "en:base5-40",
+   "visualMs": 128.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-40",
+   "condition": "angled",
+   "elapsedMs": 3561,
+   "detected": true,
+   "memory": 115,
+   "rank": 0,
+   "top": [
+    "en:base5-40",
+    "ja:PMCG1-040",
+    "ja:PMCG2-040"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machoke",
+   "ocrNamePasses": [
+    "(7h Dark Machoke @63",
+    "Evolves from Machop Put Dark Machoke\n5) Dark Machoke @82",
+    "| Evolves from Machop Put Dark Machoke\n1 5 Dark Machoke @78"
+   ],
+   "ocrNumber": "40/82",
+   "ocrNumberPasses": [
+    "40/82 @0",
+    "40/82 @0",
+    "dly, the number of\nising. LV.28 #67\nFAK ©1999-2000 Wards 40/82 # @79",
+    "81999200040/82 @0",
+    "28 @0",
+    "po st 28 \"eer 1 | @52"
+   ],
+   "visualTop": "en:base5-40",
+   "visualMs": 120.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-40",
+   "condition": "sleeve",
+   "elapsedMs": 3197,
+   "detected": true,
+   "memory": 77,
+   "rank": 0,
+   "top": [
+    "en:base5-40",
+    "ja:PMCG1-040",
+    "ja:PMCG2-040"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machoke",
+   "ocrNamePasses": [
+    "(7h Dark Machoke @64",
+    "Evolves from Machop Put Dark Machoke\ni ™ Dark Machoke @81",
+    "Evolves from Machop Put Dark Machoke\n15 Dark Machoke @82"
+   ],
+   "ocrNumber": "40/82",
+   "ocrNumberPasses": [
+    "2|\n/40/82 @0",
+    "40/82 @0",
+    "dly, the number of\nsing. LV.28 #67\nFAX ©1999-2000 Wards 40/82 @ @81",
+    "1999200040/82 @0",
+    "28 467 4 | @61",
+    " @0"
+   ],
+   "visualTop": "en:base5-40",
+   "visualMs": 122.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-40",
+   "condition": "dark_bg",
+   "elapsedMs": 3465,
+   "detected": true,
+   "memory": 60,
+   "rank": 0,
+   "top": [
+    "en:base5-40",
+    "ja:PMCG1-040",
+    "ja:PMCG2-040"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machoke",
+   "ocrNamePasses": [
+    "(8% Dark Machoke @69",
+    "Evolves from Machop Put Dark Machoke\ni Mm Dark Machoke @81",
+    "Evolves from Machop Put Dark Machoke\niD Dark Machoke @86"
+   ],
+   "ocrNumber": "40/82",
+   "ocrNumberPasses": [
+    "40/82 @0",
+    "40/82 @0",
+    "dly, the number of\nsing. LV.28 #67\nEAK. ©1999-2000 Wimrds 40/82 # @78",
+    "81999200040/82 @0",
+    "28167 | @61",
+    "pr Bri @25"
+   ],
+   "visualTop": "en:base5-40",
+   "visualMs": 151.29999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-40",
+   "condition": "wood",
+   "elapsedMs": 3661,
+   "detected": true,
+   "memory": 104,
+   "rank": 0,
+   "top": [
+    "en:base5-40",
+    "ja:PMCG1-040",
+    "ja:PMCG2-040"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machoke",
+   "ocrNamePasses": [
+    "(7h Dark Machoke @62",
+    "Evolves from Machop Put Dark Machoke\n4 \"2 } Dark Machoke @75",
+    "Evolves from Machop Put Dark Machoke\nT 5 § Dark Machoke @73"
+   ],
+   "ocrNumber": "40/82",
+   "ocrNumberPasses": [
+    "|\n40/82 @0",
+    "40/82 @95",
+    "dly, the number of\nsing. LV.28 #67\nEAK. ©1999-2000 Wards. 40/82 # @77",
+    "1999200040/82 @0",
+    "28 2 | @79",
+    "pre BH @29"
+   ],
+   "visualTop": "en:base5-40",
+   "visualMs": 114.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-27",
+   "condition": "straight",
+   "elapsedMs": 3144,
+   "detected": true,
+   "memory": 78,
+   "rank": 0,
+   "top": [
+    "en:base5-27",
+    "ja:neo4-027",
+    "ja:PMCG1-027"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-27",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machamp",
+   "ocrNamePasses": [
+    "1 45 Dark Machamp @63",
+    "Evolves from Dark Machoke Put Dark Mac\nTa} Dark tlaciamp @75",
+    "Evolves from Dark Machoke Put Dark Mac!\nTa § Dark taciamp @69"
+   ],
+   "ocrNumber": "27/82",
+   "ocrNumberPasses": [
+    "27/82 @0",
+    "27/82 @0",
+    "st a Machamp'’s el\nEAK. ©1999-2000 Wards. 27/82 % @56",
+    "81999200027/82 @0",
+    "| @87",
+    " @0"
+   ],
+   "visualTop": "en:base5-27",
+   "visualMs": 168.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-27",
+   "condition": "angled",
+   "elapsedMs": 3882,
+   "detected": true,
+   "memory": 72,
+   "rank": 0,
+   "top": [
+    "en:base5-27",
+    "ja:neo4-027",
+    "ja:PMCG1-027"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-27",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machamp",
+   "ocrNamePasses": [
+    "(JF Dark Machamp @60",
+    "Evolves from Dark Machoke Put Dark Mac!\nTa Dark Machamp @85",
+    "Evolves from Dark Machoke Put Dark Mac\nED Dark Machamp @88"
+   ],
+   "ocrNumber": "27/82",
+   "ocrNumberPasses": [
+    "|\n27/82 @0",
+    "27/82 @0",
+    "mh\nFAK. ©1999-2000 Wards. 27/82 * @55",
+    "1999200027/82 @0",
+    "5 | @43",
+    "inst a Macho 7g @60"
+   ],
+   "visualTop": "en:base5-27",
+   "visualMs": 184.39999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-27",
+   "condition": "sleeve",
+   "elapsedMs": 3503,
+   "detected": true,
+   "memory": 114,
+   "rank": 0,
+   "top": [
+    "en:base5-27",
+    "ja:neo4-027",
+    "ja:PMCG1-027"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-27",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machamp",
+   "ocrNamePasses": [
+    "14 Dark Machamp @79",
+    "Evolves from Dark Machoke Put Dark Mac!\niN Dark tlaciamp @79",
+    "Evolves from Dark Machoke Put Dark Mac!\niN Dark Haciamp @77"
+   ],
+   "ocrNumber": "27/82",
+   "ocrNumberPasses": [
+    "|\n27/82 @14",
+    "27/82 @0",
+    "cl\nEAK ©1999-2000 Waards. 27/82 * @58",
+    "1999200027/82 @0",
+    "| @89",
+    "inst a Machete | @67"
+   ],
+   "visualTop": "en:base5-27",
+   "visualMs": 190.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-27",
+   "condition": "dark_bg",
+   "elapsedMs": 3341,
+   "detected": true,
+   "memory": 79,
+   "rank": 0,
+   "top": [
+    "en:base5-27",
+    "ja:neo4-027",
+    "ja:PMCG1-027"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-27",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machamp",
+   "ocrNamePasses": [
+    "145 Dark Machamp @81",
+    "Evolves from Dark Machoke Put Dark Mac\nFa | Dark Hachamp @72",
+    "Evolves from Dark Machoke Put Dark Mac\niN Dark HMachamp @79"
+   ],
+   "ocrNumber": "27/82",
+   "ocrNumberPasses": [
+    "|\n27/82 @6",
+    "27/82 3 @0",
+    "ml\nFAK. ©1999-2000 Wimards. 27/82 * @54",
+    "1999200027/82 @0",
+    "| @87",
+    "inst a Medan ir | @54"
+   ],
+   "visualTop": "en:base5-27",
+   "visualMs": 121.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base5-27",
+   "condition": "wood",
+   "elapsedMs": 3637,
+   "detected": true,
+   "memory": 72,
+   "rank": 0,
+   "top": [
+    "en:base5-27",
+    "ja:neo4-027",
+    "ja:PMCG1-027"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base5-27",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Dark Machamp",
+   "ocrNamePasses": [
+    "(9%: Dark Machamp @66",
+    "Evolves from Dark Machoke Put Dark Mac\nTa Dark flaciamp @79",
+    "Evolves from Dark Machoke Put Dark Mac\nTa Dark Haciamp @83"
+   ],
+   "ocrNumber": "27/82",
+   "ocrNumberPasses": [
+    "|\n27/82 @8",
+    "27/82 @0",
+    "ea\nFAK. ©1999-2000 Wamards. 27/82 * @51",
+    "1999200027/82 @0",
+    "| @88",
+    "nst a Machamit pr | @67"
+   ],
+   "visualTop": "en:base5-27",
+   "visualMs": 136.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-8",
+   "condition": "straight",
+   "elapsedMs": 3115,
+   "detected": true,
+   "memory": 115,
+   "rank": 0,
+   "top": [
+    "en:base3-8",
+    "en:base3-23",
+    "en:lc-25"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-8",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Hypno",
+   "ocrNamePasses": [
+    "~~ Hypno @68",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nHypno\ni i A RCT Ed @67",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nHypno\n\" a A SAR Taha Tv T @57"
+   ],
+   "ocrNumber": "8/62",
+   "ocrNumberPasses": [
+    "8/62 | @47",
+    " @0",
+    "will use a mix of psi\n. LV.36 #97\nEFREAK. ©1999 Wizards. ~~ 8/62 * @80",
+    "18162 @0",
+    " @0",
+    "¢ wil use SERRE @61"
+   ],
+   "visualTop": "en:base3-8",
+   "visualMs": 173.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-8",
+   "condition": "angled",
+   "elapsedMs": 3526,
+   "detected": true,
+   "memory": 79,
+   "rank": 0,
+   "top": [
+    "en:base3-8",
+    "en:base3-23",
+    "en:lc-25"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-8",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Hypno",
+   "ocrNamePasses": [
+    "~~ Hypno @69",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nPy Hypno\n) i SREB ASTER REET ey. @60",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nHypno\n3 a A BS RR | Siar TT @65"
+   ],
+   "ocrNumber": "8/62",
+   "ocrNumberPasses": [
+    "3\n8/62 | @35",
+    "14 @0",
+    "will use a mix of psi\n. LV.36 #97\nEFREAK. ©1999 Wizards. 8/62 x @85",
+    "58 @0",
+    " @0",
+    "¢ will use ERSREES! @44"
+   ],
+   "visualTop": "en:base3-8",
+   "visualMs": 118.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-8",
+   "condition": "sleeve",
+   "elapsedMs": 3195,
+   "detected": true,
+   "memory": 60,
+   "rank": 0,
+   "top": [
+    "en:base3-8",
+    "en:base3-23",
+    "ja:neo1-008"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-8",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Hypno",
+   "ocrNamePasses": [
+    "~~ Hypno @72",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nHypno\nEEE a mss TERED ams gv @67",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nHypno\n3 AN GS ARR Thai @70"
+   ],
+   "ocrNumber": "8/62",
+   "ocrNumberPasses": [
+    "8/62 | @43",
+    " @0",
+    "will use a mix of psi\n. LV.36 #97\nEFREAK. ©1999 Wizards. 8/62 x @84",
+    "18162 @0",
+    " @0",
+    "arty | @23"
+   ],
+   "visualTop": "en:base3-8",
+   "visualMs": 143.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-8",
+   "condition": "dark_bg",
+   "elapsedMs": 3471,
+   "detected": true,
+   "memory": 103,
+   "rank": 0,
+   "top": [
+    "en:base3-8",
+    "en:base3-23",
+    "en:lc-25"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-8",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Hypno",
+   "ocrNamePasses": [
+    "~~ Hypno @71",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nod} Hypno\naE eee wn ae ow @66",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nHypno\n1 au In AS SER TT @65"
+   ],
+   "ocrNumber": "8/62",
+   "ocrNumberPasses": [
+    "/\n8/62 @0",
+    "2/62 @60",
+    "will use a mix of psi\n. LV.36 #97\nEFREAK. ©1999 Wizards. 8/62 * @87",
+    "518/62 @0",
+    " @0",
+    "t will use SE @66"
+   ],
+   "visualTop": "en:base3-8",
+   "visualMs": 118.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-8",
+   "condition": "wood",
+   "elapsedMs": 3234,
+   "detected": true,
+   "memory": 79,
+   "rank": 0,
+   "top": [
+    "en:base3-8",
+    "en:base3-23",
+    "en:lc-25"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-8",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Hypno",
+   "ocrNamePasses": [
+    "~~ Hypno @65",
+    "Evolv D Put H\nSTAGE | volves from Drowzee ut Hypno\nHypno\ni RE ACT Ed @68",
+    "Evolves from Drowzee Put Hypno\nSTAGE |\nHypno\nCL EERE Bo amemee twmo e. or @54"
+   ],
+   "ocrNumber": "8/62",
+   "ocrNumberPasses": [
+    "8/62 | @20",
+    "/\n\n7 @18",
+    "will use a mix of psi\n. LV.36 #97\nEFREAK. ©1999 Wizards. 8/62 * @88",
+    " @0",
+    " @0",
+    "hater @19"
+   ],
+   "visualTop": "en:base3-8",
+   "visualMs": 148.20000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-24",
+   "condition": "straight",
+   "elapsedMs": 3106,
+   "detected": true,
+   "memory": 71,
+   "rank": 0,
+   "top": [
+    "en:base1-24",
+    "en:base4-35",
+    "en:lc-37"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-24",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Charmeleon",
+   "ocrNamePasses": [
+    "2.» Charmeleon 8 @66",
+    "| STAGE! Evolves from Charmander Put Charmel\n. #,, ; Charmeleon 8 @63",
+    "STAGE | Evolves from Charmander Put Charme\n5% Charmeleon 8 @73"
+   ],
+   "ocrNumber": "24/102",
+   "ocrNumberPasses": [
+    "24/102 @0",
+    "24/102 @0",
+    "; the temperature to\nMEFREAK. © 1999Wawds. 24/102 © @69",
+    "19924/102 @0",
+    "0 @0",
+    "es the temperature to @95"
+   ],
+   "visualTop": "en:base1-24",
+   "visualMs": 211.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-24",
+   "condition": "angled",
+   "elapsedMs": 3320,
+   "detected": true,
+   "memory": 112,
+   "rank": 0,
+   "top": [
+    "en:base1-24",
+    "en:base4-35",
+    "en:lc-37"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-24",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Charmeleon",
+   "ocrNamePasses": [
+    "3, + Charmeleon 8 @67",
+    "| STAGE | Evolves from Charmander Put Charmel\n4 By; - Charmeleon 8 @65",
+    "STAGE | Evolves from Charmander Put Charmels\n~~ &,. » Charmeleon 8 @67"
+   ],
+   "ocrNumber": "24/102",
+   "ocrNumberPasses": [
+    "24/102 @0",
+    "24/102 @0",
+    "; the temperature to\nMEFREAK. © 1999 Wands. 24/102 © @64",
+    "19924/102 @0",
+    " @0",
+    "es the temperature to @96"
+   ],
+   "visualTop": "en:base1-24",
+   "visualMs": 245.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-24",
+   "condition": "sleeve",
+   "elapsedMs": 3176,
+   "detected": true,
+   "memory": 74,
+   "rank": 0,
+   "top": [
+    "en:base1-24",
+    "en:lc-37",
+    "en:base4-35"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-24",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Charmeleon",
+   "ocrNamePasses": [
+    "%,. + Charmeleon 8 @67",
+    "PR oe = Chomand Pec Gril\nd 8; - Charmeleon 8 @41",
+    "STAGE | Evolves from Charmander Put Charme\n'#,. + Charmeleon 8 @74"
+   ],
+   "ocrNumber": "24/102",
+   "ocrNumberPasses": [
+    "24/102 @0",
+    "24/102 @0",
+    "; the temperature to\nMEFREAK. © 1999 Wands. 24/102 © @61",
+    "19924/102 @0",
+    "0 @0",
+    "es the temperature to @94"
+   ],
+   "visualTop": "en:base1-24",
+   "visualMs": 184.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-24",
+   "condition": "dark_bg",
+   "elapsedMs": 3014,
+   "detected": true,
+   "memory": 115,
+   "rank": 0,
+   "top": [
+    "en:base1-24",
+    "en:base4-35",
+    "en:lc-37"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-24",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Charmeleon",
+   "ocrNamePasses": [
+    "2. + Charmeleon 8 @60",
+    "| STAGE | Evolves from Charmander Put Charmel\n| By - Charmeleon 8 @67",
+    "STAGE | Evolves from Charmander Put Charmels\n'#,. * Charmeleon 8 @73"
+   ],
+   "ocrNumber": "24/102",
+   "ocrNumberPasses": [
+    "24/102 @0",
+    "24/102 @0",
+    "s the temperature to\nMEFREAK. © 1999Wawds. 24/102 © @74",
+    "1999 24/102 @46",
+    " @0",
+    "es the temperature to @95"
+   ],
+   "visualTop": "en:base1-24",
+   "visualMs": 122.6999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base1-24",
+   "condition": "wood",
+   "elapsedMs": 3410,
+   "detected": true,
+   "memory": 53,
+   "rank": 0,
+   "top": [
+    "en:base1-24",
+    "en:base4-35",
+    "en:lc-37"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base1-24",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Charmeleon",
+   "ocrNamePasses": [
+    "?, + Charmeleon & @52",
+    "PR: fom Shormander Px Charme\n| 8;  Charmeleon 8 @46",
+    "STAGE | Evolves from Charmander Put Charmel\n'#,. * Charmeleon &\n\\ Le ’ ~ 3 @65"
+   ],
+   "ocrNumber": "24/102",
+   "ocrNumberPasses": [
+    "24/102 @0",
+    "24/102 @0",
+    "; the temperature to\nMEFREAK. © 1999Wawds. 24/102 © @75",
+    "1999 24/102 @46",
+    "0 @0",
+    "es the temperature to @96"
+   ],
+   "visualTop": "en:base1-24",
+   "visualMs": 201.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:basep-9",
+   "condition": "straight",
+   "elapsedMs": 2958,
+   "detected": true,
+   "memory": 95,
+   "rank": 0,
+   "top": [
+    "en:basep-9",
+    "en:basep-8",
+    "en:basep-47"
+   ],
+   "legacyRank": 2,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:basep-9",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Mew",
+   "ocrNamePasses": [
+    "Mew @30",
+    "Basic Pokémon :\n| Hew\nEE GCE ae a @39",
+    "Basic Pokémon\ny Mew\nEa SEE ee @49"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "5 @34",
+    "9 @50",
+    "woe bv x :\n~ a 2 . |\nA ———— @46",
+    "19992000 | 5 @27",
+    "8151 @17",
+    "oie OC pry : @24"
+   ],
+   "visualTop": "en:basep-9",
+   "visualMs": 174.39999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-9",
+   "condition": "angled",
+   "elapsedMs": 2973,
+   "detected": true,
+   "memory": 50,
+   "rank": 0,
+   "top": [
+    "en:basep-9",
+    "en:basep-8",
+    "ja:cd-promo-1999-mew"
+   ],
+   "legacyRank": -1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:basep-9",
+    "pokemon": "recognized",
+    "set": "probable",
+    "number": "unreadable"
+   },
+   "ocrName": "",
+   "ocrNamePasses": [
+    " @0",
+    "Basic Pokémon 3\new\nEES EE. EE aaa @41",
+    "Basic Pokémon\no Mew\nEE JE @57"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "4\n9 @19",
+    "9 @84",
+    "Bhp yy oo\n: DY $\ni  & .\n\n“a\nCe —————————— @22",
+    "5 219952000 | 5 @30",
+    "231 @0",
+    "oie ois) : @17"
+   ],
+   "visualTop": "en:basep-9",
+   "visualMs": 217.90000000037253,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": false,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-9",
+   "condition": "sleeve",
+   "elapsedMs": 2863,
+   "detected": true,
+   "memory": 91,
+   "rank": 0,
+   "top": [
+    "en:basep-9",
+    "en:basep-8",
+    "en:basep-47"
+   ],
+   "legacyRank": 2,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:basep-9",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Mew",
+   "ocrNamePasses": [
+    "Mew @31",
+    "Basic Pokémon - 3\new\nEEE CEE a aa @51",
+    "Basic Pokémon\no Mew\nEEE CE: ANE a @49"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    " @0",
+    "9 @86",
+    "BOE oo\n» ’\n- ry v\nCl oe “yr\nCe ——————— @13",
+    "919992000 | 5 @43",
+    "8151 @0",
+    "oe #151 @64"
+   ],
+   "visualTop": "en:basep-9",
+   "visualMs": 121.1999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-9",
+   "condition": "dark_bg",
+   "elapsedMs": 3218,
+   "detected": true,
+   "memory": 51,
+   "rank": 0,
+   "top": [
+    "en:basep-9",
+    "en:basep-8",
+    "en:basep-47"
+   ],
+   "legacyRank": -1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:basep-9",
+    "pokemon": "recognized",
+    "set": "probable",
+    "number": "unreadable"
+   },
+   "ocrName": "",
+   "ocrNamePasses": [
+    " @0",
+    "Basic Pokémon -\new\nrs CEE a a @41",
+    "Basic Pokémon\no Mew @71"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "5 @40",
+    "9 @92",
+    "Ee —\nte a\nI —— 3 @20",
+    "19952000 | 2 @28",
+    "11 @0",
+    "oes 8 23 #151 @51"
+   ],
+   "visualTop": "en:basep-9",
+   "visualMs": 164.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": false,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-9",
+   "condition": "wood",
+   "elapsedMs": 3111,
+   "detected": true,
+   "memory": 92,
+   "rank": 0,
+   "top": [
+    "en:basep-9",
+    "en:basep-8",
+    "en:basep-47"
+   ],
+   "legacyRank": -1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:basep-9",
+    "pokemon": "recognized",
+    "set": "probable",
+    "number": "unreadable"
+   },
+   "ocrName": "",
+   "ocrNamePasses": [
+    " @0",
+    "Basic Pokémon -\n| Hew\nEER RRR RRR. @51",
+    "Basic Pokémon\no Mew\nEEE CE CE: AN ae @45"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "5 @59",
+    "9 @89",
+    "Di Wy TEE >\nby\nN aw a . #\nrr *- -\nRB .\nCE  —————— —— ets. @20",
+    "519993000 9 2 @31",
+    "8151 @49",
+    "one, 8 51 : @21"
+   ],
+   "visualTop": "en:basep-9",
+   "visualMs": 116.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": false,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:neo2-56",
+   "condition": "straight",
+   "elapsedMs": 3433,
+   "detected": true,
+   "memory": 54,
+   "rank": 0,
+   "top": [
+    "en:neo2-56",
+    "ja:neo4-056",
+    "ja:PMCG1-056"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo2-56",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kabuto",
+   "ocrNamePasses": [
+    "#8» Kabuto @45",
+    "STAGE | Evolves from Mysterious Fossil Place Ki\na\n\noe Kabuto\nJESS ——— @64",
+    "ISVAGE | Evolves from MysteFious Fossil Place Ka\n2» Kabuto\nyr Fr EC 00000 a TT @51"
+   ],
+   "ocrNumber": "56/75",
+   "ocrNumberPasses": [
+    "56/75 @0",
+    "56/75 @0",
+    "as fossils which they\nLY. 24. #140\n\\MEFREA) 56/75 ® @82",
+    "56/75 @0",
+    "221 @0",
+    "Aten del @25"
+   ],
+   "visualTop": "en:neo2-56",
+   "visualMs": 186,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo2-56",
+   "condition": "angled",
+   "elapsedMs": 2782,
+   "detected": true,
+   "memory": 96,
+   "rank": 0,
+   "top": [
+    "en:neo2-56",
+    "ja:neo4-056",
+    "ja:PMCG1-056"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo2-56",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kabuto",
+   "ocrNamePasses": [
+    "#8 Kabuto @56",
+    "STAGE | Evolves from Mysterious Fossil Place Ki\nv @85",
+    "SVAGE Evolves from Mysterious Fossil Place Ki\na Kabuto\nARDEA VEY PPMEEEEST vu @51"
+   ],
+   "ocrNumber": "56/75",
+   "ocrNumberPasses": [
+    "56/75 @0",
+    " @0",
+    "\"as fossils which they\nLv. 21 #40\nAMEFREAX 56/75 ® @69",
+    "615 @0",
+    "2 @0",
+    "RE 2 #140 3 | | @55"
+   ],
+   "visualTop": "en:neo2-56",
+   "visualMs": 133.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo2-56",
+   "condition": "sleeve",
+   "elapsedMs": 3040,
+   "detected": true,
+   "memory": 54,
+   "rank": 0,
+   "top": [
+    "en:neo2-56",
+    "ja:neo4-056",
+    "ja:PMCG1-056"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo2-56",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kabuto",
+   "ocrNamePasses": [
+    "#9» Kabuto @45",
+    "STAGE | Evolves from Mysterious Fossil Place K;\ne\nARI GENE wo mm ? SEEmmmm——— vem @46",
+    "STAGE | Evolves from Mysterious Fossil Place Ki\nCe Kabuto\nAEA VET UYSsSSsTLTLTRBR$4 @65"
+   ],
+   "ocrNumber": "56/75",
+   "ocrNumberPasses": [
+    "56/75 @0",
+    " @0",
+    "“as fossils which they |\nLY. 21 #40 |\nAMEFREAN 56/75 © @65",
+    "56/75 @0",
+    " @0",
+    "Fi bor Sd @36"
+   ],
+   "visualTop": "en:neo2-56",
+   "visualMs": 133.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo2-56",
+   "condition": "dark_bg",
+   "elapsedMs": 3352,
+   "detected": true,
+   "memory": 97,
+   "rank": 0,
+   "top": [
+    "en:neo2-56",
+    "ja:neo4-056",
+    "ja:PMCG1-056"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo2-56",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kabuto",
+   "ocrNamePasses": [
+    "#9» Kabuto @40",
+    "STAGE | Evolves from Mysterious Fossil Place Ki\nk %\n\n=) Kabuto\n| ARI we Sumy §SEEEmame.  cpwwsmmms 0. @55",
+    "ISVAGE | Evolves from Mysterious Fossil Place K\neo» Kabuto\nAEE AE VEE UPMEEEEETT 0 v3 @53"
+   ],
+   "ocrNumber": "56/75",
+   "ocrNumberPasses": [
+    "56/75 @0",
+    " @0",
+    "as fossils which they\nLY. 21 #40\nCAMERREAL 56/75 @ @68",
+    "615 @0",
+    " @0",
+    "RE = ber id | @40"
+   ],
+   "visualTop": "en:neo2-56",
+   "visualMs": 114.90000000037253,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo2-56",
+   "condition": "wood",
+   "elapsedMs": 3414,
+   "detected": true,
+   "memory": 79,
+   "rank": 0,
+   "top": [
+    "en:neo2-56",
+    "ja:neo4-056",
+    "ja:PMCG1-056"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo2-56",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kabuto",
+   "ocrNamePasses": [
+    "#9» Kabuto @43",
+    "STAGE | Evolves from Mysterious Fossil Place Ki\n-\n\n=) Kabuto\nARTE wo Sums pgm omwssmmms LC @53",
+    "STAGE | Evolves from Mysterious Fossil Place Ki\n££» Kabuto\nAEE AE VEY UTMEEEElESTSTS vu @61"
+   ],
+   "ocrNumber": "56/75",
+   "ocrNumberPasses": [
+    "56/75 @0",
+    "56/75 @0",
+    "as fossils which they\nLY. 21 #40\n\\MEFREAN 56/75 ® @73",
+    "5615 @0",
+    "21 @0",
+    "i @40"
+   ],
+   "visualTop": "en:neo2-56",
+   "visualMs": 184.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-21",
+   "condition": "straight",
+   "elapsedMs": 3077,
+   "detected": true,
+   "memory": 71,
+   "rank": 0,
+   "top": [
+    "en:base3-21",
+    "en:lc-46",
+    "en:base3-6"
+   ],
+   "legacyRank": 1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:base3-21",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Haunter",
+   "ocrNamePasses": [
+    "| rs Haunter @64",
+    "Evolves from Gastly Put Haunter\nSTAGE |\n& Haunter @82",
+    "Evolves from Gastly Put Haunter\n# Haunter\na\n= SN a RR ay @55"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    " @0",
+    "20/623 @0",
+    "ock walls, it is said to\n93\nFREAK. ©1999 Wizards 21/62 * @91",
+    " @0",
+    "5 | @43",
+    "ig walls, it is said to | @84"
+   ],
+   "visualTop": "en:base3-21",
+   "visualMs": 141.20000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base3-21",
+   "condition": "angled",
+   "elapsedMs": 2652,
+   "detected": true,
+   "memory": 113,
+   "rank": 0,
+   "top": [
+    "en:base3-21",
+    "en:base3-6",
+    "en:lc-46"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-21",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Haunter",
+   "ocrNamePasses": [
+    "Pi Haunter @52",
+    "Evolves from Gastly Put Haunter\nSTAGE |\ni Haunter @82",
+    "STAGE | Evolves from Gastly Put Haunter\n#5 Haunter\n= RE oa © di” TVET Rh Me gg Te @53"
+   ],
+   "ocrNumber": "21/62",
+   "ocrNumberPasses": [
+    "21/62 @0",
+    " @0",
+    "ock walls, it is said to\n93\nFREAK ©1999 Wizards 21/62 * @87",
+    " @0",
+    "4 0 | @20",
+    "ig walls, it is said to | @82"
+   ],
+   "visualTop": "en:base3-21",
+   "visualMs": 158.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-21",
+   "condition": "sleeve",
+   "elapsedMs": 2685,
+   "detected": true,
+   "memory": 70,
+   "rank": 0,
+   "top": [
+    "en:base3-21",
+    "en:lc-46",
+    "en:base3-6"
+   ],
+   "legacyRank": 1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:base3-21",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Haunter",
+   "ocrNamePasses": [
+    "pr Haunter @54",
+    "p py “H from Gastly Put Haunter\noy aunter @65",
+    "Evolves from Gastly Put Haunter\nSTAGE |\n3 Haunter\nry TL ———————— @70"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    " @0",
+    " @0",
+    "ock walls, it is said to\n93\nFREAK 01999 Ward: 21/62 * @79",
+    " @0",
+    "50 @0",
+    "gas walls, it is said to | @81"
+   ],
+   "visualTop": "en:base3-21",
+   "visualMs": 133.3000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base3-21",
+   "condition": "dark_bg",
+   "elapsedMs": 2904,
+   "detected": true,
+   "memory": 111,
+   "rank": 0,
+   "top": [
+    "en:base3-21",
+    "en:lc-46",
+    "en:base3-6"
+   ],
+   "legacyRank": 1,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:base3-21",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Haunter",
+   "ocrNamePasses": [
+    "Pi Haunter @56",
+    "Evolves from Gastly Put Haunter\nSTAGE |\n2 Haunter @84",
+    "Evolves from Gastly Put Haunter\n_\nEV as oR NT a @56"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "21/62 @0",
+    " @0",
+    "ock walls, it is said to\n93\nFREAK 21999 Waard: 21/61 * @79",
+    " @0",
+    "0 @0",
+    "ss walls, it is said to | @82"
+   ],
+   "visualTop": "en:base3-21",
+   "visualMs": 122.29999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base3-21",
+   "condition": "wood",
+   "elapsedMs": 3252,
+   "detected": true,
+   "memory": 53,
+   "rank": 0,
+   "top": [
+    "en:base3-21",
+    "en:base3-6",
+    "en:lc-46"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-21",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Haunter",
+   "ocrNamePasses": [
+    "P5 Haunter @44",
+    "Evolves from Gastly Put Haunter\nSTAGE |\nHaunter @92",
+    "Evolves from Gastly Put Haunter\nSTAGE |\nL# Haunter\n|\nORG WR RR a @60"
+   ],
+   "ocrNumber": "21/62",
+   "ocrNumberPasses": [
+    "21/62 @0",
+    "21/62 @0",
+    "ock walls, it is said to\n93\nFREAK 01999 Waro: 21/61 * @77",
+    "21/62 @0",
+    "50 | @25",
+    "st walls, it is said to | @83"
+   ],
+   "visualTop": "en:base3-21",
+   "visualMs": 129.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo1-68",
+   "condition": "straight",
+   "elapsedMs": 2440,
+   "detected": true,
+   "memory": 94,
+   "rank": 0,
+   "top": [
+    "en:neo1-68",
+    "ja:neo4-068",
+    "ja:PMCG1-068"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo1-68",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Oddish",
+   "ocrNamePasses": [
+    "Oddish @91",
+    "~ Oddish a @43",
+    "Oddish\nCTE RR—— @32"
+   ],
+   "ocrNumber": "68/111",
+   "ocrNumberPasses": [
+    "68/111 @0",
+    " @0",
+    "/ at night. During the\na3 |\n5, GAMEFREAK, 68/111 @ @76",
+    "68/111 @93",
+    "2 | @43",
+    "i) otal @19"
+   ],
+   "visualTop": "en:neo1-68",
+   "visualMs": 128.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo1-68",
+   "condition": "angled",
+   "elapsedMs": 2529,
+   "detected": true,
+   "memory": 52,
+   "rank": 0,
+   "top": [
+    "en:neo1-68",
+    "ja:neo4-068",
+    "ja:PMCG1-068"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo1-68",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Oddish",
+   "ocrNamePasses": [
+    "Oddish @91",
+    "0ddish \" @32",
+    "Oddish\nCL —— @31"
+   ],
+   "ocrNumber": "68/111",
+   "ocrNumberPasses": [
+    "68/111 @0",
+    "8/111 @0",
+    "at night. During the\nChaz |\n5, GAMEFREAK. 68/111 @ @74",
+    "68/111 @0",
+    " @0",
+    "4 SL ake ol | @43"
+   ],
+   "visualTop": "en:neo1-68",
+   "visualMs": 129.39999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo1-68",
+   "condition": "sleeve",
+   "elapsedMs": 2323,
+   "detected": true,
+   "memory": 92,
+   "rank": 0,
+   "top": [
+    "en:neo1-68",
+    "ja:neo4-068",
+    "ja:PMCG1-068"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo1-68",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Oddish",
+   "ocrNamePasses": [
+    "Oddish @92",
+    "0ddish \" @18",
+    "Oddish\n-TTTTERRRRRRR— @46"
+   ],
+   "ocrNumber": "68/111",
+   "ocrNumberPasses": [
+    "68/111 @0",
+    "68/111 @0",
+    "/ at night. During the\n#43 |\n5, GAMEFREAK. 68/111 @ @70",
+    "68/111 @0",
+    "| @87",
+    "fo oko @9"
+   ],
+   "visualTop": "en:neo1-68",
+   "visualMs": 124.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo1-68",
+   "condition": "dark_bg",
+   "elapsedMs": 2652,
+   "detected": true,
+   "memory": 52,
+   "rank": 0,
+   "top": [
+    "en:neo1-68",
+    "ja:neo4-068",
+    "ja:PMCG1-068"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo1-68",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Oddish",
+   "ocrNamePasses": [
+    "Oddish @92",
+    "_oddish @0",
+    "Oddish\nSTE RRRRR——— @31"
+   ],
+   "ocrNumber": "68/111",
+   "ocrNumberPasses": [
+    "68/111 @0",
+    " @0",
+    "¢ at night. During the\n#43 |\n5. GAMEFREAK 68/111 @ @67",
+    "68/111 @81",
+    "| @61",
+    "pai, oll @15"
+   ],
+   "visualTop": "en:neo1-68",
+   "visualMs": 151.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:neo1-68",
+   "condition": "wood",
+   "elapsedMs": 2611,
+   "detected": true,
+   "memory": 93,
+   "rank": 0,
+   "top": [
+    "en:neo1-68",
+    "ja:neo4-068",
+    "ja:PMCG1-068"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:neo1-68",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Oddish",
+   "ocrNamePasses": [
+    "Oddish @92",
+    "0ddish \" @19",
+    "Oddish\nCEE —— @30"
+   ],
+   "ocrNumber": "68/111",
+   "ocrNumberPasses": [
+    "68/111 @0",
+    "8/1 @0",
+    "/ at night. During the\n#43 |\n5. GAMEFREAK. 68/111 @ @66",
+    "68/111 @0",
+    "3 | @35",
+    " @0"
+   ],
+   "visualTop": "en:neo1-68",
+   "visualMs": 133.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-8",
+   "condition": "straight",
+   "elapsedMs": 3064,
+   "detected": true,
+   "memory": 55,
+   "rank": 0,
+   "top": [
+    "en:lc-8",
+    "en:base5-12",
+    "en:base5-29"
+   ],
+   "legacyRank": 2,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:lc-8",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Dark Slowbro",
+   "ocrNamePasses": [
+    "Dark Slowbro_ @14",
+    "Evolves from Slowpoke Put Dark Slowbre\n| Fy Dark Slowbro @83",
+    "Evolves from Slowpoke Put Dark Slowbre\nFY Dark Slowbro\nEe © Y RRR a @59"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "0 @0",
+    "| 8/110 @39",
+    "and en\nRew 9 < - }\n¢ | .\nCm — @44",
+    "| @83",
+    "2780| @0",
+    "warty oil @28"
+   ],
+   "visualTop": "en:lc-8",
+   "visualMs": 139.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:lc-8",
+   "condition": "angled",
+   "elapsedMs": 3457,
+   "detected": true,
+   "memory": 97,
+   "rank": 0,
+   "top": [
+    "en:lc-8",
+    "en:base5-12",
+    "en:base5-29"
+   ],
+   "legacyRank": 2,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:lc-8",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Dark Slowbro",
+   "ocrNamePasses": [
+    "J Dark Slowbro_ @52",
+    "i Evolves from Slowpoke Put Dark Slowbreo\na) Dark Slowbro\nbe A eer @64",
+    "Evolves from Slowpoke Put Dark Slowbre\nFy Dark Slowbro\na ¥ | a ~~ — @56"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    " @0",
+    "8/110 @92",
+    "A \"ol . _\nNo Pry -\n¢\nSE ————— 3 @29",
+    " @0",
+    "2780| @0",
+    "ole. v.20 a0 | @16"
+   ],
+   "visualTop": "en:lc-8",
+   "visualMs": 231.40000000037253,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:lc-8",
+   "condition": "sleeve",
+   "elapsedMs": 3124,
+   "detected": true,
+   "memory": 78,
+   "rank": 0,
+   "top": [
+    "en:lc-8",
+    "en:base5-12",
+    "en:base5-29"
+   ],
+   "legacyRank": 2,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:lc-8",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Dark Slowbro",
+   "ocrNamePasses": [
+    "{po Dark Slowbro @45",
+    "Evolves from Slowpoke Fut Dark Slowbre\nNy Dark Slowbro @78",
+    "Evolves from Slowpoke Put Dirk Slowbre\nPN Dark Slowbro @76"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    " @0",
+    "8/110 @87",
+    "and ea\nana so\na. et,\nLm a —————. : @39",
+    "2 @68",
+    "12780| @0",
+    "ont oot @17"
+   ],
+   "visualTop": "en:lc-8",
+   "visualMs": 120.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:lc-8",
+   "condition": "dark_bg",
+   "elapsedMs": 3636,
+   "detected": true,
+   "memory": 73,
+   "rank": 0,
+   "top": [
+    "en:lc-8",
+    "en:base5-12",
+    "en:base5-29"
+   ],
+   "legacyRank": 2,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:lc-8",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Dark Slowbro",
+   "ocrNamePasses": [
+    "p=» Dark Slowbro @51",
+    "Evolves from Slowpoke Put Dark Slowbre\n: Fy Dark Slowbro @81",
+    "Evolves from Slowpoke Put Dark Slowbre\nFY Dark Slowbro\nEe FRR ad @72"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "0 @0",
+    "8/110 @94",
+    "{ AMEE, © .\n’ . @40",
+    "0 @0",
+    "2780| @0",
+    "ple. v.27 #0 | @31"
+   ],
+   "visualTop": "en:lc-8",
+   "visualMs": 117.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:lc-8",
+   "condition": "wood",
+   "elapsedMs": 3107,
+   "detected": true,
+   "memory": 116,
+   "rank": 0,
+   "top": [
+    "en:lc-8",
+    "en:base5-12",
+    "en:base5-29"
+   ],
+   "legacyRank": 2,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:lc-8",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Dark Slowbro",
+   "ocrNamePasses": [
+    "p=» Dark Slowbro_ @54",
+    "| Evolves from Slowpoke Put Dark Slowbre\nFN Dark Slowbro @85",
+    "Evolves from Slowpoke Put Dark Slowbre\na) Dark Slowbro\n— pi , —- > ee @58"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "0 @0",
+    "8/110 @92",
+    "end en\n14 a :\nPg J\n’\nEE  — @35",
+    " @0",
+    "2780| @0",
+    "Angry oh @14"
+   ],
+   "visualTop": "en:lc-8",
+   "visualMs": 173.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-46",
+   "condition": "straight",
+   "elapsedMs": 2336,
+   "detected": true,
+   "memory": 77,
+   "rank": 0,
+   "top": [
+    "en:basep-46",
+    "en:bog-1",
+    "en:gym1-6"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:basep-46",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Electabuzz",
+   "ocrNamePasses": [
+    "Electabuzz @92",
+    "Electabuzz\napap TI. @49",
+    "Electabuzz @90"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "46 @66",
+    " @0",
+    "wander away and\n#125\n5, GAMEFREAK 46 @83",
+    "46 @76",
+    "| | @83",
+    "“ prs away and | @67"
+   ],
+   "visualTop": "en:basep-46",
+   "visualMs": 132.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-46",
+   "condition": "angled",
+   "elapsedMs": 2283,
+   "detected": true,
+   "memory": 55,
+   "rank": 0,
+   "top": [
+    "en:basep-46",
+    "en:bog-1",
+    "en:gym1-6"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:basep-46",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Electabuzz",
+   "ocrNamePasses": [
+    "Electabuzz @92",
+    "Electabuzz\nag TTI = @58",
+    "Electabuzz\nJ— { @51"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "46 @95",
+    " @0",
+    "wander away and\n#125\n's, GAMEFREAK 46 @82",
+    "46 @75",
+    "| | @82",
+    "% per away and | @61"
+   ],
+   "visualTop": "en:basep-46",
+   "visualMs": 118.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-46",
+   "condition": "sleeve",
+   "elapsedMs": 2683,
+   "detected": true,
+   "memory": 97,
+   "rank": 0,
+   "top": [
+    "en:basep-46",
+    "en:base1-20",
+    "en:bog-1"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:basep-46",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Electabuzz",
+   "ocrNamePasses": [
+    "Electabuzz @92",
+    "Electabuzz\nEE IRR. @46",
+    "Electabuzz\nPi | 025 aN TAT SAPTID \"3 Tr NE ETE @28"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "46 @93",
+    " @0",
+    "wander away and\n#125\n5, GAMEFREAK 46 @80",
+    "46 @67",
+    "| @85",
+    "% pps away and | @67"
+   ],
+   "visualTop": "en:basep-46",
+   "visualMs": 162.59999999962747,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-46",
+   "condition": "dark_bg",
+   "elapsedMs": 2380,
+   "detected": true,
+   "memory": 53,
+   "rank": 0,
+   "top": [
+    "en:basep-46",
+    "en:bog-1",
+    "en:gym1-6"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:basep-46",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Electabuzz",
+   "ocrNamePasses": [
+    "Electabuzz @91",
+    "Electabuzz\namma g TTT TITRE - @38",
+    "Electabuzz\nPo  ————— @40"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "46 @95",
+    " @0",
+    "‘wander away and\n#125\n5, GAMEFREAK. 46 @77",
+    "4 @31",
+    "| @84",
+    "“ nade away and | @61"
+   ],
+   "visualTop": "en:basep-46",
+   "visualMs": 136.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:basep-46",
+   "condition": "wood",
+   "elapsedMs": 2756,
+   "detected": true,
+   "memory": 95,
+   "rank": 0,
+   "top": [
+    "en:basep-46",
+    "en:bog-1",
+    "en:neo1-33"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:basep-46",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Electabuzz",
+   "ocrNamePasses": [
+    "Electabuzz @92",
+    "Electabuzz\n| EE —— @46",
+    "Electabuzz\n|  —— @30"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "46 @96",
+    " @0",
+    "wander away and\n#125\nes, GAMEFREAK 46 @80",
+    "| 46 @69",
+    "| @85",
+    "i gris away and | @57"
+   ],
+   "visualTop": "en:basep-46",
+   "visualMs": 121.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:base3-17",
+   "condition": "straight",
+   "elapsedMs": 2539,
+   "detected": true,
+   "memory": 54,
+   "rank": 0,
+   "top": [
+    "en:base3-17",
+    "en:basep-22",
+    "en:basep-48"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-17",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Articuno",
+   "ocrNamePasses": [
+    "“Articuno @50",
+    "Basic Pokémon\nArticuno @63",
+    "Pokémon » | i:\nticuno ; @36"
+   ],
+   "ocrNumber": "17/62",
+   "ocrNumberPasses": [
+    "17/62 @0",
+    "17162 @0",
+    "lo appear to doomed\nLV.35 #144\nEFREAK, ©1999 We 17/62 * @77",
+    "99 @0",
+    " @0",
+    "0 appeat Su. @31"
+   ],
+   "visualTop": "en:base3-17",
+   "visualMs": 144.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-17",
+   "condition": "angled",
+   "elapsedMs": 2977,
+   "detected": true,
+   "memory": 96,
+   "rank": 0,
+   "top": [
+    "en:base3-17",
+    "en:basep-22",
+    "en:basep-48"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-17",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Articuno",
+   "ocrNamePasses": [
+    "“Articuno @55",
+    "Basic Pokémon wr.\nArticuno @54",
+    "Pokémon L + a z\nticuno : @39"
+   ],
+   "ocrNumber": "17/62",
+   "ocrNumberPasses": [
+    "|\n17/62 @9",
+    "17/162 @0",
+    "lo appear to doomed\nLV.35 #44\nEFREAK. DIS Wists. 17/62 * @53",
+    "0 17162 @54",
+    "0 @0",
+    "to appedt @34"
+   ],
+   "visualTop": "en:base3-17",
+   "visualMs": 208,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-17",
+   "condition": "sleeve",
+   "elapsedMs": 2927,
+   "detected": true,
+   "memory": 54,
+   "rank": 0,
+   "top": [
+    "en:base3-17",
+    "en:basep-22",
+    "en:basep-48"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-17",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Articuno",
+   "ocrNamePasses": [
+    "“Articuno @43",
+    "3 Basic Pokémon :\n“Articuno\nJ rr ——— @45",
+    "Pokémon - | \"\nticuno @70"
+   ],
+   "ocrNumber": "17/62",
+   "ocrNumberPasses": [
+    "2\n17/62 @30",
+    "17/167 @0",
+    "lo appear to doomed\nLV.35 #144\nEEREAK. OI95D VE 17162 * @61",
+    "4 1 @17",
+    "0 @0",
+    "10 oppedt A @31"
+   ],
+   "visualTop": "en:base3-17",
+   "visualMs": 128.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-17",
+   "condition": "dark_bg",
+   "elapsedMs": 3094,
+   "detected": true,
+   "memory": 96,
+   "rank": 0,
+   "top": [
+    "en:base3-17",
+    "en:basep-22",
+    "en:basep-48"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-17",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Articuno",
+   "ocrNamePasses": [
+    "“Articuno @54",
+    "S Basic Pokémon <b\nArticuno @59",
+    "iP — ~-\nPokémon\nlirticino : @28"
+   ],
+   "ocrNumber": "17/62",
+   "ocrNumberPasses": [
+    "17/62 @0",
+    "17/67 @0",
+    "lo appear to doomed\nLV.35 #144\nEFREAK. ©1999 Wis 17/62 * @75",
+    " @0",
+    "0 @0",
+    "te @7"
+   ],
+   "visualTop": "en:base3-17",
+   "visualMs": 177.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base3-17",
+   "condition": "wood",
+   "elapsedMs": 3087,
+   "detected": true,
+   "memory": 54,
+   "rank": 0,
+   "top": [
+    "en:base3-17",
+    "en:basep-22",
+    "en:basep-48"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base3-17",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Articuno",
+   "ocrNamePasses": [
+    "“Articuno @54",
+    ": Basic Pokémon\nArticuno @71",
+    "Pokémon ks a | ™\nticuno ; @52"
+   ],
+   "ocrNumber": "17/62",
+   "ocrNumberPasses": [
+    "17/62 @0",
+    " @0",
+    "to appear to doomed\nLV.35 #144\nEEREAK. BIIWERE 17/62 * @56",
+    "17/61 @0",
+    "00 @0",
+    "to appedt Su. @42"
+   ],
+   "visualTop": "en:base3-17",
+   "visualMs": 175.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-40",
+   "condition": "straight",
+   "elapsedMs": 3909,
+   "detected": true,
+   "memory": 97,
+   "rank": 0,
+   "top": [
+    "en:base2-40",
+    "en:base4-53",
+    "en:lc-55"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Nidorina",
+   "ocrNamePasses": [
+    "a Nidorina a @68",
+    "Evolves from Nidoran © Put Nidorina\n~~ STAGE | © ©\n\" ~% > Nidorina\nPa \"Al i\n£ \\ :\nCV GRE Re I Te Eh TO RAE Roe ae) @39",
+    "Evolves from Nidoran © Put Nidorina\nfp sulin | Fo 1A\n\"= Nidorina\n« ¥ @53"
+   ],
+   "ocrNumber": "40/64",
+   "ocrNumberPasses": [
+    "40/64 | @20",
+    "40/64 3 @47",
+    "fuk pbysicol Sec\nFREAK. ©1999 Wizards. 40/64 ¢ @56",
+    "1999 40/64 @45",
+    " @0",
+    "Mk og sa attacks @46"
+   ],
+   "visualTop": "en:base2-40",
+   "visualMs": 163,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-40",
+   "condition": "angled",
+   "elapsedMs": 3681,
+   "detected": true,
+   "memory": 79,
+   "rank": 0,
+   "top": [
+    "en:base2-40",
+    "en:base4-53",
+    "en:lc-55"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Nidorina",
+   "ocrNamePasses": [
+    ".» Nidorina @45",
+    "Evolves from Nidoran © Put Nidorina\nSTAGE | < =\n\" ~%  Nidorina\na Al 5\nEE eo 6 on ar mT @47",
+    "Evolves from Nidoran © Put Nidorina\nhy lly, = fom MCC\n«=» Nidorina\nVANE Jiii—— @55"
+   ],
+   "ocrNumber": "40/64",
+   "ocrNumberPasses": [
+    "40/64 @0",
+    "40/64 4 @68",
+    "fa physical ie\nFREAK. ©1999 Wizards. 40/64 @60",
+    "99 40/64 @46",
+    "3 @0",
+    "fexifinaiool attacks @33"
+   ],
+   "visualTop": "en:base2-40",
+   "visualMs": 113.09999999962747,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-40",
+   "condition": "sleeve",
+   "elapsedMs": 3786,
+   "detected": true,
+   "memory": 72,
+   "rank": 0,
+   "top": [
+    "en:base2-40",
+    "en:lc-55",
+    "en:base4-53"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Nidorina",
+   "ocrNamePasses": [
+    "«<<» Nidorina @37",
+    "Evolves from Nidoran 9 Put Nidorina\nSTAGE | ~ -\n~ ~<+% > Nidorina\nLa\nRI = 08 og, Te et ee TE aE @39",
+    "Evolves from Nidoran 9 Put Nidorina\nSTAGE | 3\n\"= Nidorina\nVAN 2 Jr mm——, @55"
+   ],
+   "ocrNumber": "40/64",
+   "ocrNumberPasses": [
+    "40/64 @0",
+    "40/64 @0",
+    "fo physical Bee |\nREA GI Winrds. ~~ 40/64 & @47",
+    "1999 40/64 @45",
+    " @0",
+    "sexiinke attacks @39"
+   ],
+   "visualTop": "en:lc-55",
+   "visualMs": 136.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-40",
+   "condition": "dark_bg",
+   "elapsedMs": 3687,
+   "detected": true,
+   "memory": 114,
+   "rank": 0,
+   "top": [
+    "en:base2-40",
+    "en:base4-53",
+    "en:lc-55"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Nidorina",
+   "ocrNamePasses": [
+    "«<x Nidorina @56",
+    "Evolves from Nidoran © Put Nidorina\nSTAGE | S =\n~ ~<+% > Nidorina\n-\nEE LI es \"a am ha @45",
+    "Evolves from Nidoran © Put Nidorina\nSTAGE | ~ a\n=» Nidorina\n« J @67"
+   ],
+   "ocrNumber": "40/64",
+   "ocrNumberPasses": [
+    "40\n/ @93",
+    "40/64 @0",
+    "fers physical attacks |\n.\nFREAK. ©1999 Wizards. 40/64 ¢ @80",
+    "1999 40/64 @0",
+    " @0",
+    "Ths Eye! attacks @55"
+   ],
+   "visualTop": "en:base2-40",
+   "visualMs": 125.20000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base2-40",
+   "condition": "wood",
+   "elapsedMs": 4167,
+   "detected": true,
+   "memory": 72,
+   "rank": 0,
+   "top": [
+    "en:base2-40",
+    "en:base4-53",
+    "en:lc-55"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base2-40",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Nidorina",
+   "ocrNamePasses": [
+    "a Nidorina @65",
+    "Evolves from Nidoran © Put Nidorina\nSTAGE | = -\n~~» Nidorina\n4 o f\nI I <r rg fe SE py SO @46",
+    "Evolves from Nidoran © Put Nidorina\nby sally > From 1d\n\"= Nidorina\n« . Y mee @50"
+   ],
+   "ocrNumber": "40/64",
+   "ocrNumberPasses": [
+    "|\n40/64 @0",
+    " @0",
+    "FREAK ©1999 Winards. ~~ 40/64 @46",
+    "40/64 @0",
+    " @0",
+    "sie attacks @48"
+   ],
+   "visualTop": "en:base2-40",
+   "visualMs": 126.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-19",
+   "condition": "straight",
+   "elapsedMs": 2544,
+   "detected": true,
+   "memory": 114,
+   "rank": 0,
+   "top": [
+    "en:lc-19",
+    "en:base4-20",
+    "en:base1-16"
+   ],
+   "legacyRank": 6,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:lc-19",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Zapdos",
+   "ocrNamePasses": [
+    "Zapdos @92",
+    "Basic Pokémon\nLapdos\nRE FETT —— @49",
+    "Basic Pokémon\nLapdos\nRB ER RE LT TERY, pews @44"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "197110 @0",
+    "197110 @0",
+    "ar from clouds while\n64 #145 |\nndo 19/110 * @75",
+    "0/ 19/110 @0",
+    "64 @82",
+    "164 WIS pee] @9"
+   ],
+   "visualTop": "en:lc-19",
+   "visualMs": 155.39999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:lc-19",
+   "condition": "angled",
+   "elapsedMs": 2523,
+   "detected": true,
+   "memory": 79,
+   "rank": 0,
+   "top": [
+    "en:lc-19",
+    "en:basep-23",
+    "en:base4-20"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:lc-19",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Zapdos",
+   "ocrNamePasses": [
+    "Zapdos @92",
+    "Basic Pokémon\nLapdos\nJ ERIS m—— @54",
+    "Basic Pokémon\nLapdos\nBE NT TNE TERE TTY TRY, weeny @47"
+   ],
+   "ocrNumber": "19/110",
+   "ocrNumberPasses": [
+    "19/110 @0",
+    "19/110 @0",
+    "ar from clouds while\n64 #145 |\nndo 19/110 »x @81",
+    "0/ 19/110 @0",
+    " @0",
+    "pr Fd pir a while @34"
+   ],
+   "visualTop": "en:lc-19",
+   "visualMs": 187.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-19",
+   "condition": "sleeve",
+   "elapsedMs": 2624,
+   "detected": true,
+   "memory": 54,
+   "rank": 1,
+   "top": [
+    "en:base4-20",
+    "en:lc-19",
+    "en:base1-16"
+   ],
+   "legacyRank": 6,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:base4-20",
+    "pokemon": "recognized",
+    "set": "ambiguous",
+    "number": "unreadable"
+   },
+   "ocrName": "Zapdos",
+   "ocrNamePasses": [
+    "Zapdos @92",
+    "Basic Pokémon\nLapdos\nJ Tp —— @56",
+    "Basic Pokémon\nLapdos\n7 vo LERes Men. me SOF oie ww asso @33"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "19/110 @0",
+    "197110 @0",
+    "2ar from clouds while\n64 #145 |\nndo 197110 %x @80",
+    "0/ 19/110 @0",
+    "64 14 @35",
+    "rp 77 bir while @48"
+   ],
+   "visualTop": "en:base4-20",
+   "visualMs": 141,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:lc-19",
+   "condition": "dark_bg",
+   "elapsedMs": 2458,
+   "detected": true,
+   "memory": 97,
+   "rank": 0,
+   "top": [
+    "en:lc-19",
+    "en:basep-23",
+    "en:base4-20"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:lc-19",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Zapdos",
+   "ocrNamePasses": [
+    "Zapdos @92",
+    "Basic Pokémon\nLapdos\nCHEESE Sa coms Me. mmm amen: can aoaosd @32",
+    "Basic Pokémon\nLapdos\nTLE SELENE CORE Mh JNM SEE Girdle means @41"
+   ],
+   "ocrNumber": "19/110",
+   "ocrNumberPasses": [
+    "19/110 @0",
+    "19/110 @0",
+    "ar from clouds while\n64 #145 |\nndo 19/110 % |\n\n| @62",
+    "/ 19/7110 @0",
+    "64 @87",
+    "pr $v pr while @44"
+   ],
+   "visualTop": "en:lc-19",
+   "visualMs": 182.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:lc-19",
+   "condition": "wood",
+   "elapsedMs": 2655,
+   "detected": true,
+   "memory": 55,
+   "rank": 0,
+   "top": [
+    "en:lc-19",
+    "en:basep-23",
+    "en:base4-20"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:lc-19",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Zapdos",
+   "ocrNamePasses": [
+    "Zapdos @93",
+    "Basic Pokémon\nLapdos\nBE Tr NT LT. TagT, merry @42",
+    "Basic Pokémon\nLapdos\nBE, EN NP TTS TINE RT Tame, wesw @39"
+   ],
+   "ocrNumber": "19/110",
+   "ocrNumberPasses": [
+    "19/110 @0",
+    "19/110 @0",
+    "ear from clouds while\n64 #145 |\nendo 19/110 *x @78",
+    "/ 19/7110 @0",
+    "4 @27",
+    "Veh wis @31"
+   ],
+   "visualTop": "en:lc-19",
+   "visualMs": 185.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:ecard1-57",
+   "condition": "straight",
+   "elapsedMs": 3746,
+   "detected": true,
+   "memory": 96,
+   "rank": 1,
+   "top": [
+    "en:ecard1-21",
+    "en:ecard1-57",
+    "en:gym2-21"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:ecard1-21",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Ninetales",
+   "ocrNamePasses": [
+    "7 Ninetales @53",
+    "J IRNE § Evolves from Yulpix Put Ninet\ned Ninetales @62",
+    "fF 1\n-\n\n3\n\nkL ‘ ° rs\n\nle +210\nfan) = ’ |\n\n; NT, aw\n\n-— = - -\n\nJ\nge @34"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "2\n5 35 3\n8 @19",
+    "2\n\n1\n\n4\n\n4 @0",
+    "shida ~~ ST/I6S »\nSSR BER @35",
+    " @0",
+    " @0",
+    "walle @26"
+   ],
+   "visualTop": "en:ecard1-57",
+   "visualMs": 140.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:ecard1-57",
+   "condition": "angled",
+   "elapsedMs": 4359,
+   "detected": true,
+   "memory": 54,
+   "rank": 1,
+   "top": [
+    "en:ecard1-21",
+    "en:ecard1-57",
+    "en:gym2-21"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:ecard1-21",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Ninetales",
+   "ocrNamePasses": [
+    "7 Ninetales @47",
+    "SIRE Evolves from Yulpix Put Ninet\ned Ninetales @69",
+    "Al\niw.\nNS \\ - - 1 oy |\nVy ia Be i\nol’ Lg\n1 — @34"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "2\n1\n4\n0 @21",
+    "0 @14",
+    "hoof poo cd\nHARARE @23",
+    " @0",
+    " @0",
+    "all @35"
+   ],
+   "visualTop": "en:ecard1-57",
+   "visualMs": 142.3000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:ecard1-57",
+   "condition": "sleeve",
+   "elapsedMs": 3666,
+   "detected": true,
+   "memory": 95,
+   "rank": 1,
+   "top": [
+    "en:ecard1-21",
+    "en:ecard1-57",
+    "en:gym2-21"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:ecard1-21",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Ninetales",
+   "ocrNamePasses": [
+    "7 Ninetales @34",
+    "-_ = Evolves from Yulpix Put Ninet\n& Ninetales @64",
+    "Fi\n- zB TA\nOF inetales\n2s fe netaies\nha « §& ag : - —\n- ) ry ¥,\nYi : -\na @33"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    " @0",
+    "| @33",
+    "ho pid\nshida ~~ STHES =\nZENS EEA A @34",
+    " @0",
+    "57/165 @0",
+    "alls @18"
+   ],
+   "visualTop": "en:ecard1-57",
+   "visualMs": 141.60000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:ecard1-57",
+   "condition": "dark_bg",
+   "elapsedMs": 3696,
+   "detected": true,
+   "memory": 54,
+   "rank": 1,
+   "top": [
+    "en:ecard1-21",
+    "en:ecard1-57",
+    "en:gym2-21"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:ecard1-21",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Ninetales",
+   "ocrNamePasses": [
+    "7 Ninetales @52",
+    "rr Evolves from Yulpix Put Nine!\n& Ninetales @58",
+    "Fi\n>»\nSY. é a.\n- BN V > a . \"\nAe Nihetale!\n9 he . ha .\nfn _— @38"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "50 @0",
+    "2\n\n/\n\n5 @2",
+    "-— pon Ld\nshida ~~ STH6S.*\nPARAS ER ET @25",
+    " @0",
+    "57/165 @0",
+    "walle @22"
+   ],
+   "visualTop": "en:ecard1-57",
+   "visualMs": 194,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:ecard1-57",
+   "condition": "wood",
+   "elapsedMs": 3961,
+   "detected": true,
+   "memory": 51,
+   "rank": 1,
+   "top": [
+    "en:ecard1-21",
+    "en:ecard1-57",
+    "en:gym2-21"
+   ],
+   "legacyRank": 3,
+   "identification": {
+    "status": "ambiguous",
+    "candidate": "en:ecard1-21",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "unreadable"
+   },
+   "ocrName": "Ninetales",
+   "ocrNamePasses": [
+    "7 Ninetales @39",
+    "J iRVe. § Evolves from Yuipix rut iNmet\ned Ninetales\n| ——— @49",
+    "Fi\np\nb re — .\n“a : ,\ner - Vy ~\n2% Ninetale:\n- : — @35"
+   ],
+   "ocrNumber": null,
+   "ocrNumberPasses": [
+    "4 @0",
+    "44 @0",
+    "— FONE |\nREEL KER @32",
+    " @0",
+    "57/165 @0",
+    "wes STIMER @0"
+   ],
+   "visualTop": "en:ecard1-57",
+   "visualMs": 200.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": null
+  },
+  {
+   "id": "en:gym2-61",
+   "condition": "straight",
+   "elapsedMs": 2627,
+   "detected": true,
+   "memory": 51,
+   "rank": 0,
+   "top": [
+    "en:gym2-61",
+    "en:gym1-61",
+    "ja:PMCG1-061"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-61",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Blaine's Doduo",
+   "ocrNamePasses": [
+    "Blaine ’s Doduo @87",
+    "Basic pRss—_s\nBlaine’s Doduo\n| @66",
+    "Basic Pokémon\nBlaine’s Doduo\n| e— @69"
+   ],
+   "ocrNumber": "61/132",
+   "ocrNumberPasses": [
+    "61/132 @0",
+    "61/132 @0",
+    "wv ogy\nEF\nFAK. ©1999-2000 Wizwrds. 61/132 @ @43",
+    "19992000 61/1320 @42",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:gym2-61",
+   "visualMs": 127.70000000018626,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-61",
+   "condition": "angled",
+   "elapsedMs": 2872,
+   "detected": true,
+   "memory": 49,
+   "rank": 0,
+   "top": [
+    "en:gym2-61",
+    "en:gym1-61",
+    "ja:PMCG1-061"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-61",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Blaine's Doduo",
+   "ocrNamePasses": [
+    "Blaine’s Doduo @91",
+    "Basic pResm_—\"\nBlaine’s Doduo\n| TT @65",
+    "Basic Pokémon\nBlaine’s Doduo\n| ee— @68"
+   ],
+   "ocrNumber": "61/132",
+   "ocrNumberPasses": [
+    "61/132 @0",
+    "61/132 @0",
+    "v Segdl\nEF\nFAK. ©1999-2000 Wizards. 61/132 @ @49",
+    "019992000 61/1320 @38",
+    " @0",
+    " @0"
+   ],
+   "visualTop": "en:gym2-61",
+   "visualMs": 188.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-61",
+   "condition": "sleeve",
+   "elapsedMs": 2756,
+   "detected": true,
+   "memory": 48,
+   "rank": 0,
+   "top": [
+    "en:gym2-61",
+    "en:gym1-61",
+    "ja:PMCG1-061"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-61",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Blaine's Doduo",
+   "ocrNamePasses": [
+    "Blaine’s Doduo @92",
+    "Basic Pokémon\nBlaine’s Doduo\n| @85",
+    "Basic Pokémon\nBlaine’s Doduo\n| eee @81"
+   ],
+   "ocrNumber": "61/132",
+   "ocrNumberPasses": [
+    "61/132 @0",
+    "61/132 @0",
+    "k Cro\nFAK ©1999-2000 Wizards. 61/132 @ @50",
+    "19992000 61/1320 @43",
+    " @0",
+    "‘. k Cred @10"
+   ],
+   "visualTop": "en:gym2-61",
+   "visualMs": 202.40000000037253,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-61",
+   "condition": "dark_bg",
+   "elapsedMs": 2904,
+   "detected": true,
+   "memory": 50,
+   "rank": 0,
+   "top": [
+    "en:gym2-61",
+    "en:gym1-61",
+    "ja:PMCG1-061"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-61",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Blaine's Doduo",
+   "ocrNamePasses": [
+    "Blaine ’s Doduo @82",
+    "Basic QR—o..\nBlaine’s Doduo\n| TT @66",
+    "Basic simon.\nBlaine’s Doduo\n| TT e— @57"
+   ],
+   "ocrNumber": "61/132",
+   "ocrNumberPasses": [
+    "61/132 @0",
+    "61/1320 @22",
+    "es\"\nFAK. ©1999-2000 Wizwrds. 61/132 @ @40",
+    "19992000 61/1320 @39",
+    " @0",
+    "- es @8"
+   ],
+   "visualTop": "en:gym2-61",
+   "visualMs": 140.10000000009313,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:gym2-61",
+   "condition": "wood",
+   "elapsedMs": 3070,
+   "detected": true,
+   "memory": 49,
+   "rank": 0,
+   "top": [
+    "en:gym2-61",
+    "en:gym1-61",
+    "ja:PMCG1-061"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:gym2-61",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Blaine's Doduo",
+   "ocrNamePasses": [
+    "Blaine’s Doduo @89",
+    "Basic Pokémon\nBlaine’s Doduo\n| TT @79",
+    "Basic Pokémon\nBlaine’s Doduo\n| Teen @79"
+   ],
+   "ocrNumber": "61/132",
+   "ocrNumberPasses": [
+    "61/132 @0",
+    "6111320 @0",
+    "yr amd\nk Cod\nFAK. ©1999-2000 Wizards. 61/132 @ @36",
+    "19992000 61/132 @0",
+    " @0",
+    "- CEST @9"
+   ],
+   "visualTop": "en:gym2-61",
+   "visualMs": 213.89999999990687,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base4-47",
+   "condition": "straight",
+   "elapsedMs": 3572,
+   "detected": true,
+   "memory": 51,
+   "rank": 0,
+   "top": [
+    "en:base4-47",
+    "en:lc-50",
+    "en:base1-33"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base4-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kakuna",
+   "ocrNamePasses": [
+    "'o, » Kakuna = @45",
+    "subs | Haka Put Kakuna\n» > )\nky 33 joakuna\nFT Ou @48",
+    "E Evolves from Weedle Put Kakuna\n'... » Kakuna\nRB \\-%, x } a ey a @56"
+   ],
+   "ocrNumber": "47/130",
+   "ocrNumberPasses": [
+    "47/1304 @0",
+    "47/130 @0",
+    "mon can only harden\ns. LV.23 #14\nAK. DI1995-2000 Wizards. 47/130 ¢ @74",
+    "992000 4730 @30",
+    " @0",
+    "was. amid @15"
+   ],
+   "visualTop": "en:base4-47",
+   "visualMs": 190.79999999981374,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base4-47",
+   "condition": "angled",
+   "elapsedMs": 3609,
+   "detected": true,
+   "memory": 50,
+   "rank": 0,
+   "top": [
+    "en:base4-47",
+    "en:lc-50",
+    "en:base1-33"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base4-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kakuna",
+   "ocrNamePasses": [
+    "& Kakuna ad @43",
+    "Evolves from Weedle Put Kakuna\nSTAGE 1\nfi .. » Kakuna\nCEE] [Te ——— @60",
+    "Evolves from Weedle Put Kakuna\nSTAGE |\n7...» Kakuna\nMEET J ——— @64"
+   ],
+   "ocrNumber": "47/130",
+   "ocrNumberPasses": [
+    " @0",
+    "47/130 @0",
+    "mon can only harden\ns. LV.23 #14 |\nAK. ©1999-2000 Wizards. 47/130 @65",
+    " @0",
+    " @0",
+    "be oo fy percen | @35"
+   ],
+   "visualTop": "en:base4-47",
+   "visualMs": 181.5,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base4-47",
+   "condition": "sleeve",
+   "elapsedMs": 3993,
+   "detected": true,
+   "memory": 51,
+   "rank": 0,
+   "top": [
+    "en:base4-47",
+    "en:lc-50",
+    "en:base1-33"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base4-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kakuna",
+   "ocrNamePasses": [
+    "‘oo, » Kakuna @36",
+    "Evolves from Weedle Put Kakuna\n‘ STAGE aw\nf .. » Kakuna\nf 5.3 SS  —— @55",
+    "Evolves from Weedle Put Kakuna\n7... » Kakuna\nPEPE] Jr. @68"
+   ],
+   "ocrNumber": "47/130",
+   "ocrNumberPasses": [
+    "2\n40 @0",
+    "47/130 @0",
+    "mon can only harden |\ns. LV.23 #14\nAK. DI999-2000 Wizards. 47/130 © @70",
+    "047/130 @0",
+    " @0",
+    "wha {2 Sn] @30"
+   ],
+   "visualTop": "en:base4-47",
+   "visualMs": 209.8000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base4-47",
+   "condition": "dark_bg",
+   "elapsedMs": 3805,
+   "detected": true,
+   "memory": 51,
+   "rank": 0,
+   "top": [
+    "en:base4-47",
+    "en:lc-50",
+    "en:base1-33"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base4-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kakuna",
+   "ocrNamePasses": [
+    "'., » Kakuna = @39",
+    "Evolves from Weedle Put Kakuna\nSTAGE |\nce .. » Kakuna\nLEE YT  —— @55",
+    "1 Evolves from Weedle Put Kakuna\n7... » Kakuna\nts 3) aan ey ga @62"
+   ],
+   "ocrNumber": "47/130",
+   "ocrNumberPasses": [
+    " @0",
+    "47/130 @0",
+    "mon can only harden\ns. LV.23 #14 |\nAK. ©1999-2000 Wiards. 477130 @62",
+    "1999200 992000 47/130 @0",
+    "| @33",
+    "w+ “<r fall @29"
+   ],
+   "visualTop": "en:base4-47",
+   "visualMs": 134.6999999997206,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  },
+  {
+   "id": "en:base4-47",
+   "condition": "wood",
+   "elapsedMs": 4104,
+   "detected": true,
+   "memory": 51,
+   "rank": 0,
+   "top": [
+    "en:base4-47",
+    "en:lc-50",
+    "en:base1-33"
+   ],
+   "legacyRank": 0,
+   "identification": {
+    "status": "confirmed",
+    "candidate": "en:base4-47",
+    "pokemon": "recognized",
+    "set": "recognized",
+    "number": "read"
+   },
+   "ocrName": "Kakuna",
+   "ocrNamePasses": [
+    "'., » Kakuna @43",
+    "suis Evolves ram ivaney © Put Kakuna\nvo Kakuna\nRy 5 a —— @25",
+    "Evolves from Weedle Put Kakuna\nSTAGE |\n7... » Kakuna\nEo. 3 NEE @67"
+   ],
+   "ocrNumber": "47/130",
+   "ocrNumberPasses": [
+    "47/130 @0",
+    "47/130 @0",
+    "mon can only harden\ns. LV.23 #14\nAK. 1999-2000 Wizards. 47/130 & @70",
+    "4/130 @0",
+    " @0",
+    "ER harden, @23"
+   ],
+   "visualTop": "en:base4-47",
+   "visualMs": 161.3000000002794,
+   "visualRanIn": "worker",
+   "visualError": null,
+   "nameCorrect": true,
+   "numberCorrect": true
+  }
+ ]
+}
